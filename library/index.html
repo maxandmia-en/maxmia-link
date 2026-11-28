@@ -17,7 +17,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{--navy:#1F3A5F;--star:#FED102;--cream:#FFF8EC;--paper:#FFFDF8;--line:#EADFCB;--ink:#2B2A28;--mute:#7A7266;
---L1:#FED102;--L2:#3FA34D;--L3:#2F7FD1;--L4:#8E5BD0;--F:#E8603C;--L5:#E8603C;--SP:#B04FA8;--P:#14A3A0;--heart:#E5484D;--ok:#2E9E5B;--bad:#E2574C}
+--L1:#FED102;--L2:#3FA34D;--L3:#2F7FD1;--L4:#8E5BD0;--F:#E8603C;--L5:#E8603C;--SP:#B04FA8;--L6:#0F8B8D;--L7:#3D5A98;--WS:#4AA3DF;--P:#14A3A0;--heart:#E5484D;--ok:#2E9E5B;--bad:#E2574C}
 *{box-sizing:border-box}
 html,body{margin:0}
 body{font-family:'Noto Sans KR',system-ui,sans-serif;color:var(--ink);background:var(--cream);-webkit-font-smoothing:antialiased}
@@ -782,15 +782,18 @@ const SHELVES0 = [
  {k:'L3', name:'Level 3', en:'Level 3', ko:'이야기 읽기', g:'20~52문장 · 퀴즈 10문제', s:'20~52', ar:'0.5~0.9', lx:'BR100L~50L', who:'한 쪽에 2~3문장을 읽는 아이'},
  {k:'L4', name:'Level 4', en:'Level 4', ko:'긴 이야기', g:'30~62문장 · 퀴즈 10문제', s:'30~62', ar:'0.9~1.3', lx:'50L~200L', who:'그림 도움 없이 글로 읽는 아이'},
  {k:'L5', name:'Level 5', en:'Level 5', ko:'세계 옛이야기 · 창작', g:'50~63문장 · 퀴즈 10문제', s:'50~63', ar:'1.3~1.8', lx:'200L~400L', who:'긴 이야기를 혼자 읽고 생각을 말하는 아이'},
- {k:'SP', name:'번외편', en:'Special', ko:'특별한 이야기', g:'레벨 2~3 수준'},
+ {k:'L6', name:'Level 6', en:'Level 6', ko:'얼리 챕터북 · 픽션+논픽션', g:'3장 챕터북 · 500~800단어', s:'장당 15~25', ar:'1.8~2.5', lx:'400L~550L', who:'그림책을 마치고 장(chapter)으로 나뉜 책을 읽는 아이'},
+ {k:'L7', name:'Level 7', en:'Level 7', ko:'MYSTEP 챕터북 · 4인 시리즈', g:'3~5장 챕터북 · 700~1,500단어', s:'장당 20~40', ar:'2.5~3.5', lx:'550L~750L', who:'글 위주 책을 혼자 읽고 정보글도 읽는 아이'},
+ {k:'WS', name:'겨울 특강', en:'Winter Story Club', ko:'방학 특강 8권', g:'Level 2 수준 · 겨울 이야기'},
+ {k:'SP', name:'번외편', en:'Special', ko:'특별한 이야기 · 크리스마스 레벨별판', g:'SP-01 레벨 2~3 · SP-02 L2/L4/L5/L6판'},
  {k:'P',  name:'파닉스', en:'Phonics', ko:'소리와 글자', g:'1~4단계 교재'},
  {k:'fav', name:'♥ 좋아하는 책', en:'My Favorites', ko:'내가 좋아하는 책'},
  {k:'read', name:'⭐ 읽은 책', en:'Books I Read', ko:'내가 읽은 책'}
 ];
 const SHELVES = SHELVES0.filter(s=>!SM || !s.g || BOOKS.some(b=>b.g===s.k));
-const COLOR = {L1:'var(--L1)',L2:'var(--L2)',L3:'var(--L3)',L4:'var(--L4)',L5:'var(--L5)',SP:'var(--SP)',F:'var(--F)',P:'var(--P)'};
+const COLOR = {L1:'var(--L1)',L2:'var(--L2)',L3:'var(--L3)',L4:'var(--L4)',L5:'var(--L5)',SP:'var(--SP)',L6:'var(--L6)',L7:'var(--L7)',WS:'var(--WS)',F:'var(--F)',P:'var(--P)'};
 const CHIPTXT = {L1:'#1F3A5F'};
-const GNAME = {L1:'Level 1',L2:'Level 2',L3:'Level 3',L4:'Level 4',L5:'Level 5',SP:'번외편',F:'전래동화',P:'파닉스'};
+const GNAME = {L1:'Level 1',L2:'Level 2',L3:'Level 3',L4:'Level 4',L5:'Level 5',SP:'번외편',L6:'Level 6',L7:'Level 7',WS:'겨울 특강',F:'전래동화',P:'파닉스'};
 const d = id => 'https://drive.google.com/file/d/'+id+'/view';
 const fo = id => 'https://drive.google.com/drive/folders/'+id;
 const $ = s => document.querySelector(s);
@@ -817,7 +820,7 @@ function card(b){
   return `<div class="card" data-g="${b.g}" style="--lc:${COLOR[b.g]||'#8a94a6'}">
    <button class="heart" data-fav="${b.c}" aria-pressed="${!!ST().fav[b.c]}" aria-label="${esc(b.t)} 좋아요">${heartSvg}</button>
    <button class="open" data-c="${b.c}" aria-label="${esc(b.t)} 열기">
-    <div class="cv"><img loading="lazy" src="cov/${b.c}.jpg" alt="">${ST().read[b.c]?'<span class="stamp">'+star+'</span>':''}</div><span class="lvband">${lvTxt}<small>${lvNo}</small></span>
+    <div class="cv"><img loading="lazy" src="${covU(b.c)}" alt="">${ST().read[b.c]?'<span class="stamp">'+star+'</span>':''}</div><span class="lvband">${lvTxt}<small>${lvNo}</small></span>
     <div class="meta"><span class="code">${lbl}</span><span class="ic">${b.n?'<span>🔊 넘기는 책</span>':''}${qn?`<span class="qs">${bs!=null?'★'+bs+'/'+qn:'퀴즈 '+qn}</span>`:''}</span></div>
     <p class="ttl">${esc(b.t)}</p></button></div>`;
 }
@@ -836,9 +839,10 @@ function stats(){
 function lvTable(){
   const L=SHELVES.filter(s=>s.ar); if(!L.length) return '';
   return `<details class="lvt" open><summary>📏 레벨 안내 <small>AR·렉사일은 공식 측정값이 아닌 자체 추정치예요</small></summary><div class="lvscroll"><table>
-   <thead><tr><th>레벨</th><th>문장 수<small>(한 권)</small></th><th>AR 지수</th><th>렉사일</th><th>이런 아이에게</th></tr></thead><tbody>
+   <thead><tr><th>레벨</th><th>분량</th><th>AR 지수</th><th>렉사일</th><th>이런 아이에게</th></tr></thead><tbody>
    ${L.map(s=>`<tr><td>${chip(s.k)}</td><td>${s.s}</td><td>${s.ar}</td><td>${s.lx}</td><td>${s.who}</td></tr>`).join('')}
-   ${SHELVES.some(s=>s.k==='SP')?'<tr><td>'+chip('SP')+'</td><td colspan="4">번외편 · 레벨 2~3 수준 특별한 이야기</td></tr>':''}
+   ${SHELVES.some(s=>s.k==='WS')?'<tr><td>'+chip('WS')+'</td><td colspan="4">겨울 방학 특강 · Level 2 수준 겨울 이야기 8권</td></tr>':''}
+   ${SHELVES.some(s=>s.k==='SP')?'<tr><td>'+chip('SP')+'</td><td colspan="4">번외편 · SP-01은 레벨 2~3 수준, SP-02 크리스마스는 L2·L4·L5·L6 네 가지 판</td></tr>':''}
    </tbody></table></div></details>`;
 }
 function render(){
@@ -849,7 +853,7 @@ function render(){
     html += `<div class="intro"><div><h2>오늘은 어떤 책을 읽을까요?</h2><p>표지를 누르면 책을 넘기며 읽고 들을 수 있어요. 다 읽으면 퀴즈로 확인해요.</p></div>
       </div>${lvTable()}`;
     let any=false;
-    ['L1','L2','L3','L4','L5','SP','P'].forEach(g=>{
+    ['L1','L2','L3','L4','L5','L6','L7','WS','SP','P'].forEach(g=>{
       const l=filt(BOOKS.filter(b=>b.g===g)); if(!l.length) return; any=true;
       const s=SHELVES.find(x=>x.k===g);
       html += `<section class="sec"><h3>${chip(g)} ${s.en} <em>${s.ko} · ${l.length}권</em></h3><div class="grid">${l.map(card).join('')}</div></section>`;
@@ -871,7 +875,7 @@ function openModal(c){
   const sub = b.sub || (b.g==='SP'?'번외편 · Special':GNAME[b.g]+' · Book '+b.c.slice(3));
   const qn = (b.qz? b.qz.v.length+b.qz.s.length+(isEng(b)?b.qz.k.length:0) : 0), bs=ST().best[b.c];
   $('#modal').innerHTML = `
-   <div class="mcv"><img src="cov/${b.c}.jpg" alt="${esc(b.t)} 표지"></div>
+   <div class="mcv"><img src="${covU(b.c)}" alt="${esc(b.t)} 표지"></div>
    <div>
     <button class="x" aria-label="닫기" id="x">×</button>
     ${chip(b.g)}
@@ -910,8 +914,8 @@ function closeModal(){ $('#scrim').classList.remove('on'); }
 
 /* ---------- reader ---------- */
 const R = {b:null, mode:'spread', v:0, p:1, audio:null, stopAt:null, timer:null, snd:load('mm_snd',true), auto:false, lastV:-1, busy:false, back:false, autoT:null};
-function viewsOf(n){ const v=[[1]]; for(let k=1;2*k<=n;k++) v.push(2*k+1<=n?[2*k,2*k+1]:[2*k]); return v; }
-function vOfPage(p){ return p===1?0:Math.floor(p/2); }
+function viewsOf(n,b){ if(b&&b.pair==='odd'){ const v=[[1],[2]]; for(let p=3;p<=n;p+=2) v.push(p+1<=n?[p,p+1]:[p]); return v; } const v=[[1]]; for(let k=1;2*k<=n;k++) v.push(2*k+1<=n?[2*k,2*k+1]:[2*k]); return v; }
+function vOfPage(p,b){ b=b||R.b; if(b&&b.pair==='odd') return p<=2? p-1 : Math.floor((p+1)/2); return p===1?0:Math.floor(p/2); }
 function pgEl(c,p){
   const i=(p-1)%9, s=Math.floor((p-1)/9);
   return `<div class="pg" style="${pageBg(c,p)}"></div>`;
@@ -1028,7 +1032,7 @@ function go(dir){
 }
 function openReader(c, startView, back){
   const b=byC(c); if(!b||!b.n) return;
-  R.b=b; R.views=viewsOf(b.n); R.back=!!back; if(!back) R.logged=false; R.lastV=-1; R.auto=false;
+  R.b=b; R.views=viewsOf(b.n,b); R.back=!!back; if(!back) R.logged=false; R.lastV=-1; R.auto=false;
   if(R.audio){ stopAudio(); R.audio.src=''; }
   R.audio = new Audio('bk/'+c+'/a.mp3'); R.audio.preload='auto';
   $('#rTitle').textContent=b.t;
@@ -1040,7 +1044,7 @@ function openReader(c, startView, back){
   drawBook(); afterMove();
   for(let s=0;s*18<b.n;s++){ const im=new Image(); im.src=`bk/${c}/h${s}.webp`; }
 }
-function openReaderAtPage(c,p){ openReader(c, vOfPage(p), true); if(R.mode==='single'){ R.p=p; drawBook(); } }
+function openReaderAtPage(c,p){ openReader(c, vOfPage(p,byC(c)), true); if(R.mode==='single'){ R.p=p; drawBook(); } }
 function closeReader(){ cancelEnd(); stopAudio(); $('#reader').classList.remove('on'); if(!$('#quiz').classList.contains('on')) document.body.style.overflow=''; render(); }
 $('#rPrev').onclick=()=>go(-1); $('#rNext').onclick=()=>go(1);
 $('#rClose').onclick=closeReader;
@@ -1110,9 +1114,11 @@ function confetti(){ const c=document.createElement('div'); c.className='conf'; 
 /* ---------- quiz ---------- */
 const Z={};
 function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
-const isEng = b => b.g==='L3'||b.g==='L4'||b.g==='L5'||b.g==='F';
+const isEng = b => ['L3','L4','L5','L6','L7','F'].includes(b.lv||b.g);
 function L(ko,en){ return Z.eng? en : ko; }
-function picPage(p){ return (p%2===1 && p>=5)? p-1 : p; }
+let COVS={};
+function covU(c){ return COVS[c] || 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=='; }
+function picPage(p,b){ if(b&&b.pair==='odd') return (p%2===0 && p>=4)? p-1 : p; return (p%2===1 && p>=5)? p-1 : p; }
 /* 책 쪽은 18쪽씩 한 장(3칸 × 6줄)에 모여 있음. 한 장이 너무 크면 아이폰·아이패드에서 그림이 안 나와서 나눔 */
 function pageBg(c,p){ const b=byC(c), n=(b&&b.n)||p, s=Math.floor((p-1)/18), i=(p-1)%18, rows=Math.ceil(Math.min(18,n-s*18)/3), r=Math.floor(i/3); return `background-image:url(bk/${c}/h${s}.webp);background-size:300% ${rows*100}%;background-position:${(i%3)*50}% ${rows>1? r/(rows-1)*100 : 0}%`; }
 function iconBg(b,i){ const n=b.qz.w.length; return `background-image:url(bk/${b.c}/w.webp);background-size:${n*100}% 100%;background-position:${n>1?(i/(n-1)*100):0}% 0`; }
@@ -1168,7 +1174,7 @@ function drawStudy(){
     <div class="lword"><button class="spk" id="lsw" aria-label="Listen">${SPK}</button><span>${esc(w)}</span></div>
     ${mean?`<div class="lmean" id="lmean" style="${LS.mok?'':'visibility:hidden'}">${esc(mean)}</div>`:''}
     ${sTxt?`<div class="lsent"><button class="spk" id="lss" aria-label="Listen to the sentence">${SPK}</button><span>${markWord(sTxt,w)}</span>${pg?`<small>p.${pg}</small>`:''}</div>`:''}
-    ${en?`<div class="mchk"><p class="mq">${LS.b.g==='L4'||LS.b.g==='L5'||LS.b.g==='F'? `What does “${esc(w)}” mean?` : Z.eng? `Choose the meaning of “${esc(w)}”.` : `‘${esc(w)}’의 뜻을 골라요`}</p>
+    ${en?`<div class="mchk"><p class="mq">${['L4','L5','L6','L7','F'].includes(LS.b.lv||LS.b.g)? `What does “${esc(w)}” mean?` : Z.eng? `Choose the meaning of “${esc(w)}”.` : `‘${esc(w)}’의 뜻을 골라요`}</p>
       <div class="mopts">${(LS.mo=shuffle([en,...(wr||[])])).map((o,j)=>`<button class="mo${LS.mok&&o===en?' ok':''}" data-mo="${j}" ${LS.mok?'disabled':''}>${esc(o)}</button>`).join('')}</div></div>`:''}
     <div class="lnav"><button class="pv" id="lpv" ${LS.i?'':'disabled'}>← ${L('이전','Back')}</button>
       <div class="ldots">${L_.map((_,j)=>`<i class="${j===LS.i?'on':''}"></i>`).join('')}</div>
@@ -1241,7 +1247,7 @@ function weq(a,b){ if(a===b) return true; if(HOMOM[a]!=null && HOMOM[a]===HOMOM[
 function startRA(c){
   const b=byC(c); if(!b||!b.pages) return;
   Z.b=b; Z.eng=isEng(b); RA.b=b;
-  RA.list=viewsOf(b.n).map((pg,k)=>({k,pg,txt:k===0? b.t : pg.map(p=>b.pages[p]||'').filter(Boolean).join(' ')})).filter(v=>v.txt);
+  RA.list=viewsOf(b.n,b).map((pg,k)=>({k,pg,txt:k===0? b.t : pg.map(p=>b.pages[p]||'').filter(Boolean).join(' ')})).filter(v=>v.txt);
   RA.words=[]; RA.list.forEach((v,vi)=>{ (v.txt.match(/[A-Za-z0-9’']+/g)||[]).forEach(w=>RA.words.push({w:nw(w),vi})); });
   RA.T=''; RA.P=''; RA.v=0; RA.live=false; RA.finishing=false; RA.userStop=false; RA.hit=new Array(RA.words.length).fill(false); RA.started=false;
   if(!RA.audio){ RA.audio=new Audio(); RA.audio.addEventListener('timeupdate',()=>{ if(RA.stop!=null && RA.audio.currentTime>=RA.stop){ RA.audio.pause(); RA.stop=null; } }); }
@@ -1376,11 +1382,11 @@ function drawItem(){
   else if(t==='wp'){ const w=b.qz.w[q[1]]; left=art(frame(1)); head=`Find “${esc(w)}”.`; help=L('듣고 알맞은 그림을 골라요.','Listen and choose the picture.'); sayText=w;
     Z.opts=shuffle(q[2].map((k,i)=>({k,ok:i===0})));
     body=`<div class="ans pics">${Z.opts.map((o,i)=>`<button class="tile pic" data-i="${i}" aria-label="picture ${i+1}"><div class="ic" style="${iconBg(b,o.k)}"></div></button>`).join('')}</div>`; }
-  else if(t==='d'){ left=art(frame(picPage(q[1]))); head=`Which word means “${esc(q[2])}”?`; help='Choose the word.'; sayText=`Which word means ${q[2]}?`;
+  else if(t==='d'){ left=art(frame(picPage(q[1],Z.b))); head=`Which word means “${esc(q[2])}”?`; help='Choose the word.'; sayText=`Which word means ${q[2]}?`;
     Z.opts=shuffle(q[3].map((o,i)=>({label:o,ok:i===0})));
     body=`<div class="ans">${Z.opts.map((o,i)=>`<button class="tile" data-i="${i}"><span class="k">${'ABC'[i]}</span><span>${esc(o.label)}</span></button>`).join('')}</div>`; }
   else {
-    left=art(frame(picPage(q[1])));
+    left=art(frame(picPage(q[1],Z.b)));
     let en, ko='';
     if(t==='w'){ en=`What does “${q[2]}” mean?`; ko=`‘${q[2]}’는 무슨 뜻일까요?`; }
     else if(t==='e'){ en=`What does “${q[2]}” mean?`; }
@@ -1479,7 +1485,7 @@ function pick(btn, ok){
 function drawSpeak(it){
   const b=Z.b, [p,qs,model]=it.q;
   Z.said=''; Z.spDone=false;
-  $('#qzMain').innerHTML = art(frame(picPage(p))) + `<div class="qcard">
+  $('#qzMain').innerHTML = art(frame(picPage(p,Z.b))) + `<div class="qcard">
      <div class="guide2"><img src="maxface.png" alt=""><div class="bub" id="bub">Answer in a full sentence!</div></div>
      <div class="qq"><button class="spk" id="spk" aria-label="Listen">${SPK}</button><span>${esc(qs)}</span></div>
      <p class="qhelp">Say your answer. Start with who or what. ✔ Use a full sentence.</p>
@@ -1697,7 +1703,7 @@ async function drawReport(){
     h+=`<div class="rp-tw"><table class="rp-tbl"><thead><tr><th>책</th><th>읽기</th><th>낭독</th><th>단어</th><th>이야기</th><th class="hm">말하기</th><th class="hm">다시 볼 것</th></tr></thead><tbody>`;
     R.rows.forEach((r,i)=>{ const b=byC(r.c)||{t:r.c,g:''}; const tm=new Date(r.t); const q=r.qz;
       const wrong=[...(q&&q.wrong||[]),...(r.ra&&r.ra.miss||[])];
-      h+=`<tr><td class="bk"><div class="rp-bk"><img src="cov/${r.c}.jpg" alt=""><div><h4>${esc(b.t)}</h4><small>${GNAME[b.g]||''}${RP.mode==='week'?' · '+r.d.slice(5).replace('-','/'):''} · ${tm.getHours()}:${String(tm.getMinutes()).padStart(2,'0')}</small></div></div></td>
+      h+=`<tr><td class="bk"><div class="rp-bk"><img src="${covU(r.c)}" alt=""><div><h4>${esc(b.t)}</h4><small>${GNAME[b.g]||''}${RP.mode==='week'?' · '+r.d.slice(5).replace('-','/'):''} · ${tm.getHours()}:${String(tm.getMinutes()).padStart(2,'0')}</small></div></div></td>
        <td>${r.read?'<span class="rp-c g">✓</span>':'<span class="rp-none">읽는 중</span>'}</td>
        <td>${r.ra?`<span class="rp-c ${rpCls(r.ra.score)}">${r.ra.score}</span>`:'<span class="rp-none">–</span>'}</td>
        <td>${q?rpCell(q.v[0],q.v[1]):'<span class="rp-none">–</span>'}</td><td>${q?rpCell(q.s[0],q.s[1]):'<span class="rp-none">–</span>'}</td>
@@ -1729,7 +1735,7 @@ function pnInfo(){
 function drawParent(){
   const I=pnInfo(), R=I.R;
   const bk=I.books.map(r=>{ const b=byC(r.c)||{t:r.c}; const q=r.qz; const qp=q?Math.round(100*(q.v[0]+q.s[0]+(q.k?q.k[0]:0))/(q.v[1]+q.s[1]+(q.k?q.k[1]:0))):null;
-    return `<div class="pn-bk"><img src="cov/${r.c}.jpg" alt=""><div><h5>${esc(b.t)}</h5><small>${[r.ra?'낭독 '+r.ra.score+'점':'', qp!=null?'퀴즈 '+qp+'%':''].filter(Boolean).join(' · ')||'읽는 중'}</small></div>${r.read?'<em>✓</em>':''}</div>`; }).join('');
+    return `<div class="pn-bk"><img src="${covU(r.c)}" alt=""><div><h5>${esc(b.t)}</h5><small>${[r.ra?'낭독 '+r.ra.score+'점':'', qp!=null?'퀴즈 '+qp+'%':''].filter(Boolean).join(' · ')||'읽는 중'}</small></div>${r.read?'<em>✓</em>':''}</div>`; }).join('');
   $('#pnCard').innerHTML=`<div class="pn-hd"><div class="eb">MYSTEP · ${I.wk?'이번 주':'오늘'}의 영어 독서</div><h3>${esc(I.head).replace('\n','<br>')} 📚</h3><small>${I.date}</small></div>
    <div class="pn-bd"><div class="pn-st"><div style="background:#E7F0FB"><b style="color:#2F5F99">${R.raAvg==null?'–':R.raAvg}</b><span>낭독 평균</span></div><div style="background:#E3F4EC"><b style="color:#318A6F">${R.acc==null?'–':R.acc+'%'}</b><span>퀴즈 정답</span></div><div style="background:#FFF6D6"><b style="color:#B07A00">${R.sp}</b><span>말한 문장</span></div></div>
    ${I.note?`<div class="pn-note">💬 <b>선생님 한마디</b>\n${esc(I.note)}</div>`:''}
@@ -1765,7 +1771,7 @@ async function pnImage(){
   if(R.miss.length){ c.fillStyle='#1F2A55'; c.font=`800 13.5px ${F}`; c.fillText('집에서 한 번 더 읽어 볼 단어',P,y+14); let x=P, yy=y+26; c.font=`800 12.5px ${F}`;
     R.miss.slice(0,8).forEach(w=>{ const tw=c.measureText(w).width+22; if(x+tw>W-P){ return; } c.fillStyle='#FBE7E1'; rrect(x,c,yy,tw,24,12); c.fill(); c.fillStyle='#C2502F'; c.fillText(w,x+11,yy+17); x+=tw+6; }); y+=64; }
   c.fillStyle='#1F2A55'; c.font=`800 13.5px ${F}`; c.fillText(`${I.wk?'이번 주':'오늘'} 읽은 책`,P,y+14); y+=26;
-  const imgs=await Promise.all(I.books.map(r=>new Promise(res=>{ const im=new Image(); im.onload=()=>res(im); im.onerror=()=>res(null); im.src='cov/'+r.c+'.jpg'; })));
+  const imgs=await Promise.all(I.books.map(r=>new Promise(res=>{ const im=new Image(); im.onload=()=>res(im); im.onerror=()=>res(null); im.src=covU(r.c); })));
   I.books.forEach((r,i)=>{ const b=byC(r.c)||{t:r.c}; c.strokeStyle='#EADFC8'; c.beginPath(); c.moveTo(P,y); c.lineTo(W-P,y); c.stroke();
     if(imgs[i]) c.drawImage(imgs[i],P,y+7,32,45); c.fillStyle='#1F2A55'; c.font=`600 14.5px Fredoka,${F}`; let t=b.t; while(c.measureText(t).width>W-2*P-80 && t.length>4) t=t.slice(0,-2); if(t!==b.t) t+='…'; c.fillText(t,P+44,y+26);
     const q=r.qz; const qp=q?Math.round(100*(q.v[0]+q.s[0]+(q.k?q.k[0]:0))/(q.v[1]+q.s[1]+(q.k?q.k[1]:0))):null;
@@ -1781,13 +1787,13 @@ async function pnImage(){
 /* ---------- quiz shelf on main ---------- */
 let qLv='L1';
 function quizShelf(){
-  const lvls=['L1','L2','L3','L4','L5','SP'].filter(g=>BOOKS.some(b=>b.g===g&&b.qz));
+  const lvls=['L1','L2','L3','L4','L5','L6','L7','WS','SP'].filter(g=>BOOKS.some(b=>b.g===g&&b.qz));
   if(!lvls.length) return '';
   if(!lvls.includes(qLv)) qLv=lvls[0];
   const list=BOOKS.filter(b=>b.g===qLv&&b.qz);
   return `<section class="qshelf"><div class="hd"><h3>✏️ 퀴즈만 풀기</h3>${lvls.map(g=>`<button class="lv" data-lv="${g}" aria-pressed="${g===qLv}">${GNAME[g]}</button>`).join('')}</div>
    <div class="qrow">${list.map(b=>{ const n=b.qz.v.length+b.qz.s.length+(isEng(b)?b.qz.k.length:0), bs=ST().best[b.c];
-     return `<button class="qt" data-quiz="${b.c}"><img src="cov/${b.c}.jpg" alt=""><b>${esc(b.t)}</b><span>${n}문제${bs!=null?' · 최고 ★'+bs:''}</span><span class="go2">퀴즈 시작</span></button>`; }).join('')}</div></section>`;
+     return `<button class="qt" data-quiz="${b.c}"><img src="${covU(b.c)}" alt=""><b>${esc(b.t)}</b><span>${n}문제${bs!=null?' · 최고 ★'+bs:''}</span><span class="go2">퀴즈 시작</span></button>`; }).join('')}</div></section>`;
 }
 
 /* ---------- wiring ---------- */
@@ -1866,7 +1872,7 @@ function lnWireNav(total, redraw){
 }
 function lnIntro(){
   const b=LN.b;
-  $('#lnMain').innerHTML=`<div class="ln-row"><div class="ln-pic"><img src="cov/${b.c}.jpg" alt="${lnEsc(b.t)} 표지"></div>
+  $('#lnMain').innerHTML=`<div class="ln-row"><div class="ln-pic"><img src="${covU(b.c)}" alt="${lnEsc(b.t)} 표지"></div>
    <div class="ln-side">${chip(b.g)}<div class="ln-q">${lnEsc(b.t)}</div>
     <div class="ln-flow">${LSTEPS.slice(1).map((x,i)=>`<div class="${x.k==='self'?'self':''}"><b>${x.min}분</b><span>${i+1}. ${x.ko}</span><small>${x.k==='self'?'아이들이 스스로':'선생님과 함께'}</small></div>`).join('')}</div>
     <p style="margin:0;font-size:17px;color:#3D4A73">선생님과 함께 24분 + 혼자 워크북 10분. 위쪽 단계 탭을 눌러 언제든 이동할 수 있어요.</p>
@@ -1880,7 +1886,7 @@ function lnCover(){
    ['Where are they?','어디에 있나요?'],
    ['What will happen?','어떤 일이 생길까요?']];
   $('#lnMain').innerHTML=lnHead('표지를 보고 이야기해요', LN.eng?'Look at the cover and talk.':'표지를 보며 영어로 묻고, 아이들이 단어로 대답해도 좋아요.')+
-   `<div class="ln-row"><div class="ln-pic"><img src="cov/${b.c}.jpg" alt="${lnEsc(b.t)} 표지"></div><div class="ln-side">
+   `<div class="ln-row"><div class="ln-pic"><img src="${covU(b.c)}" alt="${lnEsc(b.t)} 표지"></div><div class="ln-side">
     <div class="ln-card"><button class="spk" data-say="${lnEsc(b.t)}" aria-label="제목 듣기">${SPK}</button><span>“${lnEsc(b.t)}”<small>${LN.eng?'Read the title together.':'제목을 같이 읽어요'}</small></span></div>
     ${P.map(p=>`<div class="ln-card"><button class="spk" data-say="${p[0]}" aria-label="듣기">${SPK}</button><span>${p[0]}${LN.eng?'':`<small>${p[1]}</small>`}</span></div>`).join('')}
     <div><button class="ln-btn main" id="lnNx">단어 배우러 가기 →</button></div></div></div>`;
@@ -1889,7 +1895,7 @@ function lnCover(){
 }
 function lnPic(it){ const b=LN.b; if(it[1]>=0) return `<div class="ic" style="${iconBg(b,it[1])}"></div>`;
   const pg=+(((it[3]||'').match(/^Page (\d+)/)||[])[1]||0);
-  return pg? `<div style="width:100%;aspect-ratio:635/900;max-height:56vh;border-radius:10px;${pageBg(b.c,picPage(pg))}"></div>` : `<div class="bw">${lnEsc(it[0])}</div>`; }
+  return pg? `<div style="width:100%;aspect-ratio:635/900;max-height:56vh;border-radius:10px;${pageBg(b.c,picPage(pg,b))}"></div>` : `<div class="bw">${lnEsc(it[0])}</div>`; }
 function lnWords(){
   const W=LN.words; if(!W.length){ return lnGo(LN.s+1); }
   const it=W[LN.i], [w,ix,ko,sent,mean]=it, s=(sent||'').replace(/^Page \d+ · /,''), pg=((sent||'').match(/^Page (\d+)/)||[])[1];
@@ -1920,7 +1926,7 @@ function lnWQ(){
 function lnRead(){
   const b=LN.b;
   $('#lnMain').innerHTML=lnHead('책을 같이 읽어요', '책을 펼치면 원어민 소리가 나와요. 다 읽으면 닫기(×)를 눌러 이 화면으로 돌아와요.')+
-   `<div class="ln-row"><div class="ln-pic"><img src="cov/${b.c}.jpg" alt=""></div><div class="ln-side">
+   `<div class="ln-row"><div class="ln-pic"><img src="${covU(b.c)}" alt=""></div><div class="ln-side">
     <div class="ln-card">① 처음엔 원어민 소리를 듣기만 해요</div>
     <div class="ln-card">② 두 번째는 한 쪽씩 따라 읽어요</div>
     <div class="ln-card">③ 그림 속에서 오늘 배운 단어를 찾아요</div>
@@ -1942,7 +1948,7 @@ function lnWB(){
   else if(t==='k') body=`<div class="ln-card" style="font-size:20px">${LN.eng?'Answer in a sentence. Say it first, then write it.':'문장으로 말한 뒤 써요.'}</div>`;
   const exp = t==='k'? `Model answer: ${q[2]}` : (q[4]||'');
   $('#lnMain').innerHTML=lnHead('워크북 같이 하기', `워크북 순서: Yes or No → Fill It In → Reading Quiz → Story Order${LN.eng?' → Answer in Sentences':''}`)+
-   `<div class="ln-row"><div class="ln-pic"><div class="pgv" style="width:100%;aspect-ratio:635/900;max-height:56vh;border-radius:10px;${pageBg(LN.b.c,picPage(pg||3))}"></div></div><div class="ln-side">
+   `<div class="ln-row"><div class="ln-pic"><div class="pgv" style="width:100%;aspect-ratio:635/900;max-height:56vh;border-radius:10px;${pageBg(LN.b.c,picPage(pg||3,LN.b))}"></div></div><div class="ln-side">
     <span class="ln-tag">${WBSEC[t]} · p.${pg}</span>
     <div class="ln-q"><button class="ln-spk" id="lnQs" aria-label="문제 듣기" style="display:inline-grid;vertical-align:middle;margin-right:10px">${SPK}</button>${qHTML}${ko?`<span class="ko">${lnEsc(ko)}</span>`:''}</div>
     ${body}
@@ -2003,6 +2009,7 @@ $('#addkid').onclick=()=>{ addKid($('#newkid').value); $('#newkid').value=''; };
 $('#newkid').addEventListener('keydown',e=>{ if(e.key==='Enter'){ addKid(e.target.value); e.target.value=''; } });
 $('#guest').onclick=()=>{ save('mm_guest',true); setKid(null); closePick(); };
 setT(teacher); fromHash(); tabs(); render(); loadRoster(false); capInit();
+fetch('covs.json').then(r=>r.json()).then(j=>{ COVS=j; render(); }).catch(()=>{});
 </script>
 </body>
 </html>
