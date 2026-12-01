@@ -54,13 +54,20 @@ h1 small{display:block;font-family:'Noto Sans KR',system-ui,-apple-system,sans-s
 .lvt table{border-collapse:collapse;width:100%;font-size:13px;min-width:520px}
 .lvt th,.lvt td{padding:7px 8px;border-top:1px solid var(--line);text-align:left;white-space:nowrap}
 .lvt th{color:var(--mute);font-weight:700;font-size:12px}
-.lvt table.lvh{table-layout:fixed;min-width:760px}
-.lvt table.lvh th:first-child{width:86px}
-.lvt table.lvh thead th{text-align:center;border-top:0}
-.lvt table.lvh td{text-align:center;white-space:normal;vertical-align:top}
-.lvt .lvwho{display:block;font-size:12px;line-height:1.45;color:var(--ink);word-break:keep-all}
+.lvstair{display:flex;align-items:flex-end;gap:8px;margin:12px 0 0;overflow-x:auto;padding:4px 2px 0}
+.lvstep{flex:1 0 72px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;background:none;border:0;padding:0;cursor:pointer;font:inherit}
+.lvcov{width:56px;aspect-ratio:360/511;object-fit:cover;border-radius:3px 6px 6px 3px;box-shadow:0 4px 10px -6px rgba(31,58,95,.6);transition:transform .15s}
+.lvbar{width:100%;background:var(--lc);opacity:.55;border-radius:8px 8px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:7px;color:#fff;transition:opacity .15s}
+.lvbar b{font-size:14px;line-height:1}.lvbar small{font-size:10.5px;margin-top:3px;opacity:.95}
+.lvstep.on .lvbar,.lvstep:hover .lvbar{opacity:1}.lvstep.on .lvcov{transform:translateY(-4px) scale(1.06)}
+.lvdet{border-top:3px solid var(--lc);background:#FFFDF8;border-radius:0 0 12px 12px;padding:12px 14px;margin-bottom:4px}
+.lvdh{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px;color:var(--ink)}
+.lvdg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.lvd{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 10px}.lvd small{display:block;font-size:11.5px;color:var(--mute)}.lvd b{display:block;font-size:14px;margin-top:2px;word-break:keep-all}
+@media(max-width:640px){.lvd b{font-size:12.5px;overflow-wrap:anywhere}.lvstep{flex-basis:58px}.lvcov{width:44px}}
 .lvex{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:12.5px;color:var(--mute)}
 .lvex span{display:inline-flex;align-items:center;gap:6px}
+.lvdh .chip,.lvex .chip{white-space:nowrap;flex:none}
 .lvt th small{font-weight:500;margin-left:2px}
 .lvline{margin-top:6px;font-size:13px;color:var(--mute)}
 .guide span{background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:12.5px;color:var(--mute)}
@@ -947,14 +954,20 @@ function stats(){
   $('#nRead').textContent = Object.keys(ST().read).filter(k=>ST().read[k]).length;
   $('#nStar').textContent = Object.values(ST().best).reduce((a,b)=>a+(+b||0),0);
 }
+let LVSEL=0;
+function lvRep(k){ const b=BOOKS.find(x=>x.g===k&&!x.hide&&x.n)||BOOKS.find(x=>x.g===k&&!x.hide); return b?b.c:''; }
+function lvDetail(s){ return [['분량',s.s],['AR 지수',s.ar],['렉사일',s.lx]].map(x=>`<div class="lvd"><small>${x[0]}</small><b>${x[1]}</b></div>`).join(''); }
+function lvSel(i){ const L=SHELVES.filter(s=>s.ar); if(!L[i]) return; LVSEL=i; document.querySelectorAll('.lvstep').forEach((el,j)=>el.classList.toggle('on',j===i)); const d=document.getElementById('lvDet'); if(d){ d.style.setProperty('--lc',COLOR[L[i].k]); d.innerHTML=`<div class="lvdh">${chip(L[i].k)}<span>${L[i].who}</span></div><div class="lvdg">${lvDetail(L[i])}</div>`; } }
 function lvTable(){
-  const L=SHELVES.filter(s=>s.ar); if(!L.length) return '';
-  const row=(h,f)=>`<tr><th>${h}</th>${L.map(s=>`<td>${f(s)}</td>`).join('')}</tr>`;
+  const L=SHELVES.filter(s=>s.ar); if(!L.length) return ''; if(LVSEL>=L.length) LVSEL=0;
+  const n=L.length, s0=L[LVSEL];
   const ex=[SHELVES.some(s=>s.k==='WS')?chip('WS')+' 겨울 방학 특강 · Level 2 수준 겨울 이야기 8권':'', SHELVES.some(s=>s.k==='SP')?chip('SP')+' SP-01은 레벨 2~3 수준, SP-02 크리스마스는 L2·L4·L5·L6 네 가지 판':''].filter(Boolean);
-  return `<details class="lvt" open><summary><i class=ic-level></i> 레벨 안내 <small>AR·렉사일은 공식 측정값이 아닌 자체 추정치예요</small></summary><div class="lvscroll"><table class="lvh">
-   <thead><tr><th></th>${L.map(s=>`<th>${chip(s.k)}</th>`).join('')}</tr></thead><tbody>
-   ${row('분량',s=>s.s)}${row('AR 지수',s=>s.ar)}${row('렉사일',s=>s.lx)}${row('이런 아이에게',s=>`<span class="lvwho">${s.who}</span>`)}
-   </tbody></table></div>${ex.length?`<div class="lvex">${ex.map(x=>`<span>${x}</span>`).join('')}</div>`:''}</details>`;
+  return `<details class="lvt" open><summary><i class=ic-level></i> 레벨 안내 <small>계단을 누르면 설명이 바뀌어요 · AR·렉사일은 공식 측정값이 아닌 자체 추정치예요</small></summary>
+   <div class="lvstair">${L.map((s,i)=>{ const c=lvRep(s.k); return `<button class="lvstep${i===LVSEL?' on':''}" style="--lc:${COLOR[s.k]}" onclick="lvSel(${i})" aria-label="${GNAME[s.k]||s.k}">
+     ${c?`<img class="lvcov" src="${covU(c)}" alt="">`:''}
+     <span class="lvbar" style="height:${50+Math.round(i*(76/(Math.max(n-1,1))))}px;color:${CHIPTXT[s.k]||'#fff'}"><b>${(GNAME[s.k]||s.k).replace('Level ','L')}</b><small>AR ${s.ar}</small></span></button>`; }).join('')}</div>
+   <div class="lvdet" id="lvDet" style="--lc:${COLOR[s0.k]}"><div class="lvdh">${chip(s0.k)}<span>${s0.who}</span></div><div class="lvdg">${lvDetail(s0)}</div></div>
+   ${ex.length?`<div class="lvex">${ex.map(x=>`<span>${x}</span>`).join('')}</div>`:''}</details>`;
 }
 function render(){
   stats();
