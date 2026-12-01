@@ -54,6 +54,13 @@ h1 small{display:block;font-family:'Noto Sans KR',system-ui,-apple-system,sans-s
 .lvt table{border-collapse:collapse;width:100%;font-size:13px;min-width:520px}
 .lvt th,.lvt td{padding:7px 8px;border-top:1px solid var(--line);text-align:left;white-space:nowrap}
 .lvt th{color:var(--mute);font-weight:700;font-size:12px}
+.lvt table.lvh{table-layout:fixed;min-width:760px}
+.lvt table.lvh th:first-child{width:86px}
+.lvt table.lvh thead th{text-align:center;border-top:0}
+.lvt table.lvh td{text-align:center;white-space:normal;vertical-align:top}
+.lvt .lvwho{display:block;font-size:12px;line-height:1.45;color:var(--ink);word-break:keep-all}
+.lvex{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:12.5px;color:var(--mute)}
+.lvex span{display:inline-flex;align-items:center;gap:6px}
 .lvt th small{font-weight:500;margin-left:2px}
 .lvline{margin-top:6px;font-size:13px;color:var(--mute)}
 .guide span{background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:12.5px;color:var(--mute)}
@@ -942,12 +949,12 @@ function stats(){
 }
 function lvTable(){
   const L=SHELVES.filter(s=>s.ar); if(!L.length) return '';
-  return `<details class="lvt" open><summary><i class=ic-level></i> 레벨 안내 <small>AR·렉사일은 공식 측정값이 아닌 자체 추정치예요</small></summary><div class="lvscroll"><table>
-   <thead><tr><th>레벨</th><th>분량</th><th>AR 지수</th><th>렉사일</th><th>이런 아이에게</th></tr></thead><tbody>
-   ${L.map(s=>`<tr><td>${chip(s.k)}</td><td>${s.s}</td><td>${s.ar}</td><td>${s.lx}</td><td>${s.who}</td></tr>`).join('')}
-   ${SHELVES.some(s=>s.k==='WS')?'<tr><td>'+chip('WS')+'</td><td colspan="4">겨울 방학 특강 · Level 2 수준 겨울 이야기 8권</td></tr>':''}
-   ${SHELVES.some(s=>s.k==='SP')?'<tr><td>'+chip('SP')+'</td><td colspan="4">번외편 · SP-01은 레벨 2~3 수준, SP-02 크리스마스는 L2·L4·L5·L6 네 가지 판</td></tr>':''}
-   </tbody></table></div></details>`;
+  const row=(h,f)=>`<tr><th>${h}</th>${L.map(s=>`<td>${f(s)}</td>`).join('')}</tr>`;
+  const ex=[SHELVES.some(s=>s.k==='WS')?chip('WS')+' 겨울 방학 특강 · Level 2 수준 겨울 이야기 8권':'', SHELVES.some(s=>s.k==='SP')?chip('SP')+' SP-01은 레벨 2~3 수준, SP-02 크리스마스는 L2·L4·L5·L6 네 가지 판':''].filter(Boolean);
+  return `<details class="lvt" open><summary><i class=ic-level></i> 레벨 안내 <small>AR·렉사일은 공식 측정값이 아닌 자체 추정치예요</small></summary><div class="lvscroll"><table class="lvh">
+   <thead><tr><th></th>${L.map(s=>`<th>${chip(s.k)}</th>`).join('')}</tr></thead><tbody>
+   ${row('분량',s=>s.s)}${row('AR 지수',s=>s.ar)}${row('렉사일',s=>s.lx)}${row('이런 아이에게',s=>`<span class="lvwho">${s.who}</span>`)}
+   </tbody></table></div>${ex.length?`<div class="lvex">${ex.map(x=>`<span>${x}</span>`).join('')}</div>`:''}</details>`;
 }
 function render(){
   stats();
