@@ -729,6 +729,21 @@ b.gA,b.gB,b.gC,b.gD{color:#fff;border-radius:8px;padding:2px 9px;font-family:'Fr
 .btbar i b{display:block;height:100%;background:var(--navy);border-radius:6px}
 .btbar em{font-style:normal;color:var(--mute);text-align:right}
 .bthint{background:#FFF6DA;border-radius:12px;padding:8px 12px;margin:10px 0 4px}
+.btpt{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;background:#1E6B34;color:#fff;font-size:13px;margin-right:4px;vertical-align:2px}
+.bthint{margin-top:8px;background:#fff;border:2px dashed #BFD9C6;color:#1E6B34;border-radius:12px;padding:5px 12px;font:inherit;font-size:15px;cursor:pointer}
+.btlad{display:flex;gap:5px;margin-top:8px}.btlad span{min-width:26px;height:26px;padding:0 6px;border-radius:8px;display:grid;place-items:center;font-family:'Fredoka',ui-rounded,sans-serif;font-size:14px;background:#F1EADB;color:#A89D88}
+.btlad span.own{background:#2F7FD1;color:#fff}.btlad span.help{background:#CFE2F6;color:#2F5F99}.btlad span.miss{background:#F1EADB;color:#C9BFAE;text-decoration:line-through}
+.btmeter{display:flex;gap:4px;margin-top:8px}.btmeter span{padding:2px 8px;border-radius:6px;background:#FFF1D2;color:#7A5A00;font-family:'Fredoka',ui-rounded,sans-serif}
+.btstage{font-size:17px;color:var(--mute);margin:10px 0 4px}.btstage b{color:var(--navy);font-size:20px}
+.btstairs{display:flex;align-items:flex-end;gap:5px;justify-content:center;margin:6px 0}.btstairs span{width:38px;border-radius:7px 7px 0 0;background:#EDE5D3;color:#A89D88;font-family:'Fredoka',ui-rounded,sans-serif;font-size:13px;display:flex;justify-content:center;padding-top:3px}
+.btstairs span.past{background:#A9C8EC;color:#1F2A55}.btstairs span.now{background:#2F7FD1;color:#fff}
+.btintro .btstairs{justify-content:flex-start}
+.btup{font-weight:800;color:#1E6B34;margin:6px 0 12px}.btup.soft{font-weight:600;color:var(--mute);font-size:14px}
+.btgrow em{display:block;font-style:normal;font-size:12px;font-weight:800}.btgrow em.up{color:#1E6B34}.btgrow em.dn{color:#B84A2A}
+.btmine{background:#FFF6DA;border-radius:16px;padding:12px 16px;margin:10px auto;text-align:left;max-width:640px}.btmine.q{background:#E7F0FB}
+.btmine small{display:block;font-weight:800;color:#7A5A00;font-size:13px}.btmine.q small{color:#2F5F99}.btmine q{display:block;font-size:19px;font-weight:700;color:var(--ink);margin-top:4px}.btmine p{margin:6px 0 0;color:#1E6B34;font-size:15px}
+.btkey{font-size:13px;color:var(--mute);margin-top:10px}.btkey span{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:5px;font-size:12px;margin:0 2px}.btkey .own{background:#2F7FD1;color:#fff}.btkey .help{background:#CFE2F6;color:#2F5F99}.btkey .miss{background:#F1EADB;color:#C9BFAE}
+.pn-mine{background:#FFF6DA;border-radius:12px;padding:9px 12px;margin-top:6px}.pn-mine q{display:block;font-weight:700;color:#5A4300}.pn-mine small{display:block;color:#8A7F6C;font-size:12px;margin-top:2px}
 .btsum{max-width:760px;margin:0 auto}
 .btlist{display:grid;gap:10px;text-align:left}
 .btitem{background:#fff;border-radius:16px;padding:12px 16px;box-shadow:0 4px 0 #E3D5B8}
@@ -1043,7 +1058,7 @@ function openModal(c){
        :`<a class="btn main" href="${d(b.pdf)}" target="_blank" rel="noopener"><span class="bi"><i class=ic-book></i></span><span>교재 보기<small>학생 교재 PDF (구글 드라이브)</small></span></a>`}
      ${b.n&&b.au&&b.pages?`<button class="btn" id="mRA"><span class="bi" style="background:#FDECEA"><i class=ic-mic></i></span><span>낭독하기<small>책을 보며 처음부터 끝까지 쭉 소리 내어 읽고 점수 받기${ST().ra&&ST().ra[b.c]!=null?' · 최고 '+ST().ra[b.c]+'점':''}</small></span></button>`:''}
      ${qn&&!canQuiz(b)?`<span class="btn qzb lock"><span class="bi"><i class=ic-lock></i></span><span>퀴즈 · ${qn}문제<small>책을 끝까지 읽으면 열려요</small></span></span>`:''}${qn&&canQuiz(b)?`<button class="btn qzb" id="mQuiz"><span class="bi"><i class=ic-pencil></i></span><span>${bs!=null?'퀴즈 다시 도전':'퀴즈 풀기'} · ${qn}문제<small>${isEng(b)?'Words':'단어'} ${b.qz.v.length} · ${isEng(b)?'Story':'이야기'} ${b.qz.s.length}${b.qz.k.length?' · '+(isEng(b)?'Speaking':'말하기')+' '+b.qz.k.length:''}${bs!=null?' · 최고 ★'+bs:''}</small></span></button>`:''}
-     ${b.pages&&b.n&&!/^(P|SW|VB)$/.test(b.g)?(canQuiz(b)?`<button class="btn" id="mBT"><span class="bi" style="background:#E9F6EC"><i class=ic-chat></i></span><span>맥스와 북토킹<small>맥스가 5가지를 묻고, 영어로 대답하면 A~D 등급${ST().bt&&ST().bt[b.c]?' · 최고 '+ST().bt[b.c].g:''}</small></span></button>`:`<span class="btn qzb lock"><span class="bi"><i class=ic-lock></i></span><span>맥스와 북토킹<small>책을 끝까지 읽으면 열려요</small></span></span>`):''}
+     ${b.pages&&b.n&&!/^(P|SW|VB)$/.test(b.g)?(canQuiz(b)?`<button class="btn" id="mBT"><span class="bi" style="background:#E9F6EC"><i class=ic-chat></i></span><span>맥스와 북토킹<small>짧게 시작해 OREO까지, 한 칸씩 길게 말해요${ST().btStage?' · 지금 '+ST().btStage+'단계':''}</small></span></button>`:`<span class="btn qzb lock"><span class="bi"><i class=ic-lock></i></span><span>맥스와 북토킹<small>책을 끝까지 읽으면 열려요</small></span></span>`):''}
      ${b.wbk&&byC(b.wbk)&&byC(b.wbk).n?`<button class="btn" id="mWbk"><span class="bi" style="background:#E9F6EC"><i class=ic-pencil></i></span><span>워크북 넘겨보기<small>${esc(byC(b.wbk).t)}</small></span></button>`:''}
      ${(b.pbs||[]).filter(x=>byC(x)&&byC(x).n).map(x=>`<button class="btn" data-pb="${x}"><span class="bi" style="background:#FDECEA"><i class=ic-book></i></span><span>파닉스 그림책 · ${esc(byC(x).t)}<small>${esc(byC(x).sub||'')}</small></span></button>`).join('')}
      ${teacher&&b.qz&&b.qz.l&&b.qz.l.length?`<button class="btn" id="mLesson"><span class="bi" style="background:#FFF3C4"><i class=ic-board></i></span><span>수업하기 · 35분<small>표지 → 단어 → 단어 퀴즈 → 책 → 워크북 같이 24분 + 혼자 10분 (TV용)</small></span></button>`:''}
@@ -1936,15 +1951,16 @@ function rpDays(){ const d=$('#rDate').value||today(); if(RP.mode==='day') retur
 function rpCls(p){ return p>=85?'g':p>=70?'b':'r'; }
 function rpCell(a,b,txt){ if(!b) return '<span class="rp-none">–</span>'; const p=Math.round(100*a/b); return `<span class="rp-c ${rpCls(p)}">${txt||a+'/'+b}</span>`; }
 async function rpCollect(id){
-  const days=rpDays(); const rows=[]; let qa=0,qb=0,ra=[],sp=0,reads=0; const miss=new Set();
+  const days=rpDays(); const rows=[]; let qa=0,qb=0,ra=[],sp=0,reads=0; const miss=new Set(), mine=[];
   for(const d of days){ const items=await dayItems(id,d); const by={};
     items.forEach(x=>{ if(!x.book) return; (by[x.book]=by[x.book]||[]).push(x); });
     Object.keys(by).forEach(c=>{ const ev=by[c]; const read=ev.some(x=>x.type==='read'); const r=ev.filter(x=>x.type==='ra').pop(); const q=ev.filter(x=>x.type==='quiz'&&!x.retry).pop();
       if(read) reads++; if(r){ ra.push(r.score); (r.miss||[]).forEach(w=>miss.add(w)); }
       if(q){ qa+=q.v[0]+q.s[0]+(q.k?q.k[0]:0); qb+=q.v[1]+q.s[1]+(q.k?q.k[1]:0); sp+=(q.speak||[]).filter(s=>s.a).length; }
+      ev.filter(x=>x.type==='booktalk').forEach(x=>{ sp+=(x.gr&&x.gr.sent)||(x.qa||[]).filter(a=>a.a).length; if(x.mine&&x.mine.a) mine.push({c,a:x.mine.a,stage:x.gr&&x.gr.stage}); });
       rows.push({d,c,t:ev[0].t,read,ra:r,qz:q}); }); }
   rows.sort((a,b)=>a.t-b.t);
-  return {days,rows,books:new Set(rows.map(r=>r.c)).size,reads,acc:qb?Math.round(100*qa/qb):null,raAvg:ra.length?Math.round(ra.reduce((a,b)=>a+b,0)/ra.length):null,sp,miss:[...miss]};
+  return {days,rows,books:new Set(rows.map(r=>r.c)).size,reads,acc:qb?Math.round(100*qa/qb):null,raAvg:ra.length?Math.round(ra.reduce((a,b)=>a+b,0)/ra.length):null,sp,miss:[...miss],mine};
 }
 async function openReport(){
   $('#report').classList.add('on'); document.body.style.overflow='hidden'; RP.cache={};
@@ -2019,12 +2035,14 @@ function drawParent(){
   $('#pnCard').innerHTML=`<div class="pn-hd"><div class="eb">MYSTEP · ${I.wk?'이번 주':'오늘'}의 영어 독서</div><h3>${esc(I.head).replace('\n','<br>')} <i class=ic-book></i></h3><small>${I.date}</small></div>
    <div class="pn-bd"><div class="pn-st"><div style="background:#E7F0FB"><b style="color:#2F5F99">${R.raAvg==null?'–':R.raAvg}</b><span>낭독 평균</span></div><div style="background:#E3F4EC"><b style="color:#318A6F">${R.acc==null?'–':R.acc+'%'}</b><span>퀴즈 정답</span></div><div style="background:#FFF6D6"><b style="color:#B07A00">${R.sp}</b><span>말한 문장</span></div></div>
    ${I.note?`<div class="pn-note"><i class=ic-chat></i> <b>선생님 한마디</b>\n${esc(I.note)}</div>`:''}
+   ${(R.mine||[]).length?`<div><div class="pn-h">${I.wk?'이번 주':'오늘'} 영어로 말한 내 생각</div>${R.mine.slice(-2).map(m=>`<div class="pn-mine"><q>${esc(m.a)}</q><small>${esc((byC(m.c)||{t:''}).t)}${m.stage?' · 말하기 '+m.stage+'단계':''}</small></div>`).join('')}</div>`:''}
    ${R.miss.length?`<div><div class="pn-h">집에서 한 번 더 읽어 볼 단어</div><div class="pn-words">${R.miss.slice(0,10).map(w=>`<span>${esc(w)}</span>`).join('')}</div></div>`:''}
    <div><div class="pn-h">${I.wk?'이번 주':'오늘'} 읽은 책</div>${bk||'<div class="pn-bk"><small>기록이 없어요</small></div>'}</div></div>`;
 }
 function pnText(){ const I=pnInfo(), R=I.R;
   const L=[`[MYSTEP] ${I.head.replace('\n',' ')} `, I.date, `낭독 평균 ${R.raAvg==null?'-':R.raAvg+'점'} · 퀴즈 정답 ${R.acc==null?'-':R.acc+'%'} · 영어로 말한 문장 ${R.sp}개`];
   if(I.note) L.push('', '선생님 한마디', I.note);
+  if((R.mine||[]).length){ L.push('', (I.wk?'이번 주':'오늘')+' 영어로 말한 내 생각'); R.mine.slice(-2).forEach(m=>L.push('“'+m.a+'”'+(m.stage?' (말하기 '+m.stage+'단계)':''))); }
   if(R.miss.length) L.push('', '집에서 한 번 더 읽어 볼 단어: '+R.miss.slice(0,10).join(', '));
   L.push('', (I.wk?'이번 주':'오늘')+' 읽은 책'); I.books.forEach(r=>{ const b=byC(r.c)||{t:r.c}; L.push(`- ${b.t}${r.ra?' · 낭독 '+r.ra.score+'점':''}${r.read?' ✓':''}`); });
   return L.join('\n'); }
@@ -2035,8 +2053,8 @@ function wrapT(c,t,maxW){ const out=[]; t.split('\n').forEach(par=>{ let line=''
 async function pnImage(){
   const I=pnInfo(), R=I.R, S=2, W=420, P=22, F="'Noto Sans KR',system-ui,sans-serif";
   const cv=document.createElement('canvas'); const c=cv.getContext('2d');
-  c.font=`600 14px ${F}`; const noteL=I.note? wrapT(c,I.note,W-2*P-28):[];
-  const H=150+80+(I.note?44+noteL.length*21:0)+(R.miss.length?64:0)+34+I.books.length*58+24;
+  c.font=`600 14px ${F}`; const noteL=I.note? wrapT(c,I.note,W-2*P-28):[]; const mineL=(R.mine||[]).slice(-2).map(m=>wrapT(c,'“'+m.a+'”',W-2*P-28));
+  const H=150+80+(I.note?44+noteL.length*21:0)+(mineL.length?30+mineL.reduce((s,l)=>s+l.length*21+12,0):0)+(R.miss.length?64:0)+34+I.books.length*58+24;
   cv.width=W*S; cv.height=H*S; c.scale(S,S);
   c.fillStyle='#fff'; c.fillRect(0,0,W,H);
   c.fillStyle='#1F2A55'; c.fillRect(0,0,W,140);
@@ -2048,6 +2066,7 @@ async function pnImage(){
     const x=P+i*(bw+8); c.fillStyle=bg; rrect(x,c,y,bw,62,14); c.fill(); c.textAlign='center'; c.fillStyle=fg; c.font=`900 22px Nunito,${F}`; c.fillText(v,x+bw/2,y+30); c.fillStyle='#1F2A55'; c.font=`700 11.5px ${F}`; c.fillText(l,x+bw/2,y+50); c.textAlign='left'; });
   y+=80;
   if(I.note){ const nh=36+noteL.length*21; c.fillStyle='#FBF5E8'; rrect(P,c,y,W-2*P,nh,16); c.fill(); c.fillStyle='#1F2A55'; c.font=`800 13.5px ${F}`; c.fillText('선생님 한마디',P+14,y+24); c.font=`600 14px ${F}`; noteL.forEach((l,i)=>c.fillText(l,P+14,y+46+i*21)); y+=nh+12; }
+  if(mineL.length){ c.fillStyle='#1F2A55'; c.font=`800 13.5px ${F}`; c.fillText(`${I.wk?'이번 주':'오늘'} 영어로 말한 내 생각`,P,y+14); y+=24; mineL.forEach(ls=>{ const h=ls.length*21+8; c.fillStyle='#FFF6DA'; rrect(P,c,y,W-2*P,h,12); c.fill(); c.fillStyle='#5A4300'; c.font=`700 14px ${F}`; ls.forEach((l,k)=>c.fillText(l,P+14,y+20+k*21)); y+=h+4; }); y+=8; }
   if(R.miss.length){ c.fillStyle='#1F2A55'; c.font=`800 13.5px ${F}`; c.fillText('집에서 한 번 더 읽어 볼 단어',P,y+14); let x=P, yy=y+26; c.font=`800 12.5px ${F}`;
     R.miss.slice(0,8).forEach(w=>{ const tw=c.measureText(w).width+22; if(x+tw>W-P){ return; } c.fillStyle='#FBE7E1'; rrect(x,c,yy,tw,24,12); c.fill(); c.fillStyle='#C2502F'; c.fillText(w,x+11,yy+17); x+=tw+6; }); y+=64; }
   c.fillStyle='#1F2A55'; c.font=`800 13.5px ${F}`; c.fillText(`${I.wk?'이번 주':'오늘'} 읽은 책`,P,y+14); y+=26;
@@ -2394,22 +2413,12 @@ async function startBookTalk(c){
   $('#qzTrail').innerHTML=''; $('#qzMain').classList.remove('game','ra','solo');
   $('#quiz').classList.add('on'); document.body.style.overflow='hidden';
   $('#qzMain').innerHTML=`<div class="result2"><img src="maxface.png" alt="" style="width:110px"><p style="font-size:22px;font-weight:800">${L('맥스가 책 이야기를 하고 싶대요!','Max wants to talk about the book!')}</p><p style="color:var(--mute)">${L('질문을 만들고 있어요…','Getting questions ready…')}</p></div>`;
-  BT.qs=await btQuestions(b);
+  BT.qs=await btQuestions(b); BT.qs0=BT.qs;
   if(!BT.qs.length){ $('#qzMain').innerHTML=`<div class="result2"><p>${L('이 책은 아직 북토킹 질문이 없어요.','No book talk for this book yet.')}</p><button class="go" onclick="closeQuiz()">${L('닫기','Close')}</button></div>`; return; }
   btIntro();
 }
-function btIntro(){
-  const b=BT.b;
-  $('#qzMain').innerHTML=`<div class="qcard btintro">
-    <div class="guide2"><img src="maxface.png" alt=""><div class="bub">Hi${KID?' '+esc(KID.name):''}! Let’s talk about <b>${esc(b.t)}</b>.</div></div>
- <ul class="btsteps"><li><i class=ic-chat></i> ${L('맥스가 책 이야기를 물어봐요. 친구랑 이야기하듯 대답해요.','Max asks about the book. Just chat!')}</li><li><i class=ic-bulb></i> ${L('맥스가 "왜?" 하고 물으면 because로 이유를 말해요.','When Max asks why, tell the reason with because.')}</li><li><i class=ic-repeat></i> ${L('막히면 맥스가 "이렇게 말해 봐" 하고 알려 줘요. 따라 말하면 통과!','Stuck? Max shows you how. Say it and you pass!')}</li></ul>
-    <div class="btscale"><span><b>A</b> ${L('스스로 대답 + 이유','On my own + reason')}</span><span><b>B</b> ${L('이유는 도움 받아서','Reason with help')}</span><span><b>C</b> ${L('따라 말하고 통과','Said it after Max')}</span><span><b>D</b> ${L('다음에 다시','Next time')}</span></div>
-    <button class="go" id="btGo" style="display:block">${L('시작하기 →','Start →')}</button></div>`;
-  say(`Hi! Let's talk about ${b.t}.`);
-  $('#btGo').onclick=()=>btDraw();
-}
 function btTrail(){
-  $('#qzTrail').innerHTML='<span class="sec on">'+L('북토킹','Book Talk')+'</span>'+BT.qs.map((q,j)=>{ const a=BT.ans[j]; return `<span class="paw ${j===BT.i&&!BT.done?'cur':a?(BT.done?(a.pts>=70?'ok':'no'):'ok'):''}">${a&&BT.done?btGrade(a.pts):a?'✓':''}</span>`; }).join('');
+  $('#qzTrail').innerHTML='<span class="sec on">'+L('북토킹','Book Talk')+'</span>'+BT.qs.map((q,j)=>{ const a=BT.ans[j]; return `<span class="paw ${j===BT.i&&!BT.done?'cur':a?(BT.done?(a.pts>=70?'ok':'no'):'ok'):''}">${a?'✓':''}</span>`; }).join('');
 }
 
 /* ---- 북토킹 v2 (12/1 01:40 원장님): 대화형. 묻고 → 대답 → "왜?" 이유 묻기 → 틀리면 "이렇게 말해 봐" → 다시 말하면 통과 ---- */
@@ -2523,88 +2532,6 @@ function btShell(){
   $('#chk').onclick=()=>btSend();
   $('#skip').onclick=()=>btDunno();
 }
-function btAsk(){
-  const q=BT.qs[BT.i]; if(!q) return btClose();
-  BT.st={stage:'ask',first:'',tries:0,turns:[],reasonAsked:false};
-  btTrail();
-  const name=KID?KID.name:'';
-  const lead=BT.i===0?'Okay, let me ask you about the story.':BT.i===4?'Okay, my last question!':['Hmm, I’m curious about something.','Oh, I want to ask you this.','Can I ask you one more thing?'][(BT.i-1)%3];
-  const line=(lead?lead+' ':'')+q.q;
-  btPush('max',(q.kind?`<span class="btkind"> ${esc(q.kind)}</span><br>`:'')+esc(line)+` <button class="spk mini" data-say="${esc(q.q)}" aria-label="Listen">${SPK}</button>`+(q.frame?`<div class="btframe"><i class=ic-chat></i> ${esc(q.frame).replace(/_{2,}/g,'<b>____</b>')}</div>`:''), q.ko&&!Z.eng?q.ko+(q.frame?' · 이렇게 시작해서 말해 봐요!':''):'');
-  BT.st.turns.push({who:'max',text:line}); btSay(line);
-  $('#said').value=''; $('#said').focus();
-}
-async function btSend(){
-  const q=BT.qs[BT.i], st=BT.st, ans=$('#said').value.trim(); if(BT.busy||!st) return; BTA.armed=false;
-  if(!ans){ $('#micst').textContent=L('먼저 말하거나 써 봐요!','Say something first!'); return; }
-  if(micOn&&DICT){ try{ await DICT.stop(); }catch(e){} }
-  btPush('kid',esc(ans)); st.turns.push({who:'kid',text:ans}); $('#said').value='';
-  BT.busy=true; $('#chk').disabled=true; btTyping(true);
-  if(st.stage==='open'||st.stage==='more'){
-    const rep2=await btChat(st.stage,ans,st.stage==='open'?'Max asked: Did you like this book?':('Max asked: '+(st.turns.filter(t=>t.who==='max').pop()||{}).text));
-    btTyping(false); BT.busy=false; $('#chk').disabled=false; btPush('max',esc(rep2)); btSay(rep2);
-    if(st.stage==='open'){ BT.st=null; BTA.armed=false; (BTA.speaking||Promise.resolve()).then(()=>setTimeout(btAsk,200)); return; }
-    return btFinish(st.pts||100,st.first,st.model);
-  }
-  if(st.stage==='model'){ /* "이렇게 말해 봐" 따라 말하기 */
-    const pct=spShadowPct(ans,st.model); let ok=pct>=60;
-    if(!ok&&SAMPLE){ const j=await btJudge('ask',{...q,model:st.model},ans,BT.b); ok=j.ok; }
-    btTyping(false); BT.busy=false; $('#chk').disabled=false;
-    if(ok&&st.after==='tense-why'){ st.stage='why'; st.first=ans; const m='Great! Now tell me, '+(st.why||'why?').replace(/^\w/,c=>c.toLowerCase());
-      btPush('max',esc(m)+`<div class="btframe"><i class=ic-chat></i> ${esc(ans.replace(/[.!?]\s*$/,''))} <b>because</b> ____.</div>`,!Z.eng?'잘했어요! 이제 because로 이유를 말해 봐요.':''); btSay(m); sfx.ok(); return; }
-    if(ok&&st.after==='tense-done'){ const m='Great! You said it in the past. Good job!'; btPush('max',esc(m)); btSay(m); sfx.ok(); return btFinish(90,ans,st.full); }
-    if(ok){ const m=['Yes! That’s it!','Perfect! Great sentence!','Wow, you said it well!'][BT.i%3]; btPush('max',esc(m)); btSay(m); sfx.ok(); return btFinish(st.after==='why'?70:55,ans); }
-    st.tries++;
-    if(st.tries<2){ const m='Almost! Listen and say it again:'; btPush('max',`${esc(m)}<div class="btmodel"><button class="spk mini" data-say="${esc(st.model)}">${SPK}</button>${esc(st.model)}</div>`,'한 번 더 따라 말해 봐요!'); btSay(m+' '+st.model); return; }
-    const m='That’s okay! Let’s say it together next time.'; btPush('max',esc(m)); btSay(m); return btFinish(30,st.first);
-  }
-  const j=await btJudge(st.stage,q,ans,BT.b,st.first); btTyping(false); BT.busy=false; $('#chk').disabled=false;
-  if(st.stage==='ask'){
-    st.first=ans; if(q.type==='think'&&j.reason&&!j.ok&&spWords(ans).length>=4) j.ok=true;
-    if(j.ok&&!j.tense_ok){ /* 뜻은 맞는데 과거형이 아님 → 과거형으로 다시 말하기 */
-      st.stage='model'; st.after=j.reason?'tense-done':'tense-why'; st.model=j.fixed; st.tries=0; st.tense=true; st.why=j.why; st.full=j.model;
-      const m=(j.reply?j.reply+' ':'')+'It already happened, so let’s say it in the past:';
-      btPush('max',`${esc(m)}<div class="btmodel"><button class="spk mini" data-say="${esc(j.fixed)}">${SPK}</button>${esc(j.fixed)}</div>`, j.verb_ko||'이미 일어난 일이라 과거형으로 말해요!');
-      btSay(m+' '+j.fixed); return;
-    }
-    if(j.ok&&j.reason){
-      if(j.more&&!BT.chatted&&BT.i>=1){ BT.chatted=true; st.stage='more'; st.pts=100; st.model=j.model; const m=(j.reply?j.reply+' ':'')+j.more; btPush('max',esc(m),!Z.eng?'자유롭게 말해 봐요!':''); btSay(m); sfx.ok(); return; }
-      btPush('max',esc(j.reply||'Great answer!')); btSay(j.reply||'Great answer!'); sfx.ok(); return btFinish(100,ans,j.model); }
-    if(j.ok){ st.stage='why'; st.model=j.model; const m=(j.reply?j.reply+' ':'')+j.why;
-      btPush('max',esc(m)+`<div class="btframe"><i class=ic-chat></i> ${esc(ans.replace(/[.!?]\s*$/,''))} <b>because</b> ____.</div>`,!Z.eng?'이유를 말해 봐요. because 뒤를 채워 말해요!':''); btSay(m); return; }
-    st.stage='model'; st.after='ask'; st.model=j.model; st.tries=0;
-    const m=(j.reply?j.reply+' ':'')+'Let’s try saying it like this:';
-    btPush('max',`${esc(m)}<div class="btmodel"><button class="spk mini" data-say="${esc(j.model)}">${SPK}</button>${esc(j.model)}</div>`, j.hint_ko||'이렇게 말해 봐요. <i class=ic-mic></i>를 누르고 따라 말해요!');
-    btSay(m+' '+j.model); return;
-  }
-  if(st.stage==='why'){
-    if(j.ok){ btPush('max',esc(j.reply||'Oh, that’s a good reason!')); btSay(j.reply||'Oh, that’s a good reason!'); sfx.ok(); return btFinish(st.tense?80:85,st.first+' '+ans,j.model); }
-    st.stage='model'; st.after='why'; st.model=j.model||st.model; st.tries=0;
-    const m='You can say it like this:';
-    btPush('max',`${esc(m)}<div class="btmodel"><button class="spk mini" data-say="${esc(st.model)}">${SPK}</button>${esc(st.model)}</div>`,'because를 넣어서 따라 말해 봐요!');
-    btSay(m+' '+st.model);
-  }
-}
-function btDunno(){
-  const q=BT.qs[BT.i], st=BT.st; if(!st||BT.busy) return;
-  if(st.stage==='open'||st.stage==='more'){ btPush('kid','<i>'+L('잘 모르겠어요','I don’t know')+'</i>'); const m='That’s okay!'; btPush('max',esc(m)); btSay(m);
-    if(st.stage==='open'){ BT.st=null; (BTA.speaking||Promise.resolve()).then(()=>setTimeout(btAsk,200)); } else btFinish(st.pts||100,st.first,st.model); return; }
-  btPush('kid','<i>'+L('잘 모르겠어요','I don’t know')+'</i>');
-  if(st.stage==='model'){ const m='That’s okay! Let’s keep going.'; btPush('max',esc(m)); btSay(m); return btFinish(st.first?30:0,st.first); }
-  st.stage='model'; st.after='ask'; st.model=st.model||q.model; st.tries=0; if(!st.first) st.first='';
-  const m='That’s okay! You can say:';
-  btPush('max',`${esc(m)}<div class="btmodel"><button class="spk mini" data-say="${esc(st.model)}">${SPK}</button>${esc(st.model)}</div>`,'따라 말해 봐요!');
-  btSay(m+' '+st.model);
-}
-function btFinish(pts,ans,model){
-  const q=BT.qs[BT.i], st=BT.st;
-  BT.ans[BT.i]={tense:!!st.tense,kind:q.kind||'',q:q.q,type:q.type,a:ans||st.first||'',pts,better:model||st.model||q.model,turns:st.turns,how:pts>=90?'first':pts>=80?'why':pts>=55?'model':'miss',
-    u:pts>=55?50:pts>=30?20:0,s:Math.round(pts*0.3),t:pts>=85?20:pts>=70?10:0};
-  BT.st=null; btTrail();
-  BTA.armed=false;
-  const go=()=>{ BT.i++; BT.i<BT.qs.length? btAsk() : btClose(); };
-  if(BTA.on&&DICT&&BTA.speaking) BTA.speaking.then(()=>setTimeout(go,250)); else setTimeout(go,1400);
-}
 async function btChat(kind,ans,ctx){
   if(SAMPLE){ try{ const r=await SAMPLE.json(`You are Max, a warm playful puppy chatting in English with a Korean child (age 6-11) about the book "${BT.b.t}". ${ctx}
 Child said: "${ans}" (speech-to-text, may have slips)
@@ -2620,37 +2547,283 @@ function btOpen(){
   const m=`Hi${name}! I just read ${BT.b.t} too. Did you like it?`;
   btPush('max',esc(m),!Z.eng?'안녕! 나도 이 책 읽었어. 재미있었어?':''); BT.st.turns.push({who:'max',text:m}); btSay(m);
 }
-function btClose(){
-  const A=BT.ans.filter(Boolean), star=A.filter(x=>x.a&&spWords(x.a).length>=4).sort((x,y)=>y.pts-x.pts)[0];
-  const m=`Thank you for talking with me${KID?', '+KID.name:''}!`+(star?` I loved what you said: "${star.a.replace(/[.!?]\s*$/,'')}."`:' That was fun!');
-  btPush('max',esc(m)); BT.st=null; btSay(m);
-  (BTA.speaking||Promise.resolve()).then(()=>setTimeout(()=>{ BT.done=true; btResult(); }, 600));
-}
-function btDraw(){ btShell(); btOpen(); }
 document.addEventListener('click',e=>{ const s=e.target.closest&&e.target.closest('.btchat [data-say]'); if(s) say(s.dataset.say); });
 
+/* ---- 북토킹 v3 (12/1 16:20 원장님): 말하기 계단(OREO) · 도움 줄이기 · 맥스에게 질문 · 내 생각 말하기 · 성장 기록 ----
+   계단 1 한 문장(O) → 2 이유(O+R) → 3 책 속 예(O+R+E) → 4 OREO(다시 내 생각) → 5 주장 + 근거 3가지.
+   아이마다 계단을 기억하고, 한 번에 두 질문을 스스로 끝까지 말하면 다음 북토킹에서 한 칸 올라감. */
+const BT_STAGE=[null,
+  {n:1,name:'한 문장',en:'One sentence',parts:['O']},
+  {n:2,name:'생각 + 이유',en:'Opinion + Reason',parts:['O','R']},
+  {n:3,name:'생각 + 이유 + 책 속 예',en:'Opinion + Reason + Example',parts:['O','R','E']},
+  {n:4,name:'OREO',en:'OREO',parts:['O','R','E','O2']},
+  {n:5,name:'주장 + 근거 3가지',en:'Claim + 3 reasons',parts:['O','R','R2','R3','O2']}];
+const BT_PART={
+  O:{tag:'O',ko:'내 생각',frame:'I think ___.'},
+  R:{tag:'R',ko:'이유',frame:'… because ___.',ask:['Why do you think so?','Why? Tell me the reason.','Ooh, why is that?']},
+  E:{tag:'E',ko:'책 속 예',frame:'In the book, ___.',ask:['Which part of the book shows that?','Can you find it in the story? What happened?']},
+  O2:{tag:'O',ko:'다시 내 생각',frame:'So, I think ___.',ask:['Great! Now finish with your idea again. Start with “So, I think…”']},
+  R2:{tag:'R',ko:'두 번째 근거',frame:'Second, ___.',ask:['Good! Can you give me a second reason?']},
+  R3:{tag:'R',ko:'세 번째 근거',frame:'Finally, ___.',ask:['Wow! One more reason? Start with “Finally…”']}};
+function btBaseStage(b){ const lv=btLvl(b); return ['L1','L2'].includes(lv)?1:['L3','L4'].includes(lv)?2:lv==='L5'?3:4; }
+function btKidStage(){ const s=ST(); return +(s.btStage||0); }
+function btNeed(q){ if(q.type==='recall') return ['O'];
+  const parts=BT_STAGE[BT.stage].parts; if(q.type==='understand') return parts.slice(0,Math.min(parts.length,3)).filter(p=>p!=='R2'&&p!=='R3'); return parts; }
+function btShowHelp(part){ return (BT.own[part]||0)<2 || BT.stage>btKidStage(); }
+function btFrameHTML(part,lead){ const f=lead?lead.replace(/[.!?]\s*$/,'')+' <b>because</b> ____.':BT_PART[part].frame.replace(/_{2,}/g,'<b>____</b>');
+  if(btShowHelp(part)) return `<div class="btframe"><span class="btpt">${BT_PART[part].tag}</span> ${f}</div>`;
+  return `<button class="bthint" data-frame="${esc(f)}">${L('힌트 보기','Hint')}</button>`; }
+document.addEventListener('click',e=>{ const h=e.target.closest&&e.target.closest('.bthint'); if(!h) return; if(BT.st) BT.st.hinted=true; h.outerHTML=`<div class="btframe">${h.dataset.frame}</div>`; });
+function btLadderHTML(need,got){ return `<div class="btlad">${need.map(p=>{ const g=got[p]; return `<span class="${g==='own'?'own':g==='help'?'help':g==='miss'?'miss':''}">${BT_PART[p].tag}</span>`; }).join('')}</div>`; }
+async function btPartJudge(part,q,ans,prev){
+  const w=spWords(ans); let r=null;
+  if(SAMPLE){
+    const lv=btLvl(BT.b);
+    const what={R:'a reason for their idea',R2:'a second, different reason',R3:'a third, different reason',E:'an example or event from the book that supports the idea',O2:'their opinion said again as a closing sentence',O:'their opinion'}[part];
+    try{ r=await SAMPLE.json(`You are Max, a warm puppy, in a spoken book talk with a Korean child learning English (book "${BT.b.t}", level ${lv} of 7).
+Book text:
+"""
+${btText(BT.b).slice(0,3000)}
+"""
+Question: ${q.q}
+What the child has said so far: "${prev}"
+Max asked the child for ${what}. The child now said: "${ans}" (speech-to-text, ignore small slips)
+- "ok": true if the child's words give ${what} in any sensible way (for an example, it must fit the book; a different reason must not repeat an earlier one).
+- "reply": Max's short warm reaction to the child's actual words (max 12 easy words, no question).
+- "model": one natural sentence the child could say for this part, ${['L1','L2'].includes(lv)?'4-8':['L3','L4'].includes(lv)?'6-12':'8-16'} words, starting like "${BT_PART[part].frame.replace('___','…')}", based on the child's idea and the book.
+Reply with only JSON: {"ok":true,"reply":"…","model":"…"}`,{modelTier:'quick'}); }catch(e){ if(e&&(e.code==='not_granted'||e.code==='sampling_disabled')) SAMPLE=null; r=null; }
+  }
+  if(!r||typeof r!=='object'||typeof r.ok==='undefined'){
+    const ok=part==='R'?(btReasonIn(ans)||w.length>=3):w.length>=3;
+    r={ok,reply:ok?['Nice!','Oh, I see!','Good thinking!'][w.length%3]:'Hmm, let me help you.',model:BT_PART[part].frame.replace('___',part==='E'?'Max and Mia …':'…')};
+  }
+  r.ok=!!r.ok; r.reply=String(r.reply||''); r.model=String(r.model||''); return r;
+}
+function btNext(reply){
+  const st=BT.st, q=BT.qs[BT.i], need=st.need, p=need.find(x=>!st.got[x]);
+  if(!p){ const own=need.filter(x=>st.got[x]==='own').length, all=need.length;
+    const m=(reply?reply+' ':'')+(all>=4&&own===all?['Wow, you said it all by yourself!','That was a real speech!'][BT.i%2]:all>=2?['I love how you explained it.','You told me your idea and why. Great!'][BT.i%2]:'');
+    if(m.trim()){ btPush('max',esc(m.trim())+(all>1?btLadderHTML(need,st.got):'')); btSay(m.trim()); }
+    if(all>1) sfx.ok();
+    return btFinish(Math.round(100*need.reduce((s,x)=>s+(st.got[x]==='own'?1:st.got[x]==='help'?.6:0),0)/all), st.say.join(' '), st.model);
+  }
+  st.stage='part'; st.part=p; st.tries=0; st.hinted=false;
+  const ask=(p==='R'&&st.why)?st.why:BT_PART[p].ask[(BT.i+(st.say.length))%BT_PART[p].ask.length];
+  const m=(reply?reply+' ':'')+ask;
+  btPush('max',esc(m)+btLadderHTML(need,st.got)+btFrameHTML(p,p==='R'?st.say[st.say.length-1]:''),!Z.eng?{R:'이유를 말해 봐요. because 뒤를 채워요.',E:'책에서 그렇게 생각한 장면을 말해요.',O2:'마지막으로 내 생각을 한 번 더 말해요.',R2:'다른 이유를 하나 더!',R3:'마지막 이유 하나 더!'}[p]||'':'');
+  st.turns.push({who:'max',text:m}); btSay(m);
+}
+function btGot(part,how,text){ const st=BT.st; st.got[part]=how; if(text) st.say.push(text); if(how==='own'&&!st.hinted) BT.own[part]=(BT.own[part]||0)+1; }
+
+async function btSend(){
+  const q=BT.qs[BT.i], st=BT.st, ans=$('#said').value.trim(); if(BT.busy||!st) return; BTA.armed=false;
+  if(!ans){ $('#micst').textContent=L('먼저 말하거나 써 봐요!','Say something first!'); return; }
+  if(micOn&&DICT){ try{ await DICT.stop(); }catch(e){} }
+  btPush('kid',esc(ans)); st.turns.push({who:'kid',text:ans}); BT.talk.push(ans); $('#said').value='';
+  BT.busy=true; $('#chk').disabled=true; btTyping(true);
+  const done=()=>{ btTyping(false); BT.busy=false; $('#chk').disabled=false; };
+  if(st.stage==='open'){ const rep2=await btChat('open',ans,'Max asked: Did you like this book?'); done(); btPush('max',esc(rep2)); btSay(rep2);
+    BT.st=null; BTA.armed=false; (BTA.speaking||Promise.resolve()).then(()=>setTimeout(btAsk,200)); return; }
+  if(st.stage==='kq') return btKidQ(ans,done);
+  if(st.stage==='mine') return btMine(ans,done);
+  if(st.stage==='part'){
+    const j=await btPartJudge(st.part,q,ans,st.say.join(' ')); done();
+    if(j.ok){ btGot(st.part,st.hinted?'help':'own',ans); return btNext(j.reply); }
+    st.stage='pmodel'; st.model2=j.model; st.tries=0;
+    const m=(j.reply?j.reply+' ':'')+'You can say it like this:';
+    btPush('max',`${esc(m)}<div class="btmodel"><button class="spk mini" data-say="${esc(j.model)}">${SPK}</button>${esc(j.model)}</div>`,'따라 말해 봐요!'); btSay(m+' '+j.model); return;
+  }
+  if(st.stage==='pmodel'){
+    const ok=spShadowPct(ans,st.model2)>=60; done();
+    if(ok){ btGot(st.part,'help',ans); return btNext(['Yes, that’s it!','Great sentence!'][BT.i%2]); }
+    st.tries++; if(st.tries<2){ const m='Almost! Say it again:'; btPush('max',`${esc(m)}<div class="btmodel"><button class="spk mini" data-say="${esc(st.model2)}">${SPK}</button>${esc(st.model2)}</div>`); btSay(m+' '+st.model2); return; }
+    btGot(st.part,'miss'); return btNext('That’s okay!');
+  }
+  if(st.stage==='model'){ /* 첫 대답을 모범 문장으로 따라 말하기 */
+    let ok=spShadowPct(ans,st.model)>=60;
+    if(!ok&&SAMPLE){ const j=await btJudge('ask',{...q,model:st.model},ans,BT.b); ok=j.ok; }
+    done();
+    if(ok){ btGot('O',st.tense&&st.firstOwn?'own':'help',ans); sfx.ok(); if(st.tense) BT.tenseFix++; return btNext(st.tense?'Great! You said it in the past.':'Yes! That’s it!'); }
+    st.tries++;
+    if(st.tries<2){ const m='Almost! Listen and say it again:'; btPush('max',`${esc(m)}<div class="btmodel"><button class="spk mini" data-say="${esc(st.model)}">${SPK}</button>${esc(st.model)}</div>`,'한 번 더 따라 말해 봐요!'); btSay(m+' '+st.model); return; }
+    btGot('O','miss'); const m='That’s okay! Let’s keep going.'; btPush('max',esc(m)); btSay(m); return btFinish(10,st.first,st.model);
+  }
+  /* stage ask: 첫 대답 */
+  const j=await btJudge('ask',q,ans,BT.b); done();
+  st.first=ans; st.why=j.why; if(q.type==='think'&&j.reason&&!j.ok&&spWords(ans).length>=4) j.ok=true;
+  if(j.ok&&!j.tense_ok){ st.stage='model'; st.model=j.fixed; st.tries=0; st.tense=true; st.firstOwn=true;
+    const m=(j.reply?j.reply+' ':'')+'It already happened, so let’s say it in the past:';
+    btPush('max',`${esc(m)}<div class="btmodel"><button class="spk mini" data-say="${esc(j.fixed)}">${SPK}</button>${esc(j.fixed)}</div>`, j.verb_ko||'이미 일어난 일이라 과거형으로 말해요!'); btSay(m+' '+j.fixed); return; }
+  if(j.ok){ st.model=j.model; btGot('O',st.hinted?'help':'own',ans); if(j.reason&&st.need.includes('R')) btGot('R',st.hinted?'help':'own'); sfx.ok(); return btNext(j.reply||'Nice!'); }
+  st.stage='model'; st.model=j.model; st.tries=0;
+  const m=(j.reply?j.reply+' ':'')+'Let’s try saying it like this:';
+  btPush('max',`${esc(m)}<div class="btmodel"><button class="spk mini" data-say="${esc(j.model)}">${SPK}</button>${esc(j.model)}</div>`, j.hint_ko||'이렇게 말해 봐요. 마이크를 누르고 따라 말해요!'); btSay(m+' '+j.model);
+}
+function btDunno(){
+  const q=BT.qs[BT.i], st=BT.st; if(!st||BT.busy) return;
+  btPush('kid','<i>'+L('잘 모르겠어요','I don’t know')+'</i>');
+  if(st.stage==='open'){ const m='That’s okay!'; btPush('max',esc(m)); btSay(m); BT.st=null; (BTA.speaking||Promise.resolve()).then(()=>setTimeout(btAsk,200)); return; }
+  if(st.stage==='kq'){ const m='That’s okay! Here is a question you could ask: '+BT.kqModel; btPush('max',esc(m)); btSay(m); BT.kq={a:'',ans:'',ok:false}; return btMineStart(); }
+  if(st.stage==='mine'){ const m='That’s okay! Thank you for talking with me.'; btPush('max',esc(m)); btSay(m); BT.mine={a:'',better:'',parts:[]}; return btClose(); }
+  if(st.stage==='part'){ return btPartJudge(st.part,q,'',st.say.join(' ')).then(j=>{ st.stage='pmodel'; st.model2=j.model; st.tries=0; const m='That’s okay! You can say:'; btPush('max',`${esc(m)}<div class="btmodel"><button class="spk mini" data-say="${esc(j.model)}">${SPK}</button>${esc(j.model)}</div>`,'따라 말해 봐요!'); btSay(m+' '+j.model); }); }
+  if(st.stage==='pmodel'){ btGot(st.part,'miss'); return btNext('That’s okay!'); }
+  if(st.stage==='model'){ btGot('O','miss'); const m='That’s okay! Let’s keep going.'; btPush('max',esc(m)); btSay(m); return btFinish(st.first?20:0,st.first); }
+  st.stage='model'; st.model=st.model||q.model; st.tries=0;
+  const m='That’s okay! You can say:'; btPush('max',`${esc(m)}<div class="btmodel"><button class="spk mini" data-say="${esc(st.model)}">${SPK}</button>${esc(st.model)}</div>`,'따라 말해 봐요!'); btSay(m+' '+st.model);
+}
+function btFinish(pts,ans,model){
+  const q=BT.qs[BT.i], st=BT.st;
+  const own=st.need.filter(x=>st.got[x]==='own').length;
+  BT.ans[BT.i]={tense:!!st.tense,kind:q.kind||'',q:q.q,type:q.type,a:(st.say.join(' ')||ans||st.first||''),pts,better:model||st.model||q.model,turns:st.turns,
+    need:st.need,got:st.got,how:own===st.need.length?'first':own>=1?'why':st.need.some(x=>st.got[x]==='help')?'model':'miss',
+    u:pts>=55?50:pts>=30?20:0,s:Math.round(pts*0.3),t:st.got.R==='own'?20:st.got.R?10:0};
+  BT.st=null; btTrail(); BTA.armed=false;
+  const go=()=>{ BT.i++; BT.i<BT.qs.length? btAsk() : btKidQStart(); };
+  if(BTA.on&&DICT&&BTA.speaking) BTA.speaking.then(()=>setTimeout(go,250)); else setTimeout(go,1400);
+}
+/* 아이가 맥스에게 질문 */
+function btKidQStart(){
+  BT.kqModel=`Why did ${(BT.b.t.match(/\b(Max|Mia|Leo|Noah|Jun|Minho|Chloe|Priya)\b/)||['Max'])[0]} ___?`;
+  BT.st={stage:'kq',turns:[],need:[],got:{},say:[],tries:0}; btTrail();
+  const m='Now it’s your turn! Ask me one question about the book. I’ll answer you!';
+  btPush('max',esc(m)+(btShowHelp('Q')?`<div class="btframe">Why did ___? · What would you do if ___? · Do you like ___?</div>`:`<button class="bthint" data-frame="Why did ___? · What would you do if ___? · Do you like ___?">${L('힌트 보기','Hint')}</button>`),!Z.eng?'이번엔 내가 맥스에게 영어로 질문해요!':'');
+  BT.st.turns.push({who:'max',text:m}); btSay(m);
+}
+function btIsQ(a){ const s=String(a).trim().toLowerCase(); return /\?\s*$/.test(s)||/^(why|what|who|where|when|how|which|do|does|did|is|are|was|were|can|could|would|will|have|has|should)\b/.test(s); }
+async function btKidQ(ans,done){
+  const st=BT.st, isq=btIsQ(ans); let r=null;
+  if(SAMPLE){ try{ r=await SAMPLE.json(`You are Max, a warm puppy. A Korean child (learning English) who read "${BT.b.t}" asks you a question.
+Book text:
+"""
+${btText(BT.b).slice(0,3000)}
+"""
+Child said: "${ans}" (speech-to-text, may have slips)
+- "isq": true if it is a question (even without a question mark).
+- "answer": Max's friendly spoken answer, 1-2 short easy sentences (max 20 words), using the book and Max's own feelings.
+- "praise": a short Korean praise for the question (e.g. "생각하게 만드는 좋은 질문이에요!"), "" if not a question.
+- "better": the child's question written as a correct, natural English question (or, if it was not a question, a good question about the book they could ask).
+Reply with only JSON: {"isq":true,"answer":"…","praise":"…","better":"…"}`,{modelTier:'quick'}); }catch(e){ if(e&&(e.code==='not_granted'||e.code==='sampling_disabled')) SAMPLE=null; r=null; } }
+  if(!r||typeof r!=='object') r={isq,answer:isq?'Hmm, good question! I think Max did it because he cares about his friends.':'',praise:isq?'좋은 질문이에요!':'',better:isq?ans:BT.kqModel};
+  done();
+  if(r.isq||isq){ BT.kq={a:ans,better:String(r.better||ans),ans:String(r.answer||''),ok:true,help:!!st.hinted}; if(!st.hinted) BT.own.Q=(BT.own.Q||0)+1;
+    btPush('max',esc(r.answer)+(r.better&&r.better.trim().toLowerCase()!==ans.trim().toLowerCase()?`<div class="btmodel"><button class="spk mini" data-say="${esc(r.better)}">${SPK}</button>${esc(r.better)}</div>`:''),r.praise||''); btSay(r.answer); sfx.ok(); return btMineStart(); }
+  st.tries++;
+  if(st.tries<2){ const m='Hmm, that’s not a question yet. Try asking like this:'; btPush('max',`${esc(m)}<div class="btmodel"><button class="spk mini" data-say="${esc(r.better)}">${SPK}</button>${esc(r.better)}</div>`,'Why / What / Do로 시작해서 물어봐요!'); btSay(m+' '+r.better); return; }
+  BT.kq={a:ans,better:r.better,ans:'',ok:false}; btMineStart();
+}
+/* 마지막: 내 생각 말하기 (지금 계단 높이로 한 번에) */
+function btMineStart(){
+  const go=()=>{
+    const parts=BT_STAGE[BT.stage].parts;
+    BT.st={stage:'mine',turns:[],need:[],got:{},say:[],tries:0}; btTrail();
+    const f=BT.stage===1?'I think this book is ___.':BT.stage===2?'I think ___ because ___.':BT.stage===3?'I think ___ because ___. In the book, ___.':BT.stage===4?'I think ___. Because ___. For example, in the book ___. So, I think ___.':'I think ___. First, ___. Second, ___. Finally, ___. So, ___.';
+    const m=BT.stage===1?'Last one! Tell me what you think about this book in one sentence.':'Last one! Now tell me your big idea about this book, all together!';
+    btPush('max',esc(m)+`<div class="btmeter">${parts.map(p=>`<span>${BT_PART[p].tag}</span>`).join('')}</div>`+(btShowHelp('M')?`<div class="btframe">${esc(f).replace(/_{3}/g,'<b>____</b>')}</div>`:`<button class="bthint" data-frame="${esc(f)}">${L('힌트 보기','Hint')}</button>`),!Z.eng?`마지막! 오늘 계단(${BT_STAGE[BT.stage].name})만큼 길게, 한 번에 내 생각을 말해요.`:'');
+    BT.st.turns.push({who:'max',text:m}); btSay(m);
+  };
+  (BTA.speaking||Promise.resolve()).then(()=>setTimeout(go,300));
+}
+function btPartsRule(a){ const s=' '+String(a).toLowerCase()+' ', w=spWords(a), p=[];
+  if(w.length>=3) p.push('O'); if(/\b(because|since|so that)\b/.test(s)) p.push('R'); if(/\bin the (book|story)\b|\bfor example\b|\bwhen (max|mia)\b/.test(s)) p.push('E');
+  if(/\bsecond(ly)?\b|\balso\b/.test(s)) p.push('R2'); if(/\b(finally|third|lastly)\b/.test(s)) p.push('R3'); if(/\bso,? i think\b|\bthat'?s why\b/.test(s)) p.push('O2'); return p; }
+async function btMine(ans,done){
+  const st=BT.st, need=BT_STAGE[BT.stage].parts; let r=null;
+  if(SAMPLE){ try{ r=await SAMPLE.json(`You are Max, a warm puppy and English coach. A Korean child who read "${BT.b.t}" gave their big idea about the book in English (speech-to-text, ignore small slips):
+"${ans}"
+Their target pattern today: ${need.map(p=>({O:'Opinion',R:'Reason',E:'Example from the book',O2:'Opinion again (closing)',R2:'second reason',R3:'third reason'})[p]).join(' + ')}.
+- "parts": which of these the child actually said, as codes from ${JSON.stringify(need)} (O, R, E, O2, R2, R3).
+- "reply": Max's warm reaction to the child's idea (max 16 easy words).
+- "better": the child's own idea rewritten as a short, correct, natural speech in the target pattern (keep their ideas; fill only small gaps), ${BT.stage<=2?'1-2 sentences':BT.stage<=4?'3-4 short sentences':'5 short sentences: I think… First… Second… Finally… So…'}.
+- "tip_ko": one short Korean tip about the missing part (or "" if complete).
+Reply with only JSON: {"parts":["O"],"reply":"…","better":"…","tip_ko":""}`,{modelTier:'quick'}); }catch(e){ if(e&&(e.code==='not_granted'||e.code==='sampling_disabled')) SAMPLE=null; r=null; } }
+  if(!r||typeof r!=='object'||!Array.isArray(r.parts)) r={parts:btPartsRule(ans).filter(p=>need.includes(p)),reply:'I love your idea!',better:ans,tip_ko:''};
+  done();
+  const got=need.filter(p=>r.parts.includes(p));
+  BT.mine={a:ans,better:String(r.better||ans),parts:got,need,help:!!st.hinted};
+  btPush('max',esc(r.reply||'I love your idea!')+`<div class="btlad">${need.map(p=>`<span class="${got.includes(p)?'own':''}">${BT_PART[p].tag}</span>`).join('')}</div>`+(r.better&&r.better.trim()!==ans.trim()?`<div class="btmodel"><button class="spk mini" data-say="${esc(r.better)}">${SPK}</button>${esc(r.better)}</div>`:''), r.tip_ko||'');
+  btSay(r.reply||'I love your idea!'); if(got.length===need.length) sfx.ok();
+  btClose();
+}
+function btClose(){
+  const m=`Thank you for talking with me${KID?', '+KID.name:''}! See you next time.`;
+  (BTA.speaking||Promise.resolve()).then(()=>{ btPush('max',esc(m)); BT.st=null; btSay(m);
+    (BTA.speaking||Promise.resolve()).then(()=>setTimeout(()=>{ BT.done=true; btResult(); }, 600)); });
+}
+function btGrowth(){
+  const said=BT.talk.filter(a=>spWords(a).length>=2), lens=said.map(a=>spWords(a).length);
+  const A=BT.ans.filter(Boolean);
+  const partsOwn=A.reduce((s,x)=>s+(x.need||[]).filter(p=>(x.got||{})[p]==='own').length,0);
+  const partsAll=A.reduce((s,x)=>s+(x.need||[]).length,0);
+  return {sent:said.length,longest:lens.length?Math.max(...lens):0,avgLen:lens.length?Math.round(10*lens.reduce((a,b)=>a+b,0)/lens.length)/10:0,
+    bec:BT.talk.filter(a=>/\bbecause\b/i.test(a)).length,own:partsOwn,all:partsAll,stage:BT.stage,
+    full:A.filter(x=>x.need&&x.need.length>1&&x.need.every(p=>x.got[p]==='own')).length,kq:!!(BT.kq&&BT.kq.ok),mine:BT.mine&&BT.mine.a?BT.mine:null};
+}
 function btResult(){
-  BT.done=true; const b=BT.b, A=BT.qs.map((q,j)=>BT.ans[j]||{q:q.q,type:q.type,a:'',u:0,s:0,t:0,pts:0,better:q.model,reply:'',how:'miss'});
+  BT.done=true; const b=BT.b, A=BT.qs.map((q,j)=>BT.ans[j]||{q:q.q,type:q.type,a:'',u:0,s:0,t:0,pts:0,better:q.model,how:'miss',need:['O'],got:{}});
   const avg=k=>Math.round(A.reduce((s,x)=>s+x[k],0)/A.length);
   const pts=avg('pts'), g=btGrade(pts), u=Math.round(avg('u')*2), s=Math.round(avg('s')*100/30), t=Math.round(avg('t')*5);
+  const G=btGrowth(), st=ST(), prev=st.btLast||null;
+  const minePerfect=G.mine&&G.mine.parts.length===G.mine.need.length&&!G.mine.help;
+  const up=!teacher&&BT.stage<5&&(G.full>=2||(G.full>=1&&minePerfect));
   if(!teacher){
-    const st=ST(); st.bt=st.bt||{}; const old=st.bt[b.c]; if(!old||pts>=old.pts){ st.bt[b.c]={g,pts,d:today()}; saveST(); }
-    logEvent({type:'booktalk',book:b.c,pts,grade:g,u,s,th:t,qa:A.map(x=>({q:x.q,type:x.type,a:x.a,pts:x.pts,better:x.better,how:x.how}))});
+    st.bt=st.bt||{}; const old=st.bt[b.c]; if(!old||pts>=old.pts){ st.bt[b.c]={g,pts,d:today(),stage:BT.stage}; }
+    st.btLast={sent:G.sent,longest:G.longest,avgLen:G.avgLen,bec:G.bec,stage:BT.stage,d:today()};
+    if(up) st.btStage=BT.stage+1; else if(!st.btStage||st.btStage<BT.stage) st.btStage=BT.stage;
+    saveST();
+    logEvent({type:'booktalk',book:b.c,pts,grade:g,u,s,th:t,gr:{sent:G.sent,longest:G.longest,avgLen:G.avgLen,bec:G.bec,own:G.own,all:G.all,stage:BT.stage,full:G.full,up},
+      kq:BT.kq&&BT.kq.ok?{a:BT.kq.a,better:BT.kq.better}:null, mine:G.mine?{a:G.mine.a,better:G.mine.better,parts:G.mine.parts,need:G.mine.need}:null,
+      qa:A.map(x=>({q:x.q,type:x.type,a:x.a,pts:x.pts,better:x.better,how:x.how,need:x.need,got:x.got}))});
   }
-  if(pts>=70){ sfx.win(); confetti(); }
+  sfx.win(); if(up||G.full) confetti();
   btTrail();
-  const msg={A:L('최고예요! 책을 깊이 이해하고 자기 생각까지 말했어요.','Amazing! You understood the book and shared your ideas.'),B:L('잘했어요! 이유를 하나 더 붙이면 A예요.','Great! Add one more reason to get an A.'),C:L('좋은 출발이에요! 책을 한 번 더 듣고 다시 이야기해 봐요.','Good start! Listen to the book again and talk once more.'),D:L('괜찮아요! 책을 다시 읽고 맥스와 또 이야기해요.','That’s okay! Read the book again and talk with Max.')}[g];
+  const dl=(v,p)=>prev&&p!=null&&v!==p?`<em class="${v>p?'up':'dn'}">${v>p?'+':''}${Math.round((v-p)*10)/10}</em>`:'';
   $('#qzMain').innerHTML=`<div class="result2 btsum">
-    <img src="maxface.png" alt="" style="width:100px">
-    <div class="btbig g${g}">${g}</div><p style="font-size:19px;color:var(--mute);margin:4px 0 12px">${pts}${L('점','')} · ${msg}</p>
-    <div class="parts"><div><b>${A.filter(x=>x.how==='first').length}</b><span>${L('스스로 + 이유까지','On my own')}</span></div><div><b>${A.filter(x=>x.how==='why').length}</b><span>${L('"왜?"에 이유 말함','Gave a reason')}</span></div><div><b>${A.filter(x=>x.how==='model').length}</b><span>${L('따라 말하고 통과','Said it after Max')}</span></div></div>
-    <div class="btlist">${A.map((x,j)=>`<div class="btitem"><div class="bthd"><span class="bttype t-${x.type}">${j+1} · ${x.kind?esc(x.kind):L((BT_TYPE[x.type]||BT_TYPE.understand)[0],(BT_TYPE[x.type]||BT_TYPE.understand)[1])}</span><b class="g${btGrade(x.pts)}">${btGrade(x.pts)}</b></div>
- <p class="btq">${esc(x.q)}</p><p class="bta"><i class=ic-user></i> ${x.a?esc(x.a):'<i>'+L('대답 안 함','no answer')+'</i>'}</p><p class="btm">✓ ${esc(x.better)}</p><p class="bthow">${{first:L(' 스스로 대답하고 이유까지 말했어요',' Answered with a reason'),why:L('<i class=ic-bulb></i> "왜?"에 이유를 말했어요','<i class=ic-bulb></i> Gave a reason when asked'),model:L('<i class=ic-repeat></i> 맥스를 따라 말하고 통과했어요','<i class=ic-repeat></i> Said it after Max'),miss:L(' 다음에 다시 이야기해요',' Try again next time')}[x.how]||''}${x.tense?' · '+L(' 과거형으로 고쳐 말했어요',' Fixed to past tense'):''}</p></div>`).join('')}</div>
+    <img src="maxface.png" alt="" style="width:96px">
+    <p class="btstage">${L('오늘 말하기 계단','Today’s talk step')} <b>${BT.stage}${L('단계','')}</b> · ${L(BT_STAGE[BT.stage].name,BT_STAGE[BT.stage].en)}</p>
+    <div class="btstairs">${[1,2,3,4,5].map(n=>`<span class="${n<BT.stage?'past':n===BT.stage?'now':''}" style="height:${16+n*9}px">${n}</span>`).join('')}</div>
+    ${up?`<p class="btup">${L(`다음 북토킹부터 ${BT.stage+1}단계(${BT_STAGE[BT.stage+1].name})로 올라가요!`,`Next time: step ${BT.stage+1} (${BT_STAGE[BT.stage+1].en})!`)}</p>`:(teacher?`<p class="btup soft">${L('선생님 모드에서는 단계가 저장되지 않아요.','Steps are not saved in teacher mode.')}</p>`:`<p class="btup soft">${L('스스로 끝까지 말한 질문이 2개가 되면 다음 단계로 올라가요.','Finish two answers on your own to move up.')}</p>`)}
+    <div class="parts btgrow"><div><b>${G.sent}</b><span>${L('말한 문장','Sentences')}</span>${dl(G.sent,prev&&prev.sent)}</div><div><b>${G.longest}</b><span>${L('가장 긴 문장(단어)','Longest (words)')}</span>${dl(G.longest,prev&&prev.longest)}</div><div><b>${G.bec}</b><span>${L('because로 이유','Used because')}</span>${dl(G.bec,prev&&prev.bec)}</div><div><b>${G.own}/${G.all}</b><span>${L('스스로 말한 칸','On my own')}</span></div></div>
+    ${G.mine?`<div class="btmine"><small>${L('오늘 내 생각','My big idea')}</small><q>${esc(G.mine.a)}</q>${G.mine.better&&G.mine.better!==G.mine.a?`<p>✓ ${esc(G.mine.better)}</p>`:''}</div>`:''}
+    ${BT.kq&&BT.kq.ok?`<div class="btmine q"><small>${L('맥스에게 한 질문','My question to Max')}</small><q>${esc(BT.kq.a)}</q>${BT.kq.ans?`<p>${esc(BT.kq.ans)}</p>`:''}</div>`:''}
+    <div class="btlist">${A.map((x,j)=>`<div class="btitem"><div class="bthd"><span class="bttype t-${x.type}">${j+1} · ${x.kind?esc(x.kind):L((BT_TYPE[x.type]||BT_TYPE.understand)[0],(BT_TYPE[x.type]||BT_TYPE.understand)[1])}</span>${btLadderHTML(x.need||['O'],x.got||{})}</div>
+      <p class="btq">${esc(x.q)}</p><p class="bta"><i class=ic-user></i> ${x.a?esc(x.a):'<i>'+L('대답 안 함','no answer')+'</i>'}</p><p class="btm">✓ ${esc(x.better)}</p>${x.tense?`<p class="bthow">${L('과거형으로 고쳐 말했어요','Fixed to past tense')}</p>`:''}</div>`).join('')}</div>
+    <p class="btkey"><span class="own">O</span> ${L('스스로','on my own')} <span class="help">O</span> ${L('도움 받아서','with help')} <span class="miss">O</span> ${L('다음에','next time')} · O ${L('생각','opinion')} · R ${L('이유','reason')} · E ${L('책 속 예','example')}</p>
     <div class="orow" style="justify-content:center;margin-top:14px"><button class="rst" id="btAgain">${L('다시 이야기하기','Talk again')}</button><button class="chk" id="btClose">${L('다 했어요','Done')}</button></div></div>`;
-  say(g==='A'?'Wow! Great book talk!':g==='B'?'Great job!':'Good try! Let’s talk again soon.');
+  say(up?'Wow! You are ready for the next step!':'Great talk! See you next time.');
   $('#btAgain').onclick=()=>{ BT.i=0; BT.ans=[]; BT.done=false; btDraw(); };
   $('#btClose').onclick=()=>closeQuiz();
 }
+function btInit(){
+  const base=btBaseStage(BT.b), ks=btKidStage();
+  BT.stage=ks? Math.max(1,Math.min(5,Math.max(base-1,Math.min(base+1,ks)))) : base;
+  BT.own={}; BT.talk=[]; BT.kq=null; BT.mine=null; BT.tenseFix=0; BT.ans=[]; BT.i=0; BT.done=false;
+  if(!BT.qs0) BT.qs0=BT.qs; BT.qs=BT.stage>=4? BT.qs0.slice(0,4) : BT.qs0;
+}
+function btDraw(){ btInit(); btShell(); btOpen(); }
+function btAsk(){
+  const q=BT.qs[BT.i]; if(!q) return btKidQStart();
+  BT.st={stage:'ask',first:'',tries:0,turns:[],need:btNeed(q),got:{},say:[],hinted:false};
+  btTrail();
+  const lead=BT.i===0?'Okay, let me ask you about the story.':BT.i===BT.qs.length-1?'Okay, my last question!':['Hmm, I’m curious about something.','Oh, I want to ask you this.','Can I ask you one more thing?'][(BT.i-1)%3];
+  const line=lead+' '+q.q, need=BT.st.need;
+  const fr=q.frame&&q.type!=='recall'? (btShowHelp('O')?`<div class="btframe"><span class="btpt">O</span> ${esc(q.frame.split(/\s+because\b/i)[0].replace(/[.,]?\s*$/,'.')).replace(/_{2,}/g,'<b>____</b>')}</div>`:`<button class="bthint" data-frame="${esc(q.frame)}">${L('힌트 보기','Hint')}</button>`):'';
+  btPush('max',(q.kind?`<span class="btkind"> ${esc(q.kind)}</span><br>`:'')+esc(line)+` <button class="spk mini" data-say="${esc(q.q)}" aria-label="Listen">${SPK}</button>`+(need.length>1?btLadderHTML(need,{}):'')+fr, q.ko&&!Z.eng&&btShowHelp('O')?q.ko:'');
+  BT.st.turns.push({who:'max',text:line}); btSay(line);
+  $('#said').value=''; $('#said').focus();
+}
+function btIntro(){
+  const b=BT.b, base=btBaseStage(b), ks=btKidStage(), sg=ks?Math.max(1,Math.min(5,Math.max(base-1,Math.min(base+1,ks)))):base;
+  $('#qzMain').innerHTML=`<div class="qcard btintro">
+    <div class="guide2"><img src="maxface.png" alt=""><div class="bub">Hi${KID?' '+esc(KID.name):''}! Let’s talk about <b>${esc(b.t)}</b>.</div></div>
+    <p class="btstage">${L('오늘 말하기 계단','Today’s talk step')} <b>${sg}${L('단계','')}</b> · ${L(BT_STAGE[sg].name,BT_STAGE[sg].en)}</p>
+    <div class="btstairs">${[1,2,3,4,5].map(n=>`<span class="${n<sg?'past':n===sg?'now':''}" style="height:${16+n*9}px">${n}</span>`).join('')}</div>
+    <ul class="btsteps"><li><i class=ic-chat></i> ${L('맥스가 책 이야기를 물어보면 내 생각을 말해요.','Tell Max what you think.')}</li><li><i class=ic-steps></i> ${L('맥스가 "왜?", "책 어디에서?" 하고 더 물어요. 한 칸씩 길게 말해요.','Max asks why and where in the book. Say a bit more each time.')}</li><li><i class=ic-bulb></i> ${L('마지막엔 내가 맥스에게 질문하고, 내 생각을 한 번에 말해요.','At the end, ask Max a question and give your big idea.')}</li></ul>
+    <div class="btscale"><span><b>O</b> ${L('내 생각','Opinion')}</span><span><b>R</b> ${L('이유','Reason')}</span><span><b>E</b> ${L('책 속 예','Example')}</span><span><b>O</b> ${L('다시 내 생각','Opinion again')}</span><span><b>+R+R</b> ${L('근거 3가지','3 reasons')}</span></div>
+    <button class="go" id="btGo" style="display:block">${L('시작하기 →','Start →')}</button></div>`;
+  say(`Hi! Let's talk about ${b.t}.`);
+  $('#btGo').onclick=()=>btDraw();
+}
+
 
 </script>
 </body>
