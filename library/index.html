@@ -119,7 +119,7 @@ h1 small{display:block;font-family:'Noto Sans KR',system-ui,-apple-system,sans-s
 .btn.main{background:var(--navy);color:#fff;box-shadow:none}
 .btn.main small{color:rgba(255,255,255,.72)}
 .btn.main .bi{background:var(--star)}
-.btn.qzb.lock{background:#F3EFE6;box-shadow:inset 0 0 0 1.5px #E2DACB;color:#8A8170;cursor:default}
+.btn.main.lock,.btn.qzb.lock{background:#F3EFE6;box-shadow:inset 0 0 0 1.5px #E2DACB;color:#8A8170;cursor:default}
 .btn.qzb{background:#FFF6D6;box-shadow:inset 0 0 0 1.5px #F1DE9C}.btn.qzb .bi{background:#fff}
 .mq{background:#FFF6D6;border-radius:16px;padding:14px 16px;display:grid;gap:8px}
 .mqh{display:flex;align-items:baseline;gap:8px}.mqh b{font-family:'Fredoka',ui-rounded,'Noto Sans KR',system-ui,sans-serif;font-size:19px;color:var(--navy)}.mqh span{color:var(--mute);font-size:13px}
@@ -1058,7 +1058,7 @@ function openModal(c){
        :`<a class="btn main" href="${d(b.pdf)}" target="_blank" rel="noopener"><span class="bi"><i class=ic-book></i></span><span>교재 보기<small>학생 교재 PDF (구글 드라이브)</small></span></a>`}
      ${b.n&&b.au&&b.pages?`<button class="btn" id="mRA"><span class="bi" style="background:#FDECEA"><i class=ic-mic></i></span><span>낭독하기<small>책을 보며 처음부터 끝까지 쭉 소리 내어 읽고 점수 받기${ST().ra&&ST().ra[b.c]!=null?' · 최고 '+ST().ra[b.c]+'점':''}</small></span></button>`:''}
      ${qn&&!canQuiz(b)?`<span class="btn qzb lock"><span class="bi"><i class=ic-lock></i></span><span>퀴즈 · ${qn}문제<small>책을 끝까지 읽으면 열려요</small></span></span>`:''}${qn&&canQuiz(b)?`<button class="btn qzb" id="mQuiz"><span class="bi"><i class=ic-pencil></i></span><span>${bs!=null?'퀴즈 다시 도전':'퀴즈 풀기'} · ${qn}문제<small>${isEng(b)?'Words':'단어'} ${b.qz.v.length} · ${isEng(b)?'Story':'이야기'} ${b.qz.s.length}${b.qz.k.length?' · '+(isEng(b)?'Speaking':'말하기')+' '+b.qz.k.length:''}${bs!=null?' · 최고 ★'+bs:''}</small></span></button>`:''}
-     ${b.pages&&b.n&&!/^(P|SW|VB)$/.test(b.g)?(canQuiz(b)?`<button class="btn" id="mBT"><span class="bi" style="background:#E9F6EC"><i class=ic-chat></i></span><span>맥스와 북토킹<small>짧게 시작해 OREO까지, 한 칸씩 길게 말해요${ST().btStage?' · 지금 '+ST().btStage+'단계':''}</small></span></button>`:`<span class="btn qzb lock"><span class="bi"><i class=ic-lock></i></span><span>맥스와 북토킹<small>책을 끝까지 읽으면 열려요</small></span></span>`):''}
+     ${b.pages&&b.n&&!/^(P|SW|VB)$/.test(b.g)?(true?`<span class="btn qzb lock btsoon"><span class="bi"><i class=ic-chat></i></span><span>맥스와 북토킹<small>현재 준비 중입니다</small></span></span>`:`<span class="btn qzb lock"><span class="bi"><i class=ic-lock></i></span><span>맥스와 북토킹<small>책을 끝까지 읽으면 열려요</small></span></span>`):''}
      ${b.wbk&&byC(b.wbk)&&byC(b.wbk).n?`<button class="btn" id="mWbk"><span class="bi" style="background:#E9F6EC"><i class=ic-pencil></i></span><span>워크북 넘겨보기<small>${esc(byC(b.wbk).t)}</small></span></button>`:''}
      ${(b.pbs||[]).filter(x=>byC(x)&&byC(x).n).map(x=>`<button class="btn" data-pb="${x}"><span class="bi" style="background:#FDECEA"><i class=ic-book></i></span><span>파닉스 그림책 · ${esc(byC(x).t)}<small>${esc(byC(x).sub||'')}</small></span></button>`).join('')}
      ${teacher&&b.qz&&b.qz.l&&b.qz.l.length?`<button class="btn" id="mLesson"><span class="bi" style="background:#FFF3C4"><i class=ic-board></i></span><span>수업하기 · 35분<small>표지 → 단어 → 단어 퀴즈 → 책 → 워크북 같이 24분 + 혼자 10분 (TV용)</small></span></button>`:''}
@@ -1864,7 +1864,7 @@ function result(){
     <div class="parts"><div><b>${v[0]}/${v[1]}</b><span>${L('단어','Words')}</span></div><div><b>${s[0]}/${s[1]}</b><span>${L('이야기','Story')}</span></div>${k[1]?`<div><b>${k[0]}/${k[1]}</b><span>${L('말하기','Speaking')}</span></div>`:''}</div>
     <div class="acts">
      ${Z.wrong.length?`<button class="btn main" id="rw"><span class="bi"><i class=ic-repeat></i></span><span>${L('틀린 문제 다시 풀기','Try the missed ones')}<small>${Z.wrong.length}</small></span></button>`:''}
-     ${b.pages?`<button class="btn main" id="rbt"><span class="bi" style="background:#E9F6EC"><i class=ic-chat></i></span><span>${L('이제 맥스와 북토킹','Book talk with Max')}<small>${L('책 이야기를 영어로 나눠요','Talk about the book')}</small></span></button>`:''}
+     ${b.pages?`<span class="btn main lock btsoon"><span class="bi"><i class=ic-chat></i></span><span>맥스와 북토킹<small>현재 준비 중입니다</small></span></span>`:''}
  <button class="btn" id="rr"><span class="bi" style="background:#E7F0FB"><i class=ic-book></i></span><span>${L('책 다시 읽기','Read the book again')}</span></button>
  <button class="btn" id="rl"><span class="bi" style="background:#FFF3C4"><i class=ic-book></i></span><span>${L('도서관으로','Back to the library')}</span></button>
     </div></div>`;
@@ -2406,6 +2406,7 @@ Reply with only JSON: {"u":0,"s":0,"t":0,"reply":"…","better":"…","hint":"�
   return r||btRule(ans,q);
 }
 async function startBookTalk(c){
+  return; /* 샘플 도서관: 북토킹 준비 중 (12/2 원장님) */
   const b=byC(c); if(!b||!b.pages) return;
   if(!canQuiz(b)){ openModal(c); return; }
   Z.b=b; Z.eng=isEng(b); BT.b=b; BT.i=0; BT.ans=[]; BT.tries=0;
