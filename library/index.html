@@ -1012,7 +1012,7 @@ function toggleFav(c){ ST().fav[c]=!ST().fav[c]; if(!ST().fav[c]) delete ST().fa
 /* ---------- book modal ---------- */
 
 
-/* 영상·챈트: GitHub 샘플에서는 화면 안에서 재생, claude.ai에서는 새 창으로 */
+/* 영상·챈트: 샘플에서는 화면 안에서 재생, 그 밖에서는 새 창으로 */
 const VBASE='https://maxandmia-en.github.io/maxmia-link/library/v/';
 const ONGH = /github\.io$/.test(location.hostname);
 function mvLink(file,label,kind,title){
@@ -1247,7 +1247,7 @@ window.addEventListener('resize',()=>{ if($('#reader').classList.contains('on'))
 /* ---------- capabilities ---------- */
 let DB=null, TTS=null, DICT=null, SAMPLE=null, dbWritable=true;
 const today = () => { const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); };
-/* Claude 밖(학원 홈페이지·GitHub)에서 열 때: 브라우저 음성 인식으로 받아쓰기 */
+/* 학원 홈페이지에서 열 때: 브라우저 음성 인식으로 받아쓰기 */
 function webDict(){
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition; if(!SR) return null;
   let r=null; const fin=[],par=[],st=[];
@@ -1918,7 +1918,7 @@ function openPick(){
   $('#pick').classList.add('on');
   $('#kids').innerHTML = KIDS.map(k=>`<button class="kidbtn" data-k="${k.id}"><span class="av" style="background:${k.color}">${esc(k.name[0])}</span>${esc(k.name)}<span class="del" data-del="${k.id}">삭제</span></button>`).join('')
     || '<p style="grid-column:1/-1;text-align:center;color:var(--mute)">아직 등록된 이름이 없어요. 선생님 모드에서 이름을 추가해 주세요.</p>';
-  $('#syncnote').textContent = DB? (dbWritable? '기록은 학원 계정에 저장되어 어느 기기에서든 리포트로 볼 수 있어요.' : '이 기기에서는 기록이 이 기기에만 저장돼요.') : '이 기기는 학원 Claude 계정에 로그인되어 있지 않아, 기록이 이 기기에만 저장돼요.';
+  $('#syncnote').textContent = DB? (dbWritable? '기록은 학원 계정에 저장되어 어느 기기에서든 리포트로 볼 수 있어요.' : '이 기기에서는 기록이 이 기기에만 저장돼요.') : '이 기기에서는 기록이 이 기기에만 저장돼요.';
 }
 function closePick(){ $('#pick').classList.remove('on'); }
 async function addKid(name){
