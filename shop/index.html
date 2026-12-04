@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="ko"><head>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika&family=Fredoka:wght@500;600;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>맥스앤미아 교재 주문 | MYSTEP</title>
+<meta name="description" content="맥스앤미아 그림책 합본 · 워크북 · 단어장 교재 주문">
+<meta property="og:type" content="website"><meta property="og:site_name" content="MYSTEP 마이스텝">
+<meta property="og:title" content="맥스앤미아 교재 주문 | MYSTEP">
+<meta property="og:description" content="그림책 5권 합본 · 워크북 10권 합본 · 세트 · 단어장. 원장님 교재 주문 페이지">
+<meta property="og:image" content="https://maxandmia-en.github.io/maxmia-link/og-shop.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://maxandmia-en.github.io/maxmia-link/shop/">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 원장님끼리 쓰는 실무 주문 창구, 밝고 단정하게
+   IDEA: 인쇄소 주문 전표 — 왼쪽은 책장(카탈로그), 오른쪽은 찢어 내는 주문서
+   PICTURE: 카탈로그와 주문서 자체가 화면의 주인공
+   COLOUR and TYPE: 흰 바탕, 남색 #1f3a5f, 맥스 빨강 #e5482f, 노랑 #ffd23f / Fredoka + Noto Sans KR
+   LAYOUT: 상단 띠 + 탭, 2단(카탈로그 | 주문서), 600px 아래 1단 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121821);--ink:light-dark(#18222e,#e8edf3);--mute:light-dark(#5d6b7a,#9aa8b8);--line:light-dark(#dfe5ec,#2a3644);--card:light-dark(#f6f8fb,#18212c);--navy:light-dark(#1f3a5f,#9cc0ea);--red:#e5482f;--yel:#ffd23f;--slip:light-dark(#fffdf3,#1b2230)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+.top{background:#1f3a5f;color:#fff;padding:22px max(5vw,16px) 0}
+.top h1{margin:0;font:600 clamp(26px,4vw,40px)/1.1 Fredoka,"Noto Sans KR";text-wrap:balance}
+.top h1 b{color:var(--yel);font-weight:600}
+.top p{margin:6px 0 16px;color:#c9d6e6;font-size:15px}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tabs button{border:0;background:transparent;color:#c9d6e6;font:700 15px "Noto Sans KR";padding:12px 18px;border-radius:10px 10px 0 0;cursor:pointer;min-height:44px}
+.tabs button.on{background:var(--bg);color:var(--ink)}
+.wrap{max-width:1240px;margin:0 auto;padding:24px max(4vw,16px) 60px}
+.grid{display:block}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.chip{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:8px 14px;font:500 14px "Noto Sans KR";cursor:pointer;min-height:40px}
+.chip.on{background:var(--navy);border-color:var(--navy);color:var(--bg)}
+.search{width:100%;font-size:16px;padding:11px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);margin:4px 0 14px}
+.shelf{display:flex;gap:6px;margin:4px 0 10px;overflow-x:auto;padding-bottom:4px}
+.shelf img{height:150px;width:auto;border-radius:4px;box-shadow:0 4px 10px -4px rgba(0,0,0,.35);flex:none;background:#eee}
+.lvh{font:600 22px Fredoka,"Noto Sans KR";margin:26px 0 10px;display:flex;align-items:baseline;gap:10px}
+.lvh small{font:500 13px "Noto Sans KR";color:var(--mute)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}
+.tile{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--card)}
+.tile.has{border-color:var(--red);box-shadow:0 0 0 1px var(--red)}
+.tile img{width:100%;aspect-ratio:210/297;object-fit:cover;border-radius:6px;box-shadow:0 4px 12px -6px rgba(0,0,0,.4);background:#eee}
+.tile h3{font-size:14px;line-height:1.3;margin:2px 0 0;font-weight:700}
+.tile .step{align-self:stretch;justify-content:space-between}
+.tile .step input{flex:1}
+.tile .price{font-size:14px}
+#v-home{margin:-24px calc(-1*max(4vw,16px)) 0}
+.hero{position:relative;min-height:min(640px,82vh);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:24px;padding:40px max(5vw,20px);background:linear-gradient(180deg,#bfe3fb,#eaf6ff 70%,var(--bg));overflow:hidden}
+.hero h2{font:700 clamp(40px,6vw,76px)/1 Fredoka,"Noto Sans KR";color:#1f3a5f;margin:0}
+.hero h2 span{display:block;color:var(--red);font-size:.5em;margin-top:10px}
+.hero p{font-size:18px;line-height:1.7;color:#24405f;margin:18px 0 26px;max-width:34em}
+.cta{display:inline-flex;align-items:center;gap:10px;background:var(--red);color:#fff;border:0;border-radius:99px;padding:16px 28px;font:800 18px "Noto Sans KR";cursor:pointer;box-shadow:0 12px 26px -10px rgba(229,72,47,.7)}
+.cta.sub{background:#fff;color:#1f3a5f;box-shadow:none;border:2px solid #1f3a5f;margin-left:8px}
+.hero .pic{position:relative;aspect-ratio:1;border-radius:32px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(20,50,90,.6);border:8px solid #fff}
+.hero .pic img{width:100%;height:100%;object-fit:cover}
+.facts{display:flex;gap:28px;flex-wrap:wrap;margin-top:30px}.facts div{font-size:14px;color:#51627a}.facts b{display:block;font:700 30px Fredoka;color:#1f3a5f}
+.hs{padding:56px max(5vw,20px)}.hs h3{font:700 32px Fredoka,"Noto Sans KR";margin:0 0 6px;color:var(--ink)}.hs>p{color:var(--mute);margin:0 0 26px}
+.lv7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:14px}
+@media(max-width:1000px){.lv7{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:600px){.lv7{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{grid-template-columns:1fr}.hero .pic{max-width:420px}}
+.lc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.lc img{width:100%;border-radius:8px;display:block;box-shadow:0 8px 16px -10px rgba(0,0,0,.4)}
+.lc b{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font:600 17px Fredoka}.lc small{display:block;font-size:12.5px;color:var(--mute);margin-top:4px;line-height:1.45}
+.lc .tag{font-size:11px}
+.kinds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}@media(max-width:900px){.kinds{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kd{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}.kd img{height:150px;display:block;margin:0 auto 14px;border-radius:6px;box-shadow:0 10px 18px -10px rgba(0,0,0,.45)}
+.kd h4{margin:0 0 6px;font-size:18px}.kd p{margin:0;font-size:14px;color:var(--mute);line-height:1.6}
+.band2{background:#1f3a5f;color:#fff;text-align:center;padding:56px 20px}.band2 h3{font:700 30px Fredoka,"Noto Sans KR";margin:0 0 10px}.band2 p{color:#c9d6e6;margin:0 0 22px}
+.lnav{display:flex;gap:6px;flex-wrap:wrap;position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px;margin-bottom:4px;border-bottom:1px solid var(--line)}
+.lnav a{text-decoration:none;color:var(--ink);border:1.5px solid var(--line);border-radius:99px;padding:8px 14px;font-size:14px;font-weight:600;min-height:40px;display:inline-flex;align-items:center;gap:6px}
+.lnav a i{font-style:normal;font-size:11px;color:var(--mute);font-weight:500}
+.lnav a.off{opacity:.55}
+.sec{scroll-margin-top:70px;margin-top:30px}
+.sec h2{font:600 26px Fredoka,"Noto Sans KR";margin:0 0 4px;display:flex;align-items:center;gap:10px}
+.tag{font:700 12px "Noto Sans KR";padding:3px 10px;border-radius:99px}
+.tag.ok{background:light-dark(#e3f3e8,#1d3a28);color:light-dark(#1f7a3e,#8fd6a6)}.tag.wait{background:light-dark(#eceff3,#2a3340);color:var(--mute)}
+.sec>p{margin:0 0 14px;color:var(--mute);font-size:14px}
+.pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:22px 16px}
+@media(max-width:600px){.pg{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 10px}.pc h3{font-size:13px}}
+.pc{display:flex;flex-direction:column;gap:6px}
+.pc .im{border:1px solid var(--line);background:#efefef;aspect-ratio:1;overflow:hidden;position:relative}
+.pc .im img{width:100%;height:100%;object-fit:cover;display:block}
+.pc .im img{cursor:pointer}
+.hov{position:fixed;z-index:55;width:min(420px,44vw);background:var(--bg);border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 50px rgba(10,20,35,.28);padding:12px;pointer-events:none;opacity:0;transform:scale(.96);transition:opacity .15s,transform .15s}
+.hov.on{opacity:1;transform:none}.hov img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;display:block;background:#efefef}
+.hov b{display:block;font-size:15px;margin:10px 4px 2px;line-height:1.35}.hov span{display:block;font-size:14px;color:var(--mute);margin:0 4px}
+@media(prefers-reduced-motion:reduce){.pc .im img,.dt .ph img{transition:none}}
+.pc h3{cursor:pointer}
+.dt{position:fixed;inset:0;z-index:60;background:rgba(10,20,35,.72);display:flex;align-items:center;justify-content:center;padding:16px}
+.dt[hidden]{display:none}
+.dt .bx{background:var(--bg);color:var(--ink);border-radius:18px;max-width:1000px;width:100%;max-height:92vh;overflow:auto;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;padding:22px;position:relative}
+.dt .ph{border-radius:12px;overflow:hidden;background:#efefef;aspect-ratio:1;align-self:start}
+.dt .ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s ease}
+.dt .hint{font-size:12px;color:var(--mute);margin-top:6px;text-align:center}
+.dt h2{font-size:22px;line-height:1.3;margin:6px 0 4px;text-wrap:balance}
+.dt .badge{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--card);border:1px solid var(--line)}
+.dt .pr{font:700 26px Fredoka,"Noto Sans KR";margin:12px 0 2px}
+.dt .sp2{color:var(--mute);font-size:14px}
+.dt h4{margin:16px 0 6px;font-size:14px}
+.dt ul{margin:0;padding-left:18px;font-size:14px;line-height:1.7;max-height:220px;overflow:auto}
+.dt .row2{display:flex;gap:8px;align-items:center;margin-top:16px;flex-wrap:wrap}
+.dt .row2 input{width:80px;min-height:44px;text-align:center;font-size:16px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.dt .row2 .add{flex:1;min-width:160px}
+.dt .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:var(--card);color:var(--ink);font-size:22px;cursor:pointer;z-index:2}
+@media(hover:none){.dt .hint{display:none}}
+@media(max-width:760px){.dt .bx{grid-template-columns:minmax(0,1fr);padding:16px}}
+
+.pc .rb{position:absolute;left:8px;top:8px;background:#1f3a5f;color:#fff;font-size:11px;font-weight:700;padding:3px 8px;border-radius:4px}
+.pc .rb.w{background:#8a94a3}.pc .rb.s{background:var(--red)}
+.pc h3{font-size:14px;font-weight:500;line-height:1.4;margin:4px 0 0}
+.pc .sp{font-size:12px;color:var(--mute)}
+.pc.has .im{outline:3px solid var(--red);outline-offset:-3px}
+.pc .bk{font-size:11.5px;color:var(--mute);line-height:1.45;max-height:0;overflow:hidden;transition:max-height .2s}
+.pc:hover .bk,.pc:focus-within .bk{max-height:200px}
+.pc .step{margin-top:2px;align-self:stretch;justify-content:space-between}.pc .step input{flex:1}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;margin-bottom:10px;background:var(--card)}
+.item h3{margin:0;font-size:17px;font-weight:700;line-height:1.35}
+.meta{font-size:13px;color:var(--mute)}
+.code{font:500 12px Fredoka;color:var(--navy);letter-spacing:.3px}
+.books{font-size:13px;color:var(--mute);margin-top:4px}
+.badge{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:99px;margin-left:6px;vertical-align:1px}
+.b-ok{background:light-dark(#e3f3e8,#1d3a28);color:light-dark(#1f7a3e,#8fd6a6)}.b-chk{background:light-dark(#fff1c7,#3b3214);color:light-dark(#8a6400,#f2cf6b)}.b-no{background:light-dark(#fde3df,#47201b);color:light-dark(#b8321e,#f5a092)}
+.side{display:flex;flex-direction:column;align-items:flex-end;gap:6px;justify-content:center}
+.price{font:700 15px "Noto Sans KR";white-space:nowrap}
+.price.q{color:var(--mute);font-weight:500;font-size:13px}
+.step{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg)}
+.step button{width:40px;height:40px;border:0;background:transparent;color:var(--ink);font-size:20px;cursor:pointer}
+.step input{width:52px;height:40px;border:0;text-align:center;font-size:16px;background:transparent;color:var(--ink)}
+.slip{position:fixed;top:0;right:0;bottom:0;width:min(420px,100vw);z-index:30;overflow-y:auto;border-radius:0;transform:translateX(105%);transition:transform .25s ease;background:var(--slip);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:0 10px 30px -18px rgba(20,40,70,.45)}
+.slip.open{transform:none}
+.scrim{position:fixed;inset:0;background:rgba(10,20,35,.4);z-index:29;display:none}.scrim.open{display:block}
+.cartbtn{position:fixed;right:20px;bottom:20px;z-index:20;display:flex;align-items:center;gap:10px;background:#1f3a5f;color:#fff;border:0;border-radius:99px;padding:14px 20px;font:700 16px "Noto Sans KR";box-shadow:0 10px 24px -8px rgba(10,20,40,.5);cursor:pointer;min-height:52px}
+.cartbtn b{background:var(--red);border-radius:99px;min-width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;padding:0 7px}
+.cartbtn.bump{animation:bump .35s}@keyframes bump{50%{transform:scale(1.08)}}
+.topcart{margin-left:auto;background:#fff;color:#1f3a5f;border:0;border-radius:10px 10px 0 0;padding:12px 18px;font:700 15px "Noto Sans KR";cursor:pointer;min-height:44px}
+.dh{display:flex;justify-content:space-between;align-items:center}.x{border:0;background:transparent;font-size:28px;line-height:1;cursor:pointer;color:var(--ink);width:44px;height:44px}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#1f3a5f;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;z-index:40;opacity:0;transition:opacity .2s;pointer-events:none}.toast.on{opacity:1}
+.pc .add{min-height:42px;border:1.5px solid #1f3a5f;background:var(--bg);color:var(--ink);border-radius:10px;font:700 14px "Noto Sans KR";cursor:pointer}
+.pc .add:hover{background:#1f3a5f;color:#fff}
+.ln{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.ln img{width:48px;height:48px;object-fit:cover;border-radius:6px;background:#eee}.ln .nm{font-size:13px;line-height:1.35}.ln .pr{font-size:12px;color:var(--mute)}.ln .step{transform:scale(.85);transform-origin:right}
+.slip h2{margin:0 0 4px;font:600 22px Fredoka,"Noto Sans KR"}
+.perf{border-top:2px dashed var(--line);margin:14px -20px}
+.line{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:5px 0}
+.line span:last-child{white-space:nowrap}
+.tot{display:flex;justify-content:space-between;font-weight:800;font-size:18px;margin-top:6px}
+#shopw label{display:block;font-size:13px;font-weight:700;margin:10px 0 4px}
+.f{width:100%;font-size:16px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-family:inherit}
+.f:focus,.search:focus,.chip:focus-visible,button:focus-visible{outline:3px solid var(--yel);outline-offset:1px}
+.go{width:100%;margin-top:16px;min-height:50px;border:0;border-radius:12px;background:var(--red);color:#fff;font:800 17px "Noto Sans KR";cursor:pointer}
+.go:disabled{opacity:.45;cursor:not-allowed}
+.ghost{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:9px 14px;font:700 14px "Noto Sans KR";cursor:pointer;min-height:42px}
+.msg{font-size:14px;margin-top:10px;padding:10px 12px;border-radius:10px;display:none}
+.msg.show{display:block}.msg.ok{background:light-dark(#e3f3e8,#1d3a28)}.msg.err{background:light-dark(#fde3df,#47201b)}
+.empty{color:var(--mute);font-size:14px;padding:8px 0}
+#shopw table{width:100%;border-collapse:collapse;font-size:14px}
+#shopw th,#shopw td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+#shopw th{font-size:13px;color:var(--mute);font-weight:700}
+#shopw td.n{text-align:right;white-space:nowrap}
+.card{border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px;background:var(--card)}
+.card h3{margin:0 0 4px;font-size:17px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+#shopw select.f{width:auto;min-height:40px}
+.note{font-size:13px;color:var(--mute)}
+.hide{display:none!important}
+.scroll{overflow-x:auto}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.item{grid-template-columns:minmax(0,1fr)}.side{flex-direction:row;justify-content:space-between;align-items:center}}
+@media(prefers-reduced-motion:no-preference){.item{transition:border-color .15s}.item.has{border-color:var(--red)}}
+#gw{
+  --paper:#FBFCFA; --paper-2:#EEF5F2; --ink:#1D2B2A; --ink-soft:#4E5F5D; --line:#D6E3DF;
+  --teal:#13807A; --teal-deep:#0E5F5B; --star:#F4BE2C; --cheek:#F29AA0; --card:#FFFFFF;
+  --l1:#FED102; --l2:#3FA34D; --l3:#2F7FD1; --l4:#8E4FC1; --l1-ink:#1F3A5F; --l1-text:#8A6D00;
+  --l1-bg:#FFF5D6; --l2-bg:#E3F4E8; --l3-bg:#E2EEFA; --l4-bg:#EFE7FA;
+  --display:"Fredoka","IBM Plex Sans KR",system-ui,sans-serif;
+  --body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){#gw :root:not([data-theme="light"]){
+  --paper:#0F1B1B; --paper-2:#152625; --ink:#E8F1EF; --ink-soft:#A9BCB9; --line:#2A3E3C;
+  --teal:#3FB8AF; --teal-deep:#7AD3CC; --star:#F6C94A; --card:#172A29;
+  --l1:#FED102; --l2:#5BC47E; --l3:#6AA8EC; --l4:#B48BE8; --l1-text:#FED102;
+  --l1-bg:#2C2610; --l2-bg:#132C1C; --l3-bg:#122236; --l4-bg:#231A36; color-scheme:dark}}
+#gw :root[data-theme="dark"]{
+  --paper:#0F1B1B; --paper-2:#152625; --ink:#E8F1EF; --ink-soft:#A9BCB9; --line:#2A3E3C;
+  --teal:#3FB8AF; --teal-deep:#7AD3CC; --star:#F6C94A; --card:#172A29;
+  --l1:#FED102; --l2:#5BC47E; --l3:#6AA8EC; --l4:#B48BE8; --l1-text:#FED102;
+  --l1-bg:#2C2610; --l2-bg:#132C1C; --l3-bg:#122236; --l4-bg:#231A36; color-scheme:dark}
+#gw,#gw *{box-sizing:border-box}
+@media (prefers-reduced-motion:reduce){#gw,#gw *{transition:none!important;animation:none!important}}
+#gw{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.7;word-break:keep-all}
+#gw body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+#gw .m-wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+#gw h1,#gw h2,#gw h3{text-wrap:balance;margin:0;line-height:1.25}
+#gw h2{font-size:clamp(1.6rem,3.4vw,2.3rem);font-weight:700;letter-spacing:-.01em}
+#gw p{margin:0}
+#gw a{color:inherit}
+#gw :focus-visible{outline:3px solid var(--star);outline-offset:3px;border-radius:6px}
+#gw .m-eyebrow{font-family:var(--display);font-weight:600;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
+#gw .m-lead{color:var(--ink-soft);font-size:1.05rem;max-width:62ch}
+#gw section{padding-block:72px}
+#gw .m-sec-head{display:grid;gap:10px;margin-bottom:36px}
+#gw img{display:block;max-width:100%;height:auto}
+#gw header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+#gw .m-nav{display:flex;align-items:center;gap:20px;padding-block:12px}
+#gw .m-logo{display:flex;align-items:center;gap:8px;font-family:var(--display);font-weight:700;font-size:1.15rem;letter-spacing:.06em;text-decoration:none}
+#gw .m-logo svg{flex:none}
+#gw .m-logo-ko{font-family:var(--body);font-weight:600;font-size:.78rem;letter-spacing:0;color:var(--ink-soft);margin-left:2px}
+#gw .m-nav ul{display:flex;gap:4px;list-style:none;margin:0 0 0 auto;padding:0}
+#gw .m-nav ul a{display:block;padding:6px 12px;border-radius:999px;text-decoration:none;font-weight:500;font-size:.95rem;color:var(--ink-soft)}
+#gw .m-nav ul a:hover{background:var(--paper-2);color:var(--ink)}
+@media (max-width:760px){#gw .m-nav ul{display:none}}
+#gw .m-hero{padding-block:56px 64px;background:linear-gradient(180deg,var(--paper-2),var(--paper))}
+#gw .m-hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center}
+#gw .m-hero h1{font-family:var(--display);font-weight:700;font-size:clamp(2.6rem,6.4vw,4.4rem);letter-spacing:-.01em;line-height:1.02}
+#gw .m-hero h1 .m-amp{color:var(--star)}
+#gw .m-hero h1 .m-st{color:var(--teal)}
+#gw .m-hero h1 small{display:block;font-size:.38em;letter-spacing:.2em;color:var(--teal);margin-top:10px;font-weight:600}
+#gw .m-hero .m-tag{margin-top:22px;font-size:clamp(1.15rem,2.2vw,1.4rem);font-weight:600}
+#gw .m-hero .m-tag span{display:block;font-family:var(--display);color:var(--ink-soft);font-weight:500;font-size:.85em}
+#gw .m-stats{display:flex;gap:28px;margin-top:26px;flex-wrap:wrap}
+#gw .m-stat b{display:block;font-family:var(--display);font-size:2.4rem;line-height:1;color:var(--teal)}
+#gw .m-stat span{font-size:.9rem;color:var(--ink-soft)}
+#gw .m-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
+#gw .m-btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:14px;font-weight:600;text-decoration:none;border:2px solid var(--teal);transition:transform .15s}
+#gw .m-btn:hover{transform:translateY(-2px)}
+#gw .m-btn.m-primary{background:var(--teal);color:var(--paper)}
+#gw .m-btn.m-ghost{color:var(--teal-deep)}
+#gw .m-fan{position:relative;aspect-ratio:1.05;max-width:520px;margin-left:auto;width:100%}
+#gw .m-fan img{position:absolute;width:44%;border-radius:10px;box-shadow:0 14px 30px -12px rgba(20,40,40,.45);transition:transform .25s}
+#gw .m-fan img:nth-child(1){left:2%;top:14%;transform:rotate(-10deg)}
+#gw .m-fan img:nth-child(2){left:20%;top:5%;transform:rotate(-4deg)}
+#gw .m-fan img:nth-child(3){left:38%;top:3%;transform:rotate(3deg)}
+#gw .m-fan img:nth-child(4){left:55%;top:11%;transform:rotate(10deg)}
+#gw .m-fan img:hover{transform:translateY(-10px) rotate(0)}
+@media (max-width:820px){#gw .m-hero-grid{grid-template-columns:1fr}
+#gw .m-fan{margin:0 auto;aspect-ratio:1.25}}
+#gw .m-paths{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+#gw .m-path{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px;display:grid;gap:14px;align-content:start}
+#gw .m-path h3{font-size:1.3rem}
+#gw .m-path ul{margin:0;padding-left:1.1em;color:var(--ink-soft);display:grid;gap:4px}
+#gw .m-path .m-who{display:inline-block;font-size:.8rem;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--paper-2);color:var(--teal-deep);justify-self:start}
+@media (max-width:760px){#gw .m-paths{grid-template-columns:1fr}}
+#gw .m-levels{background:var(--paper-2)}
+#gw .m-lv-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+#gw .m-lv{background:var(--card);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--line);min-width:0}
+#gw .m-lv-top{padding:18px 20px;background:var(--lbg);display:flex;align-items:center;gap:14px}
+#gw .m-lv-badge{width:52px;height:52px;border-radius:50%;background:var(--lc);color:var(--lci,#fff);display:grid;place-items:center;font-family:var(--display);font-weight:700;line-height:1;flex:none;text-align:center}
+#gw .m-lv-badge small{display:block;font-size:.55rem;letter-spacing:.1em;font-weight:600}
+#gw .m-lv-badge b{font-size:1.5rem}
+#gw .m-lv-top h3{font-family:var(--display);font-size:1.25rem}
+#gw .m-lv-top p{font-size:.85rem;color:var(--ink-soft)}
+#gw .m-lv dl{margin:0;padding:16px 20px;display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:.88rem}
+#gw .m-lv dt{color:var(--ink-soft)}
+#gw .m-lv dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums;text-align:right}
+#gw .m-lv .m-sample{margin:0 20px 18px;padding:10px 12px;border-radius:12px;background:var(--lbg);font-family:var(--display);font-weight:500;font-size:1rem;text-align:center}
+#gw .m-lv .m-book{margin-top:auto;padding:0 20px;display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center}
+#gw .m-lv .m-book img{border-radius:6px;box-shadow:0 8px 16px -8px rgba(0,0,0,.45)}
+#gw .m-book-info{min-width:0;display:grid;gap:2px}
+#gw .m-book-code{font-family:var(--display);font-weight:600;font-size:.75rem;letter-spacing:.1em;color:var(--lct,var(--lc))}
+#gw .m-book-info h4{margin:0;font-family:var(--display);font-weight:600;font-size:1.02rem;line-height:1.25}
+#gw .m-book-sub{font-size:.8rem;color:var(--ink-soft);line-height:1.4}
+#gw .m-book-meta{font-size:.74rem;color:var(--ink-soft);margin-top:4px;font-variant-numeric:tabular-nums}
+#gw .m-dl-row{padding:14px 20px 20px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#gw .m-dl{text-decoration:none;font:inherit;font-size:.85rem;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 8px;border-radius:10px;border:0;background:var(--lc);color:var(--lci,#fff);cursor:pointer;transition:filter .15s}
+#gw .m-dl:hover{filter:brightness(1.08)}
+#gw .m-dl svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#gw .m-dl[disabled]{opacity:.45;cursor:not-allowed}
+#gw .m-dl.m-busy{opacity:.7;cursor:progress}
+#gw .m-watch{grid-column:1/-1;text-align:center;font-size:.85rem;font-weight:600;padding:8px;border-radius:10px;border:1.5px solid var(--lc);color:var(--ink);text-decoration:none}
+#gw .m-watch:hover{background:var(--lbg)}
+#gw .m-toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:12px;font-size:.9rem;z-index:20;max-width:calc(100% - 32px)}
+#gw .m-vtabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+#gw .m-vtab{font:inherit;font-weight:600;font-size:.88rem;padding:7px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink-soft);cursor:pointer}
+#gw .m-vtab[aria-selected="true"]{background:var(--lc);border-color:var(--lc);color:var(--lci,#fff)}
+#gw .m-l1{--lc:var(--l1);--lbg:var(--l1-bg);--lci:#1F3A5F;--lct:var(--l1-text)}
+#gw .m-l2{--lc:var(--l2);--lbg:var(--l2-bg)}
+#gw .m-l3{--lc:var(--l3);--lbg:var(--l3-bg)}
+#gw .m-l4{--lc:var(--l4);--lbg:var(--l4-bg)}
+@media (max-width:980px){#gw .m-lv-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){#gw .m-lv-grid{grid-template-columns:1fr}}
+#gw .m-note{margin-top:18px;font-size:.85rem;color:var(--ink-soft)}
+#gw .m-prog{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;position:relative}
+#gw .m-pcard{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;display:grid;gap:10px;align-content:start;position:relative}
+#gw .m-pcard .m-pn{font-family:var(--display);font-weight:700;font-size:.8rem;letter-spacing:.12em;color:var(--pc)}
+#gw .m-pcard h3{font-size:1.3rem}
+#gw .m-pcard h3 small{display:block;font-family:var(--display);font-weight:500;font-size:.8rem;color:var(--ink-soft);letter-spacing:.04em;margin-top:2px}
+#gw .m-pcard p{color:var(--ink-soft);font-size:.94rem}
+#gw .m-pcard .m-skill{display:flex;gap:6px;flex-wrap:wrap}
+#gw .m-pcard .m-skill span{font-size:.76rem;font-weight:600;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--pc) 14%,var(--card));color:var(--ink)}
+#gw .m-pcard a{justify-self:start;font-weight:600;color:var(--teal-deep);text-decoration:none}
+#gw .m-pcard a:hover{text-decoration:underline}
+#gw .m-pcard::before{content:"";position:absolute;inset:0 0 auto;height:6px;border-radius:22px 22px 0 0;background:var(--pc)}
+@media (max-width:860px){#gw .m-prog{grid-template-columns:1fr}}
+#gw .m-phonics{background:linear-gradient(180deg,var(--paper),var(--paper-2))}
+#gw .m-ph-road{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:ph}
+#gw .m-ph-road li{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;display:grid;gap:8px;align-content:start;position:relative;min-width:0}
+#gw .m-ph-road li::after{content:"";position:absolute;right:-12px;top:42px;width:10px;height:10px;border-top:2px solid var(--line);border-right:2px solid var(--line);transform:rotate(45deg)}
+#gw .m-ph-road li:last-child::after{display:none}
+#gw .m-ph-no{font-family:var(--display);font-weight:700;font-size:2rem;line-height:1;color:var(--phc)}
+#gw .m-ph-road h3{font-family:var(--display);font-size:1.15rem}
+#gw .m-ph-road h3 small{display:block;font-family:var(--body);font-weight:500;font-size:.85rem;color:var(--ink-soft)}
+#gw .m-ph-road p{font-size:.88rem;color:var(--ink-soft)}
+#gw .m-ph-ex{font-family:var(--display);font-weight:500;font-size:.9rem;padding:6px 10px;border-radius:10px;background:color-mix(in srgb,var(--phc) 14%,var(--card))}
+#gw .m-ph-st{justify-self:start;font-size:.72rem;font-weight:700;padding:2px 9px;border-radius:999px;border:1.5px solid var(--phc);color:var(--ink)}
+#gw .m-ph-st.m-soon{background:var(--phc);color:var(--phci,#fff)}
+@media (max-width:980px){#gw .m-ph-road{grid-template-columns:1fr 1fr}
+#gw .m-ph-road li::after{display:none}}
+@media (max-width:520px){#gw .m-ph-road{grid-template-columns:1fr}}
+#gw .m-ph-set{margin-top:26px;display:grid;grid-template-columns:1fr 1.2fr;gap:28px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px}
+#gw .m-ph-set ul{margin:0;padding-left:1.1em;color:var(--ink-soft);display:grid;gap:4px}
+#gw .m-ph-set ul b{color:var(--ink)}
+#gw .m-ph-pics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;align-items:end}
+#gw .m-ph-pics img{border-radius:8px;border:1px solid var(--line);background:#fff}
+@media (max-width:860px){#gw .m-ph-set{grid-template-columns:1fr}}
+#gw .m-tools-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+#gw .m-tool{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+#gw .m-tool img{aspect-ratio:16/10;object-fit:cover;object-position:top;border-bottom:1px solid var(--line);background:var(--paper-2)}
+#gw .m-tool div{padding:20px;display:grid;gap:8px}
+#gw .m-tool h3{font-size:1.15rem}
+#gw .m-tool p{font-size:.9rem;color:var(--ink-soft)}
+#gw .m-tool .m-for{justify-self:start;font-size:.74rem;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--paper-2);color:var(--teal-deep)}
+@media (max-width:900px){#gw .m-tools-grid{grid-template-columns:1fr}}
+#gw .m-chars{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+#gw .m-char{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;display:grid;grid-template-rows:auto auto 1fr;gap:12px}
+#gw .m-char .m-pic{background:#fff;border-radius:16px;height:230px;display:grid;place-items:center;padding:12px}
+#gw .m-char .m-pic img{max-height:206px;width:auto}
+#gw .m-char h3{font-family:var(--display);font-size:1.6rem;display:flex;align-items:baseline;gap:10px}
+#gw .m-char h3 span{font-family:var(--body);font-size:.9rem;color:var(--ink-soft);font-weight:500}
+#gw .m-char p{color:var(--ink-soft);font-size:.95rem}
+#gw .m-char .m-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+#gw .m-chip{font-size:.75rem;padding:3px 9px;border-radius:999px;background:var(--paper-2);color:var(--teal-deep);font-weight:500}
+@media (max-width:1000px){#gw .m-chars{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){#gw .m-chars{grid-template-columns:1fr}}
+#gw .m-inside{background:var(--paper-2)}
+#gw .m-parts{display:grid;gap:22px}
+#gw .m-part{display:grid;grid-template-columns:300px 1fr;gap:28px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px;align-items:center}
+#gw .m-part-text{display:grid;gap:10px;min-width:0}
+#gw .m-part-text h3{font-size:1.35rem}
+#gw .m-part-text h3 em{font-style:normal;font-family:var(--display);color:var(--teal);font-weight:600;margin-right:6px}
+#gw .m-part-text ul{margin:0;padding-left:1.1em;color:var(--ink-soft);display:grid;gap:3px}
+#gw .m-part-media{min-width:0}
+#gw .m-thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+#gw .m-thumbs img,#gw .m-spread img{border-radius:8px;border:1px solid var(--line);background:#fff}
+#gw .m-spread{display:grid;grid-template-columns:2.2fr 1fr;gap:12px;align-items:end}
+#gw .m-part.m-flip{grid-template-columns:1fr 300px}
+#gw .m-part.m-flip .m-part-text{order:2}
+@media (max-width:860px){#gw .m-part,#gw .m-part.m-flip{grid-template-columns:1fr}
+#gw .m-part.m-flip .m-part-text{order:0}
+#gw .m-thumbs{grid-template-columns:repeat(2,1fr)}}
+#gw .m-video-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:32px;align-items:center}
+#gw .m-player{border-radius:20px;overflow:hidden;background:#000;box-shadow:0 20px 40px -20px rgba(0,0,0,.5)}
+#gw .m-player video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+#gw .m-how{display:grid;gap:14px;margin:0;padding:0;list-style:none}
+#gw .m-how li{display:grid;grid-template-columns:36px 1fr;gap:12px;align-items:start}
+#gw .m-how li b{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--star);color:#3A2C00;font-family:var(--display);font-weight:700}
+#gw .m-how li span{color:var(--ink-soft)}
+#gw .m-story{background:var(--paper-2)}
+#gw .m-focus{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+#gw .m-focus li{display:grid;gap:2px;padding:12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-size:.85rem;color:var(--ink-soft);min-width:0}
+#gw .m-focus li b{color:var(--ink);font-size:.95rem}
+@media (max-width:860px){#gw .m-focus{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){#gw .m-focus{grid-template-columns:1fr}}
+#gw .m-dl-row.m-anim{padding:6px 0 0;--lc:var(--teal)}
+#gw .m-dl-meta{grid-column:1/-1;font-size:.78rem;color:var(--ink-soft)}
+#gw .m-roles{margin-top:40px;display:grid;gap:8px}
+#gw .m-roles h3{font-size:1.35rem}
+#gw .m-roles-lead{color:var(--ink-soft)}
+#gw .m-roles-table{overflow-x:auto;margin-top:8px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+#gw .m-roles table{width:100%;border-collapse:collapse;font-size:.92rem;min-width:520px}
+#gw .m-roles th,#gw .m-roles td{padding:12px 16px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+#gw .m-roles tbody tr:last-child th,#gw .m-roles tbody tr:last-child td{border-bottom:0}
+#gw .m-roles thead th{font-family:var(--display);font-weight:600;color:var(--teal-deep);background:var(--paper-2)}
+#gw .m-roles tbody th{color:var(--ink-soft);font-weight:600;white-space:nowrap;width:1%}
+#gw .m-story-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:32px;align-items:center}
+#gw .m-story-grid .m-player video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+#gw .m-story-info{display:grid;gap:8px;min-width:0}
+#gw .m-ep{font-family:var(--display);font-weight:600;font-size:.82rem;letter-spacing:.08em;color:var(--teal)}
+#gw .m-story-info h3{font-family:var(--display);font-size:1.7rem;line-height:1.15}
+#gw .m-story-sub{color:var(--ink-soft)}
+#gw .m-expr{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px}
+#gw .m-expr li{font-family:var(--display);font-weight:500;font-size:1.05rem;padding:8px 14px;border-radius:12px;background:var(--card);border:1px solid var(--line)}
+#gw .m-turn{margin-top:4px;font-size:.92rem;color:var(--ink-soft)}
+#gw .m-turn b{display:inline-block;background:var(--star);color:#3A2C00;font-family:var(--display);padding:2px 10px;border-radius:999px;margin-right:6px;font-size:.8rem}
+#gw .m-series{margin-top:28px;display:grid;gap:10px}
+#gw .m-series-label{font-size:.82rem;font-weight:600;color:var(--ink-soft)}
+#gw .m-series-list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px;counter-reset:ep}
+#gw .m-series-list li{counter-increment:ep;font-size:.86rem;padding:6px 12px 6px 8px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink-soft)}
+#gw .m-series-list li::before{content:counter(ep);display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--paper-2);color:var(--teal-deep);font-family:var(--display);font-weight:600;font-size:.72rem;margin-right:6px}
+#gw .m-series-list li.m-on{border-color:var(--teal);color:var(--ink);font-weight:600}
+#gw .m-series-list li.m-on::before{background:var(--teal);color:var(--paper)}
+@media (max-width:860px){#gw .m-story-grid{grid-template-columns:1fr}}
+#gw .m-how li strong{display:block;color:var(--ink)}
+@media (max-width:860px){#gw .m-video-grid{grid-template-columns:1fr}}
+#gw .m-flow{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--card)}
+#gw .m-step{padding:24px;display:grid;gap:8px;border-right:1px solid var(--line)}
+#gw .m-step:last-child{border-right:0}
+#gw .m-step .m-n{font-family:var(--display);font-weight:700;font-size:2rem;color:var(--teal);line-height:1}
+#gw .m-step h3{font-size:1.1rem}
+#gw .m-step p{font-size:.9rem;color:var(--ink-soft)}
+@media (max-width:860px){#gw .m-flow{grid-template-columns:1fr 1fr}
+#gw .m-step:nth-child(2){border-right:0}
+#gw .m-step:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+@media (max-width:480px){#gw .m-flow{grid-template-columns:1fr}
+#gw .m-step{border-right:0;border-bottom:1px solid var(--line)}
+#gw .m-step:last-child{border-bottom:0}}
+#gw .m-contact{background:var(--teal-deep);color:var(--paper)}
+#gw .m-contact{--c-ink:var(--paper)}
+#gw .m-contact .m-eyebrow{color:var(--star)}
+#gw .m-contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:28px}
+#gw .m-cbox{border:1px solid color-mix(in srgb,var(--paper) 30%,transparent);border-radius:20px;padding:24px;display:grid;gap:10px;align-content:start}
+#gw .m-cbox h3{font-size:1.2rem}
+#gw .m-cbox p{opacity:.85;font-size:.95rem}
+#gw .m-cline{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-weight:600}
+#gw .m-cline code{font-family:var(--body);background:color-mix(in srgb,var(--paper) 14%,transparent);padding:4px 10px;border-radius:8px;user-select:all}
+#gw .m-copy{font:inherit;font-size:.8rem;padding:4px 10px;border-radius:8px;border:1px solid color-mix(in srgb,var(--paper) 40%,transparent);background:transparent;color:inherit;cursor:pointer}
+@media (max-width:760px){#gw .m-contact-grid{grid-template-columns:1fr}}
+#gw footer{padding-block:28px;font-size:.82rem;color:var(--ink-soft)}
+#gw footer .m-wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#gw footer .m-fine{flex-basis:100%;font-size:.76rem}
+#gw .m-contact-lead{margin-top:12px;opacity:.9;font-size:1.05rem}
+#gw .m-kakao-box{margin-top:22px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}
+#gw .m-kakao-btn{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:14px;background:#FEE500;color:#191600;font-weight:700;font-size:1.08rem;text-decoration:none;transition:transform .15s}
+#gw .m-kakao-btn:hover{transform:translateY(-2px)}
+#gw .m-kakao-btn svg{width:22px;height:22px;fill:#191600}
+#gw .m-rights{margin-top:22px;display:grid;grid-template-columns:28px 1fr;gap:14px;align-items:start;padding:18px 20px;border:1px dashed var(--line);border-radius:16px;background:var(--paper-2);font-size:.88rem;color:var(--ink-soft)}
+#gw .m-rights svg{width:26px;height:26px;fill:none;stroke:var(--teal);stroke-width:1.8;stroke-linecap:round}
+#gw .m-rights div{min-width:0;display:grid;gap:2px}
+#gw .m-rights-title{font-family:var(--display);font-weight:600;letter-spacing:.06em;color:var(--ink);font-size:.95rem}
+#gw .m-rights-title span{color:var(--star);margin:0 4px}
+#gw .m-rights a{color:var(--teal-deep);font-weight:600}
+#gw .m-lib-pics{display:flex;align-items:flex-end;justify-content:center;gap:10px}
+#gw .m-lib-pics img{width:31%;max-width:150px;border-radius:6px 10px 10px 6px;box-shadow:0 10px 24px -12px rgba(31,42,85,.45)}
+#gw .m-lib-pics img:nth-child(2){transform:translateY(-14px)}
+#gw .m-lt-cta{padding-block:56px}
+#gw .m-ltc{display:grid;grid-template-columns:1.4fr 1fr;gap:32px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:32px}
+#gw .m-ltc-text{display:grid;gap:12px;min-width:0}
+#gw .m-ltc-text .m-btn{justify-self:start;margin-top:6px}
+#gw .m-ltc-list{margin:0;padding-left:1.1em;color:var(--ink-soft);display:grid;gap:4px}
+#gw .m-ltc-list b{color:var(--ink)}
+#gw .m-ltc-pics{display:flex;align-items:flex-end;justify-content:center;gap:4px;background:#fff;border-radius:22px;padding:18px 16px 14px;max-width:320px;margin-left:auto;width:100%}
+#gw .m-ltc-pics img{width:auto;min-width:0}
+#gw .m-ltc-mia{height:220px}
+#gw .m-ltc-max{height:130px;margin-bottom:6px}
+@media (max-width:760px){#gw .m-ltc{grid-template-columns:1fr;padding:24px}
+#gw .m-ltc-pics{display:none}}
+#gw .m-vmodal{position:fixed;inset:0;z-index:50;background:rgba(10,20,20,.72);display:flex;align-items:center;justify-content:center;padding:calc(16px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+#gw .m-vmodal[hidden]{display:none}
+#gw .m-vm-box{width:min(960px,100%);background:#0c1414;border-radius:18px;overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
+#gw .m-vm-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px 12px 18px;color:#fff}
+#gw .m-vm-title{font-family:var(--display);font-weight:600;font-size:1.05rem}
+#gw .m-vm-sub{font-size:.8rem;opacity:.75}
+#gw .m-vm-close{font:inherit;font-size:1.2rem;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;cursor:pointer;flex:none}
+#gw .m-vm-close:hover{background:rgba(255,255,255,.25)}
+#gw #vm-video{display:block;width:100%;aspect-ratio:16/9;background:#000;max-height:calc(100vh - 140px)}
+#gw .m-bview{position:fixed;inset:0;z-index:60;background:rgba(18,26,26,.97);display:flex;flex-direction:column;padding:calc(10px + env(safe-area-inset-top,0px)) max(10px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px));color:#fff}
+#gw .m-bview[hidden]{display:none}
+#gw .m-bv-top{display:flex;align-items:center;gap:12px;padding:4px 6px 10px}
+#gw .m-bv-title{font-family:var(--display);font-weight:600;font-size:1.05rem;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#gw .m-bv-count{font-size:.9rem;opacity:.85;font-variant-numeric:tabular-nums;white-space:nowrap}
+#gw .m-bv-save{font:inherit;font-size:.85rem;font-weight:600;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;cursor:pointer;white-space:nowrap}
+#gw .m-bv-main{flex:1;min-height:0;display:flex;align-items:center;gap:8px}
+#gw .m-bv-arrow{font:inherit;font-size:2.4rem;line-height:1;width:52px;height:88px;border-radius:14px;border:0;background:rgba(255,255,255,.12);color:#fff;cursor:pointer;flex:none}
+#gw .m-bv-arrow:disabled{opacity:.25;cursor:default}
+#gw .m-bv-stage{flex:1;min-width:0;height:100%;display:flex;align-items:center;justify-content:center;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:pan-y}
+#gw .m-bv-stage img{max-height:100%;max-width:100%;width:auto;height:auto;object-fit:contain;background:#fff;box-shadow:0 20px 40px -16px rgba(0,0,0,.6)}
+#gw .m-bv-stage.m-two img{max-width:50%}
+#gw .m-bv-stage.m-two img:first-child{border-radius:6px 0 0 6px;box-shadow:inset -14px 0 18px -14px rgba(0,0,0,.35),0 20px 40px -16px rgba(0,0,0,.6)}
+#gw .m-bv-stage.m-two img:last-child{border-radius:0 6px 6px 0;box-shadow:inset 14px 0 18px -14px rgba(0,0,0,.35),0 20px 40px -16px rgba(0,0,0,.6)}
+#gw .m-bv-stage.m-turn-next img{animation:bvn .28s ease}
+#gw .m-bv-stage.m-turn-prev img{animation:bvp .28s ease}
+@keyframes bvn{from{opacity:.2;transform:translateX(24px)}to{opacity:1;transform:none}}
+@keyframes bvp{from{opacity:.2;transform:translateX(-24px)}to{opacity:1;transform:none}}
+#gw .m-bv-bottom{display:flex;align-items:center;gap:14px;padding:10px 6px 2px}
+#gw .m-bv-bottom input{flex:1;accent-color:var(--star)}
+#gw .m-bv-hint{font-size:.78rem;opacity:.7}
+@media (max-width:640px){#gw .m-bv-main{position:relative}
+#gw .m-bv-arrow{position:absolute;z-index:2;width:40px;height:64px;font-size:1.8rem;background:rgba(0,0,0,.4)}
+#gw #bv-prev{left:0}
+#gw #bv-next{right:0}
+#gw .m-bv-hint{display:none}
+#gw .m-bv-save{display:none}}
+#gw{color-scheme:light;background:#fff;font-size:14px}
+#gw [hidden]{display:none!important}
+#gw .m-shopl{background:#e5482f;color:#fff!important;border-radius:99px;padding:8px 14px!important;font-weight:700}
+
+body.gmode #shopw{display:none}body:not(.gmode) #gw{display:none}
+
+/* 정가 잠시 숨김: body에서 noprice 클래스를 빼면 다시 보임 */
+body.noprice .pc .price,body.noprice #hovP,body.noprice #dtBody .pr,body.noprice #cart .pr,body.noprice .tot,body.noprice #sumNote,body.noprice table.stack th:nth-child(3),body.noprice table.stack td:nth-child(3){display:none!important}
+
+body.gh #send{display:none!important}
+body.gh .homel{color:inherit;text-decoration:none;font:inherit;padding:10px 14px;opacity:.85;display:inline-flex;align-items:center}
+body.gh #copy{background:#e5482f;color:#fff;border:0;font-weight:700;padding:13px;border-radius:10px}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body class="noprice gh">
+<div id="shopw">
+<header class="top">
+<h1><b>Max &amp; Mia</b> Readers</h1>
+<p>맥스앤미아 그림책 · 워크북 · 단어장 공식 페이지</p>
+<nav class="tabs"><a class="homel" href="../">← MYSTEP 홈</a><button data-v="shop">쇼핑몰</button><button data-v="admin" id="tabAdmin" class="hide">관리</button><button class="topcart" id="topCart">장바구니 <span id="cnt2">0</span></button></nav>
+</header>
+<main class="wrap">
+<section id="v-home"></section>
+<section id="v-shop" class="grid hide">
+<div>
+<nav class="lnav" id="lnav"></nav>
+<input class="search" id="q" type="search" placeholder="책 제목으로 찾기 (예: Snow Day)">
+<div id="list"></div>
+</div>
+<aside class="slip">
+<div class="dh"><h2>장바구니</h2><button class="x" id="closeCart" aria-label="닫기">×</button></div><div class="note">담은 교재를 확인하고 아래에서 주문해 주세요.</div>
+<div class="perf"></div>
+<div id="cart"><div class="empty">아직 고른 품목이 없습니다.</div></div>
+<div class="tot"><span>합계</span><span id="sum">0원</span></div>
+<div class="note" id="sumNote"></div>
+<div class="perf"></div>
+<h3 style="margin:4px 0 0;font-size:16px">주문자 정보</h3>
+<form id="form">
+<label for="aca">학원명 *</label><input class="f" id="aca" required>
+<label for="who">원장님 성함 *</label><input class="f" id="who" required>
+<label for="tel">연락처 *</label><input class="f" id="tel" inputmode="tel" required>
+<label for="addr">받을 주소 *</label><input class="f" id="addr" required>
+<label for="due">희망 받는 날</label><input class="f" id="due" type="date">
+<label for="memo">요청 사항</label><textarea class="f" id="memo" rows="2"></textarea>
+<button class="go" id="send" type="submit" disabled>주문 보내기</button>
+<button class="ghost" id="copy" type="button" style="width:100%;margin-top:8px">주문서 복사하기</button>
+<div class="msg" id="msg"></div>
+<div class="note" style="margin-top:10px">주문서를 복사해 문자나 카카오톡으로 보내 주세요. 확인 후 가격과 결제 방법을 안내드립니다.</div>
+</form>
+</aside>
+<div class="scrim" id="scrim"></div>
+<button class="cartbtn" id="cartBtn">장바구니 <b id="cnt">0</b></button>
+<div class="toast" id="toast"></div>
+<div class="hov" id="hov" aria-hidden="true"><img id="hovImg" alt=""><b id="hovT"></b><span id="hovP"></span></div>
+<div class="dt" id="dt" hidden role="dialog" aria-modal="true" aria-labelledby="dtT"><div class="bx"><button type="button" class="x" id="dtX" aria-label="닫기">×</button><div><div class="ph" id="dtPh"><img id="dtImg" alt=""></div></div><div id="dtBody"></div></div></div>
+</section>
+<section id="v-mine" class="hide"><div id="mineList"></div></section>
+<section id="v-admin" class="hide">
+<div class="row" style="margin-bottom:14px"><h2 style="margin:0">들어온 주문</h2>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><select class="f" id="fStat"><option value="">전체 상태</option></select><button class="ghost" id="csvO">주문 목록 내려받기</button><button class="ghost" id="csvP">인쇄소용 품목 합계 내려받기</button></div></div>
+<div class="note" id="adminNote"></div>
+<div id="orders"></div>
+<h2 style="margin-top:34px">가격 입력</h2>
+<p class="note">인쇄소 견적이 나오면 품목별 판매 단가를 넣어 주세요. 세트 가격을 비워 두면 안에 든 품목 가격의 합으로 계산됩니다.</p>
+<input class="search" id="pq" type="search" placeholder="품목 찾기">
+<div class="scroll"><table class="stack"><thead><tr><th>코드</th><th>품명</th><th>판매 단가(원)</th></tr></thead><tbody id="ptab"></tbody></table></div>
+<button class="go" id="psave" style="max-width:260px">가격 저장</button><div class="msg" id="pmsg"></div>
+</section>
+</main>
+</div>
+<script id="catalog" type="application/json">{"books": [["L1-01", "Max Likes Red"], ["L1-02", "One, Two, Max!"], ["L1-03", "Peekaboo, Max!"], ["L1-04", "Max Can Try!"], ["L1-05", "Max, Look! A Bug"], ["L1-06", "Max, Yes! Snack Time"], ["L1-07", "Max, No! Bath Time"], ["L1-08", "Max, Hop! Animal Moves"], ["L1-09", "Max, Love! My Best Friend"], ["L1-10", "Max, Shh! Baby Is Sleeping"], ["L1-11", "Max, No! In the Garden"], ["L1-12", "Let's Do It Together!"], ["L1-13", "Max, Yes! Can I Play?"], ["L1-14", "Max, Stop! On the Road"], ["L1-15", "Max, Bye-Bye! School Day"], ["L1-16", "Max, Love! A Card for Mom"], ["L1-17", "Max, Hello! New Neighbor"], ["L1-18", "Max and the Christmas Star"], ["L1-19", "Max, Wait! At the Vet"], ["L1-20", "Max, No! Clean-Up Time"], ["L2-01", "Max, Surprise! Snow Day"], ["L2-02", "Max, Help! Up the Tree"], ["L2-03", "Max, No! At the Zoo"], ["L2-04", "Max, No! At the Library"], ["L2-05", "Max, Thank You! The Lost Key"], ["L2-06", "Max, Sorry! The Torn Book"], ["L2-07", "Max, Love! Get Well Soon"], ["L2-08", "Max, You Can Do It!"], ["L2-09", "Max, Wow! Bubbles and Kites"], ["L2-10", "Max, Surprise! The Big Box"], ["L2-11", "Max, Yes! Beach Day"], ["L2-12", "Max, Surprise! A New Friend"], ["L2-13", "Max, Please! Share the Toys"], ["L2-14", "Max, Surprise! Picnic Day"], ["L2-15", "Mia's Costume Party"], ["L2-16", "Merry Christmas, Max!"], ["L2-17", "Max, Please! At the Park"], ["L2-18", "Max, Thank You! Lost Teddy"], ["L2-19", "Max, Please! Bedtime"], ["L2-20", "Max, No!"], ["L3-01", "Max, Yes! Helping Day"], ["L3-02", "Max, Sorry! The Missing Cake"], ["L3-03", "Max and the Slow Snail"], ["L3-04", "The Broken Bike"], ["L3-05", "Max, No! Cooking Day"], ["L3-06", "Max, No! At the Doctor"], ["L3-07", "Max, Thank You! Grandpa's Garden"], ["L3-08", "Max, No! At School"], ["L3-09", "Hana Comes to Play"], ["L3-10", "Our Class Garden"], ["L3-11", "Max Helps a Bird"], ["L3-12", "Max's Christmas Wish"], ["L3-13", "Max, Please! Dinner Time"], ["L3-14", "Max, Thank You! Rainy Day"], ["L3-15", "Max, Thank You! Grandma's Glasses"], ["L3-16", "Max, Sorry! The Broken Vase"], ["L3-17", "Max, Sorry! Muddy Paws"], ["L3-18", "Max, Sorry! Mia Is Sorry Too"], ["L3-19", "Max, Surprise! Birthday Party"], ["L3-20", "Max, No! Good Morning"], ["L4-01", "The Lost Kite"], ["L4-02", "Grandma's Birthday Cake"], ["L4-03", "Max and the Big Storm"], ["L4-04", "Mia Makes a Friend at School"], ["L4-05", "Max Keeps Running"], ["L4-06", "Mia and Max Go Camping"], ["L4-07", "The New Puppy Next Door"], ["L4-08", "Max Is Brave in the Water"], ["L4-09", "Max and the Treasure Map"], ["L4-10", "Max at the Dog Show"], ["L4-11", "Mia's Lemonade Team"], ["L4-12", "The Day Max Got Lost"], ["L4-13", "Happy New Year, Max!"], ["L4-14", "Max's Bad Day"], ["L4-15", "Max's Christmas Surprise"], ["L4-16", "Mia's Lost Tooth"], ["L4-17", "Mia and Baby Sam"], ["L4-18", "Max, No! At the Store"], ["L4-19", "In a Dark, Dark Night"], ["L4-20", "Trick or Treat! Who Is It?"], ["L5-01", "Farmer Max and the Enormous Turnip"], ["L5-02", "Mia and the Magic Cooking Pot"], ["L5-03", "Mia's First Line"], ["L5-04", "I Will Be a Good Big Sister"], ["L5-05", "The Empty Pot"], ["L5-06", "The Lion's Whisker"], ["L5-07", "I Will Try Tomorrow"], ["L5-08", "The Mitten"], ["L5-09", "The North Wind and the Sun"], ["L5-10", "Taller Than Leo"], ["L5-11", "(제작 예정)"], ["L5-12", "(제작 예정)"], ["L5-13", "(제작 예정)"], ["L5-14", "(제작 예정)"], ["L5-15", "(제작 예정)"], ["L5-16", "(제작 예정)"], ["L5-17", "(제작 예정)"], ["L5-18", "(제작 예정)"], ["L5-19", "(제작 예정)"], ["L5-20", "(제작 예정)"], ["L6-01", "Max Goes to the Vet"], ["L6-02", "How Vets Help Animals"], ["L6-03", "A Day on Grandpa's Farm"], ["L6-04", "Farm Animals and Their Jobs"], ["L6-05", "The Leaf Pile Mystery"], ["L6-06", "Why Leaves Change Color"], ["L6-07", "(제작 예정)"], ["L6-08", "(제작 예정)"], ["L6-09", "(제작 예정)"], ["L6-10", "(제작 예정)"], ["L6-11", "(제작 예정)"], ["L6-12", "(제작 예정)"], ["L6-13", "(제작 예정)"], ["L6-14", "(제작 예정)"], ["L6-15", "(제작 예정)"], ["L6-16", "(제작 예정)"], ["L6-17", "(제작 예정)"], ["L6-18", "(제작 예정)"], ["L6-19", "(제작 예정)"], ["L6-20", "(제작 예정)"], ["L7-01", "Lost Under the Stars"], ["L7-02", "Stars and Planets"], ["L7-03", "The Typhoon Game"], ["L7-04", "Wild Weather"], ["L7-05", "The New Kid from Seoul"], ["L7-06", "Schools Around the World"], ["L7-07", "The Bake Sale Disaster"], ["L7-08", "Kitchen Science"], ["L7-09", "Noah's Volcano Mistake"], ["L7-10", "Volcanoes"], ["L7-11", "Chloe and the Shy Dog"], ["L7-12", "How Dogs Help People"], ["L7-13", "(제작 예정)"], ["L7-14", "(제작 예정)"], ["L7-15", "(제작 예정)"], ["L7-16", "(제작 예정)"], ["L7-17", "(제작 예정)"], ["L7-18", "(제작 예정)"], ["L7-19", "(제작 예정)"], ["L7-20", "(제작 예정)"]], "products": [{"code": "MM-ONE100", "cat": "세트", "level": "낱권", "name": "[맥스앤미아] 낱권 100권 세트 - Level 1~5 (각 20권)", "spec": "A5 낱권 그림책 100권 (Level 1~5 각 20권)", "books": ["L1-01", "L1-02", "L1-03", "L1-04", "L1-05", "L1-06", "L1-07", "L1-08", "L1-09", "L1-10", "L1-11", "L1-12", "L1-13", "L1-14", "L1-15", "L1-16", "L1-17", "L1-18", "L1-19", "L1-20", "L2-01", "L2-02", "L2-03", "L2-04", "L2-05", "L2-06", "L2-07", "L2-08", "L2-09", "L2-10", "L2-11", "L2-12", "L2-13", "L2-14", "L2-15", "L2-16", "L2-17", "L2-18", "L2-19", "L2-20", "L3-01", "L3-02", "L3-03", "L3-04", "L3-05", "L3-06", "L3-07", "L3-08", "L3-09", "L3-10", "L3-11", "L3-12", "L3-13", "L3-14", "L3-15", "L3-16", "L3-17", "L3-18", "L3-19", "L3-20", "L4-01", "L4-02", "L4-03", "L4-04", "L4-05", "L4-06", "L4-07", "L4-08", "L4-09", "L4-10", "L4-11", "L4-12", "L4-13", "L4-14", "L4-15", "L4-16", "L4-17", "L4-18", "L4-19", "L4-20", "L5-01", "L5-02", "L5-03", "L5-04", "L5-05", "L5-06", "L5-07", "L5-08", "L5-09", "L5-10", "L5-11", "L5-12", "L5-13", "L5-14", "L5-15", "L5-16", "L5-17", "L5-18", "L5-19", "L5-20"], "img": "m/MM-ONE100.jpg", "status": "주문 가능", "price": 345000, "sale": 249000}, {"code": "MM-PB-L1-1", "cat": "그림책", "level": "L1", "name": "[맥스앤미아] Level 1 - 그림책 - 1~5권", "spec": "6×9인치 · 무선제본 · 4도 · 5권 합본", "books": ["L1-01", "L1-02", "L1-03", "L1-04", "L1-05"], "img": "m/MM-PB-L1-1.jpg", "cover": "c/bc-MM-PB-L1-1.jpg", "status": "주문 가능", "price": 12000, "sale": 8000}, {"code": "MM-PB-L1-2", "cat": "그림책", "level": "L1", "name": "[맥스앤미아] Level 1 - 그림책 - 6~10권", "spec": "6×9인치 · 무선제본 · 4도 · 5권 합본", "books": ["L1-06", "L1-07", "L1-08", "L1-09", "L1-10"], "img": "m/MM-PB-L1-2.jpg", "cover": "c/bc-MM-PB-L1-2.jpg", "status": "주문 가능", "price": 12000, "sale": 8000}, {"code": "MM-PB-L1-3", "cat": "그림책", "level": "L1", "name": "[맥스앤미아] Level 1 - 그림책 - 11~15권", "spec": "6×9인치 · 무선제본 · 4도 · 5권 합본", "books": ["L1-11", "L1-12", "L1-13", "L1-14", "L1-15"], "img": "m/MM-PB-L1-3.jpg", "cover": "c/bc-MM-PB-L1-3.jpg", "status": "주문 가능", "price": 12000, "sale": 8000}, {"code": "MM-PB-L1-4", "cat": "그림책", "level": "L1", "name": "[맥스앤미아] Level 1 - 그림책 - 16~20권", "spec": "6×9인치 · 무선제본 · 4도 · 5권 합본", "books": ["L1-16", "L1-17", "L1-18", "L1-19", "L1-20"], "img": "m/MM-PB-L1-4.jpg", "cover": "c/bc-MM-PB-L1-4.jpg", "status": "주문 가능", "price": 12000, "sale": 8000}, {"code": "MM-WB10-L1-1", "cat": "워크북", "level": "L1", "name": "[맥스앤미아] Level 1 - 워크북 - 1~10권 합본", "spec": "A4 · 10권 합본 · 학생용", "books": ["L1-01", "L1-02", "L1-03", "L1-04", "L1-05", "L1-06", "L1-07", "L1-08", "L1-09", "L1-10"], "img": "m/MM-WB10-L1-1.jpg", "cover": "c/wb10-L1-01-10.jpg", "status": "주문 가능", "price": 10000, "sale": 8000}, {"code": "MM-SET-L1-1", "cat": "세트", "level": "L1", "name": "[맥스앤미아] Level 1 - 세트 - 1~10권", "spec": "그림책 5권 합본 2권(6×9인치) + 워크북 10권 합본 1권(A4)", "items": ["MM-PB-L1-1", "MM-PB-L1-2", "MM-WB10-L1-1"], "books": ["L1-01", "L1-02", "L1-03", "L1-04", "L1-05", "L1-06", "L1-07", "L1-08", "L1-09", "L1-10"], "img": "m/MM-SET-L1-1.jpg", "status": "주문 가능", "price": 30000, "sale": 20000}, {"code": "MM-WB10-L1-2", "cat": "워크북", "level": "L1", "name": "[맥스앤미아] Level 1 - 워크북 - 11~20권 합본", "spec": "A4 · 10권 합본 · 학생용", "books": ["L1-11", "L1-12", "L1-13", "L1-14", "L1-15", "L1-16", "L1-17", "L1-18", "L1-19", "L1-20"], "img": "m/MM-WB10-L1-2.jpg", "cover": "c/wb10-L1-11-20.jpg", "status": "주문 가능", "price": 10000, "sale": 8000}, {"code": "MM-SET-L1-2", "cat": "세트", "level": "L1", "name": "[맥스앤미아] Level 1 - 세트 - 11~20권", "spec": "그림책 5권 합본 2권(6×9인치) + 워크북 10권 합본 1권(A4)", "items": ["MM-PB-L1-3", "MM-PB-L1-4", "MM-WB10-L1-2"], "books": ["L1-11", "L1-12", "L1-13", "L1-14", "L1-15", "L1-16", "L1-17", "L1-18", "L1-19", "L1-20"], "img": "m/MM-SET-L1-2.jpg", "status": "주문 가능", "price": 30000, "sale": 20000}, {"code": "MM-PB-L2-1", "cat": "그림책", "level": "L2", "name": "[맥스앤미아] Level 2 - 그림책 - 1~5권", "spec": "6×9인치 · 무선제본 · 4도 · 5권 합본", "books": ["L2-01", "L2-02", "L2-03", "L2-04", "L2-05"], "img": "m/MM-PB-L2-1.jpg", "cover": "c/bc-MM-PB-L2-1.jpg", "status": "주문 가능", "price": 12000, "sale": 8000}, {"code": "MM-PB-L2-2", "cat": "그림책", "level": "L2", "name": "[맥스앤미아] Level 2 - 그림책 - 6~10권", "spec": "6×9인치 · 무선제본 · 4도 · 5권 합본", "books": ["L2-06", "L2-07", "L2-08", "L2-09", "L2-10"], "img": "m/MM-PB-L2-2.jpg", "cover": "c/bc-MM-PB-L2-2.jpg", "status": "주문 가능", "price": 12000, "sale": 8000}, {"code": "MM-PB-L2-3", "cat": "그림책", "level": "L2", "name": "[맥스앤미아] Level 2 - 그림책 - 11~15권", "spec": "6×9인치 · 무선제본 · 4도 · 5권 합본", "books": ["L2-11", "L2-12", "L2-13", "L2-14", "L2-15"], "img": "m/MM-PB-L2-3.jpg", "cover": "c/bc-MM-PB-L2-3.jpg", "status": "주문 가능", "price": 12000, "sale": 8000}, {"code": "MM-PB-L2-4", "cat": "그림책", "level": "L2", "name": "[맥스앤미아] Level 2 - 그림책 - 16~20권", "spec": "6×9인치 · 무선제본 · 4도 · 5권 합본", "books": ["L2-16", "L2-17", "L2-18", "L2-19", "L2-20"], "img": "m/MM-PB-L2-4.jpg", "cover": "c/bc-MM-PB-L2-4.jpg", "status": "주문 가능", "price": 12000, "sale": 8000}, {"code": "MM-WB10-L2-1", "cat": "워크북", "level": "L2", "name": "[맥스앤미아] Level 2 - 워크북 - 1~10권 합본", "spec": "A4 · 10권 합본 · 학생용", "books": ["L2-01", "L2-02", "L2-03", "L2-04", "L2-05", "L2-06", "L2-07", "L2-08", "L2-09", "L2-10"], "img": "m/MM-WB10-L2-1.jpg", "cover": "c/wb10-L2-01-10.jpg", "status": "주문 가능", "price": 10000, "sale": 8000}, {"code": "MM-SET-L2-1", "cat": "세트", "level": "L2", "name": "[맥스앤미아] Level 2 - 세트 - 1~10권", "spec": "그림책 5권 합본 2권(6×9인치) + 워크북 10권 합본 1권(A4)", "items": ["MM-PB-L2-1", "MM-PB-L2-2", "MM-WB10-L2-1"], "books": ["L2-01", "L2-02", "L2-03", "L2-04", "L2-05", "L2-06", "L2-07", "L2-08", "L2-09", "L2-10"], "img": "m/MM-SET-L2-1.jpg", "status": "주문 가능", "price": 30000, "sale": 20000}, {"code": "MM-WB10-L2-2", "cat": "워크북", "level": "L2", "name": "[맥스앤미아] Level 2 - 워크북 - 11~20권 합본", "spec": "A4 · 10권 합본 · 학생용", "books": ["L2-11", "L2-12", "L2-13", "L2-14", "L2-15", "L2-16", "L2-17", "L2-18", "L2-19", "L2-20"], "img": "m/MM-WB10-L2-2.jpg", "cover": "c/wb10-L2-11-20.jpg", "status": "주문 가능", "price": 10000, "sale": 8000}, {"code": "MM-SET-L2-2", "cat": "세트", "level": "L2", "name": "[맥스앤미아] Level 2 - 세트 - 11~20권", "spec": "그림책 5권 합본 2권(6×9인치) + 워크북 10권 합본 1권(A4)", "items": ["MM-PB-L2-3", "MM-PB-L2-4", "MM-WB10-L2-2"], "books": ["L2-11", "L2-12", "L2-13", "L2-14", "L2-15", "L2-16", "L2-17", "L2-18", "L2-19", "L2-20"], "img": "m/MM-SET-L2-2.jpg", "status": "주문 가능", "price": 30000, "sale": 20000}, {"code": "MM-PB-L3-1", "cat": "그림책", "level": "L3", "name": "[맥스앤미아] Level 3 - 그림책 - 1~5권", "spec": "6×9인치 · 무선제본 · 4도 · 5권 합본", "books": ["L3-01", "L3-02", "L3-03", "L3-04", "L3-05"], "img": "m/MM-PB-L3-1.jpg", "cover": "c/bc-MM-PB-L3-1.jpg", "status": "주문 가능", "price": 12000, "sale": 8000}, {"code": "MM-PB-L3-2", "cat": "그림책", "level": "L3", "name": "[맥스앤미아] Level 3 - 그림책 - 6~10권", "spec": "6×9인치 · 무선제본 · 4도 · 5권 합본", "books": ["L3-06", "L3-07", "L3-08", "L3-09", "L3-10"], "img": "m/MM-PB-L3-2.jpg", "cover": "c/bc-MM-PB-L3-2.jpg", "status": "주문 가능", "price": 12000, "sale": 8000}, {"code": "MM-PB-L3-3", "cat": "그림책", "level": "L3", "name": "[맥스앤미아] Level 3 - 그림책 - 11~15권", "spec": "6×9인치 · 무선제본 · 4도 · 5권 합본", "books": ["L3-11", "L3-12", "L3-13", "L3-14", "L3-15"], "img": "m/MM-PB-L3-3.jpg", "cover": "c/bc-MM-PB-L3-3.jpg", "status": "주문 가능", "price": 12000, "sale": 8000}, {"code": "MM-PB-L3-4", "cat": "그림책", "level": "L3", "name": "[맥스앤미아] Level 3 - 그림책 - 16~20권", "spec": "6×9인치 · 무선제본 · 4도 · 5권 합본", "books": ["L3-16", "L3-17", "L3-18", "L3-19", "L3-20"], "img": "m/MM-PB-L3-4.jpg", "cover": "c/bc-MM-PB-L3-4.jpg", "status": "주문 가능", "price": 12000, "sale": 8000}, {"code": "MM-WB10-L3-1", "cat": "워크북", "level": "L3", "name": "[맥스앤미아] Level 3 - 워크북 - 1~10권 합본", "spec": "A4 · 10권 합본 · 학생용", "books": ["L3-01", "L3-02", "L3-03", "L3-04", "L3-05", "L3-06", "L3-07", "L3-08", "L3-09", "L3-10"], "img": "m/MM-WB10-L3-1.jpg", "cover": "c/wb10-L3-01-10.jpg", "status": "주문 가능", "price": 10000, "sale": 8000}, {"code": "MM-SET-L3-1", "cat": "세트", "level": "L3", "name": "[맥스앤미아] Level 3 - 세트 - 1~10권", "spec": "그림책 5권 합본 2권(6×9인치) + 워크북 10권 합본 1권(A4)", "items": ["MM-PB-L3-1", "MM-PB-L3-2", "MM-WB10-L3-1"], "books": ["L3-01", "L3-02", "L3-03", "L3-04", "L3-05", "L3-06", "L3-07", "L3-08", "L3-09", "L3-10"], "img": "m/MM-SET-L3-1.jpg", "status": "주문 가능", "price": 30000, "sale": 20000}, {"code": "MM-WB10-L3-2", "cat": "워크북", "level": "L3", "name": "[맥스앤미아] Level 3 - 워크북 - 11~20권 합본", "spec": "A4 · 10권 합본 · 학생용", "books": ["L3-11", "L3-12", "L3-13", "L3-14", "L3-15", "L3-16", "L3-17", "L3-18", "L3-19", "L3-20"], "img": "m/MM-WB10-L3-2.jpg", "cover": "c/wb10-L3-11-20.jpg", "status": "주문 가능", "price": 10000, "sale": 8000}, {"code": "MM-SET-L3-2", "cat": "세트", "level": "L3", "name": "[맥스앤미아] Level 3 - 세트 - 11~20권", "spec": "그림책 5권 합본 2권(6×9인치) + 워크북 10권 합본 1권(A4)", "items": ["MM-PB-L3-3", "MM-PB-L3-4", "MM-WB10-L3-2"], "books": ["L3-11", "L3-12", "L3-13", "L3-14", "L3-15", "L3-16", "L3-17", "L3-18", "L3-19", "L3-20"], "img": "m/MM-SET-L3-2.jpg", "status": "주문 가능", "price": 30000, "sale": 20000}, {"code": "MM-PB-L4-1", "cat": "그림책", "level": "L4", "name": "[맥스앤미아] Level 4 - 그림책 - 1~5권", "spec": "6×9인치 · 무선제본 · 4도 · 5권 합본", "books": ["L4-01", "L4-02", "L4-03", "L4-04", "L4-05"], "img": "m/MM-PB-L4-1.jpg", "cover": "c/bc-MM-PB-L4-1.jpg", "status": "주문 가능", "price": 12000, "sale": 8000}, {"code": "MM-PB-L4-2", "cat": "그림책", "level": "L4", "name": "[맥스앤미아] Level 4 - 그림책 - 6~10권", "spec": "6×9인치 · 무선제본 · 4도 · 5권 합본", "books": ["L4-06", "L4-07", "L4-08", "L4-09", "L4-10"], "img": "m/MM-PB-L4-2.jpg", "cover": "c/bc-MM-PB-L4-2.jpg", "status": "주문 가능", "price": 12000, "sale": 8000}, {"code": "MM-PB-L4-3", "cat": "그림책", "level": "L4", "name": "[맥스앤미아] Level 4 - 그림책 - 11~15권", "spec": "6×9인치 · 무선제본 · 4도 · 5권 합본", "books": ["L4-11", "L4-12", "L4-13", "L4-14", "L4-15"], "img": "m/MM-PB-L4-3.jpg", "cover": "c/bc-MM-PB-L4-3.jpg", "status": "주문 가능", "price": 12000, "sale": 8000}, {"code": "MM-PB-L4-4", "cat": "그림책", "level": "L4", "name": "[맥스앤미아] Level 4 - 그림책 - 16~20권", "spec": "6×9인치 · 무선제본 · 4도 · 5권 합본", "books": ["L4-16", "L4-17", "L4-18", "L4-19", "L4-20"], "img": "m/MM-PB-L4-4.jpg", "cover": "c/bc-MM-PB-L4-4.jpg", "status": "주문 가능", "price": 12000, "sale": 8000}, {"code": "MM-WB10-L4-1", "cat": "워크북", "level": "L4", "name": "[맥스앤미아] Level 4 - 워크북 - 1~10권 합본", "spec": "A4 · 10권 합본 · 학생용", "books": ["L4-01", "L4-02", "L4-03", "L4-04", "L4-05", "L4-06", "L4-07", "L4-08", "L4-09", "L4-10"], "img": "m/MM-WB10-L4-1.jpg", "cover": "c/wb10-L4-01-10.jpg", "status": "주문 가능", "price": 10000, "sale": 8000}, {"code": "MM-SET-L4-1", "cat": "세트", "level": "L4", "name": "[맥스앤미아] Level 4 - 세트 - 1~10권", "spec": "그림책 5권 합본 2권(6×9인치) + 워크북 10권 합본 1권(A4)", "items": ["MM-PB-L4-1", "MM-PB-L4-2", "MM-WB10-L4-1"], "books": ["L4-01", "L4-02", "L4-03", "L4-04", "L4-05", "L4-06", "L4-07", "L4-08", "L4-09", "L4-10"], "img": "m/MM-SET-L4-1.jpg", "status": "주문 가능", "price": 30000, "sale": 20000}, {"code": "MM-WB10-L4-2", "cat": "워크북", "level": "L4", "name": "[맥스앤미아] Level 4 - 워크북 - 11~20권 합본", "spec": "A4 · 10권 합본 · 학생용", "books": ["L4-11", "L4-12", "L4-13", "L4-14", "L4-15", "L4-16", "L4-17", "L4-18", "L4-19", "L4-20"], "img": "m/MM-WB10-L4-2.jpg", "cover": "c/wb10-L4-11-20.jpg", "status": "주문 가능", "price": 10000, "sale": 8000}, {"code": "MM-SET-L4-2", "cat": "세트", "level": "L4", "name": "[맥스앤미아] Level 4 - 세트 - 11~20권", "spec": "그림책 5권 합본 2권(6×9인치) + 워크북 10권 합본 1권(A4)", "items": ["MM-PB-L4-3", "MM-PB-L4-4", "MM-WB10-L4-2"], "books": ["L4-11", "L4-12", "L4-13", "L4-14", "L4-15", "L4-16", "L4-17", "L4-18", "L4-19", "L4-20"], "img": "m/MM-SET-L4-2.jpg", "status": "주문 가능", "price": 30000, "sale": 20000}, {"code": "MM-PB-L5-1", "cat": "그림책", "level": "L5", "name": "[맥스앤미아] Level 5 - 그림책 - 1~5권", "spec": "6×9인치 · 무선제본 · 4도 · 5권 합본", "books": ["L5-01", "L5-02", "L5-03", "L5-04", "L5-05"], "img": "m/MM-PB-L5-1.jpg", "cover": "c/bc-MM-PB-L5-1.jpg", "status": "대기", "price": 12000, "sale": 8000}, {"code": "MM-PB-L5-2", "cat": "그림책", "level": "L5", "name": "[맥스앤미아] Level 5 - 그림책 - 6~10권", "spec": "6×9인치 · 무선제본 · 4도 · 5권 합본", "books": ["L5-06", "L5-07", "L5-08", "L5-09", "L5-10"], "img": "m/MM-PB-L5-2.jpg", "cover": "c/bc-MM-PB-L5-2.jpg", "status": "대기", "price": 12000, "sale": 8000}, {"code": "MM-PB-L5-3", "cat": "그림책", "level": "L5", "name": "[맥스앤미아] Level 5 - 그림책 - 11~15권", "spec": "6×9인치 · 무선제본 · 4도 · 5권 합본", "books": ["L5-11", "L5-12", "L5-13", "L5-14", "L5-15"], "img": "m/MM-PB-L5-3.jpg", "cover": "c/bc-MM-PB-L5-3.jpg", "status": "대기", "price": 12000, "sale": 8000}, {"code": "MM-PB-L5-4", "cat": "그림책", "level": "L5", "name": "[맥스앤미아] Level 5 - 그림책 - 16~20권", "spec": "6×9인치 · 무선제본 · 4도 · 5권 합본", "books": ["L5-16", "L5-17", "L5-18", "L5-19", "L5-20"], "img": "m/MM-PB-L5-4.jpg", "cover": "c/bc-MM-PB-L5-4.jpg", "status": "대기", "price": 12000, "sale": 8000}, {"code": "MM-WB10-L5-1", "cat": "워크북", "level": "L5", "name": "[맥스앤미아] Level 5 - 워크북 - 1~10권 합본", "spec": "A4 · 10권 합본 · 학생용", "books": ["L5-01", "L5-02", "L5-03", "L5-04", "L5-05", "L5-06", "L5-07", "L5-08", "L5-09", "L5-10"], "img": "m/MM-WB10-L5-1.jpg", "cover": "c/wb10-L5-01-10.jpg", "status": "대기", "price": 10000, "sale": 8000}, {"code": "MM-SET-L5-1", "cat": "세트", "level": "L5", "name": "[맥스앤미아] Level 5 - 세트 - 1~10권", "spec": "그림책 5권 합본 2권(6×9인치) + 워크북 10권 합본 1권(A4)", "items": ["MM-PB-L5-1", "MM-PB-L5-2", "MM-WB10-L5-1"], "books": ["L5-01", "L5-02", "L5-03", "L5-04", "L5-05", "L5-06", "L5-07", "L5-08", "L5-09", "L5-10"], "img": "m/MM-SET-L5-1.jpg", "status": "대기", "price": 30000, "sale": 20000}, {"code": "MM-WB10-L5-2", "cat": "워크북", "level": "L5", "name": "[맥스앤미아] Level 5 - 워크북 - 11~20권 합본", "spec": "A4 · 10권 합본 · 학생용", "books": ["L5-11", "L5-12", "L5-13", "L5-14", "L5-15", "L5-16", "L5-17", "L5-18", "L5-19", "L5-20"], "img": "m/MM-WB10-L5-2.jpg", "cover": "c/wb10-L5-11-20.jpg", "status": "대기", "price": 10000, "sale": 8000}, {"code": "MM-SET-L5-2", "cat": "세트", "level": "L5", "name": "[맥스앤미아] Level 5 - 세트 - 11~20권", "spec": "그림책 5권 합본 2권(6×9인치) + 워크북 10권 합본 1권(A4)", "items": ["MM-PB-L5-3", "MM-PB-L5-4", "MM-WB10-L5-2"], "books": ["L5-11", "L5-12", "L5-13", "L5-14", "L5-15", "L5-16", "L5-17", "L5-18", "L5-19", "L5-20"], "img": "m/MM-SET-L5-2.jpg", "status": "대기", "price": 30000, "sale": 20000}, {"code": "MM-PB-L6-1", "cat": "그림책", "level": "L6", "name": "[맥스앤미아] Level 6 - 그림책 - 1~5권", "spec": "6×9인치 · 무선제본 · 4도 · 5권 합본", "books": ["L6-01", "L6-02", "L6-03", "L6-04", "L6-05"], "img": "m/MM-PB-L6-1.jpg", "cover": "c/bc-MM-PB-L6-1.jpg", "status": "대기", "price": 12000, "sale": 8000}, {"code": "MM-PB-L6-2", "cat": "그림책", "level": "L6", "name": "[맥스앤미아] Level 6 - 그림책 - 6~10권", "spec": "6×9인치 · 무선제본 · 4도 · 5권 합본", "books": ["L6-06", "L6-07", "L6-08", "L6-09", "L6-10"], "img": "m/MM-PB-L6-2.jpg", "cover": "c/bc-MM-PB-L6-2.jpg", "status": "대기", "price": 12000, "sale": 8000}, {"code": "MM-PB-L6-3", "cat": "그림책", "level": "L6", "name": "[맥스앤미아] Level 6 - 그림책 - 11~15권", "spec": "6×9인치 · 무선제본 · 4도 · 5권 합본", "books": ["L6-11", "L6-12", "L6-13", "L6-14", "L6-15"], "img": "m/MM-PB-L6-3.jpg", "cover": "c/bc-MM-PB-L6-3.jpg", "status": "대기", "price": 12000, "sale": 8000}, {"code": "MM-PB-L6-4", "cat": "그림책", "level": "L6", "name": "[맥스앤미아] Level 6 - 그림책 - 16~20권", "spec": "6×9인치 · 무선제본 · 4도 · 5권 합본", "books": ["L6-16", "L6-17", "L6-18", "L6-19", "L6-20"], "img": "m/MM-PB-L6-4.jpg", "cover": "c/bc-MM-PB-L6-4.jpg", "status": "대기", "price": 12000, "sale": 8000}, {"code": "MM-WB10-L6-1", "cat": "워크북", "level": "L6", "name": "[맥스앤미아] Level 6 - 워크북 - 1~10권 합본", "spec": "A4 · 10권 합본 · 학생용", "books": ["L6-01", "L6-02", "L6-03", "L6-04", "L6-05", "L6-06", "L6-07", "L6-08", "L6-09", "L6-10"], "img": "m/MM-WB10-L6-1.jpg", "cover": "c/wb10-L6-01-10.jpg", "status": "대기", "price": 10000, "sale": 8000}, {"code": "MM-SET-L6-1", "cat": "세트", "level": "L6", "name": "[맥스앤미아] Level 6 - 세트 - 1~10권", "spec": "그림책 5권 합본 2권(6×9인치) + 워크북 10권 합본 1권(A4)", "items": ["MM-PB-L6-1", "MM-PB-L6-2", "MM-WB10-L6-1"], "books": ["L6-01", "L6-02", "L6-03", "L6-04", "L6-05", "L6-06", "L6-07", "L6-08", "L6-09", "L6-10"], "img": "m/MM-SET-L6-1.jpg", "status": "대기", "price": 30000, "sale": 20000}, {"code": "MM-WB10-L6-2", "cat": "워크북", "level": "L6", "name": "[맥스앤미아] Level 6 - 워크북 - 11~20권 합본", "spec": "A4 · 10권 합본 · 학생용", "books": ["L6-11", "L6-12", "L6-13", "L6-14", "L6-15", "L6-16", "L6-17", "L6-18", "L6-19", "L6-20"], "img": "m/MM-WB10-L6-2.jpg", "cover": "c/wb10-L6-11-20.jpg", "status": "대기", "price": 10000, "sale": 8000}, {"code": "MM-SET-L6-2", "cat": "세트", "level": "L6", "name": "[맥스앤미아] Level 6 - 세트 - 11~20권", "spec": "그림책 5권 합본 2권(6×9인치) + 워크북 10권 합본 1권(A4)", "items": ["MM-PB-L6-3", "MM-PB-L6-4", "MM-WB10-L6-2"], "books": ["L6-11", "L6-12", "L6-13", "L6-14", "L6-15", "L6-16", "L6-17", "L6-18", "L6-19", "L6-20"], "img": "m/MM-SET-L6-2.jpg", "status": "대기", "price": 30000, "sale": 20000}, {"code": "MM-PB-L7-1", "cat": "그림책", "level": "L7", "name": "[맥스앤미아] Level 7 - 그림책 - 1~5권", "spec": "6×9인치 · 무선제본 · 4도 · 5권 합본", "books": ["L7-01", "L7-02", "L7-03", "L7-04", "L7-05"], "img": "m/MM-PB-L7-1.jpg", "cover": "c/bc-MM-PB-L7-1.jpg", "status": "대기", "price": 12000, "sale": 8000}, {"code": "MM-PB-L7-2", "cat": "그림책", "level": "L7", "name": "[맥스앤미아] Level 7 - 그림책 - 6~10권", "spec": "6×9인치 · 무선제본 · 4도 · 5권 합본", "books": ["L7-06", "L7-07", "L7-08", "L7-09", "L7-10"], "img": "m/MM-PB-L7-2.jpg", "cover": "c/bc-MM-PB-L7-2.jpg", "status": "대기", "price": 12000, "sale": 8000}, {"code": "MM-PB-L7-3", "cat": "그림책", "level": "L7", "name": "[맥스앤미아] Level 7 - 그림책 - 11~15권", "spec": "6×9인치 · 무선제본 · 4도 · 5권 합본", "books": ["L7-11", "L7-12", "L7-13", "L7-14", "L7-15"], "img": "m/MM-PB-L7-3.jpg", "cover": "c/bc-MM-PB-L7-3.jpg", "status": "대기", "price": 12000, "sale": 8000}, {"code": "MM-PB-L7-4", "cat": "그림책", "level": "L7", "name": "[맥스앤미아] Level 7 - 그림책 - 16~20권", "spec": "6×9인치 · 무선제본 · 4도 · 5권 합본", "books": ["L7-16", "L7-17", "L7-18", "L7-19", "L7-20"], "img": "m/MM-PB-L7-4.jpg", "cover": "c/bc-MM-PB-L7-4.jpg", "status": "대기", "price": 12000, "sale": 8000}, {"code": "MM-WB10-L7-1", "cat": "워크북", "level": "L7", "name": "[맥스앤미아] Level 7 - 워크북 - 1~10권 합본", "spec": "A4 · 10권 합본 · 학생용", "books": ["L7-01", "L7-02", "L7-03", "L7-04", "L7-05", "L7-06", "L7-07", "L7-08", "L7-09", "L7-10"], "img": "m/MM-WB10-L7-1.jpg", "cover": "c/wb10-L7-01-10.jpg", "status": "대기", "price": 10000, "sale": 8000}, {"code": "MM-SET-L7-1", "cat": "세트", "level": "L7", "name": "[맥스앤미아] Level 7 - 세트 - 1~10권", "spec": "그림책 5권 합본 2권(6×9인치) + 워크북 10권 합본 1권(A4)", "items": ["MM-PB-L7-1", "MM-PB-L7-2", "MM-WB10-L7-1"], "books": ["L7-01", "L7-02", "L7-03", "L7-04", "L7-05", "L7-06", "L7-07", "L7-08", "L7-09", "L7-10"], "img": "m/MM-SET-L7-1.jpg", "status": "대기", "price": 30000, "sale": 20000}, {"code": "MM-WB10-L7-2", "cat": "워크북", "level": "L7", "name": "[맥스앤미아] Level 7 - 워크북 - 11~20권 합본", "spec": "A4 · 10권 합본 · 학생용", "books": ["L7-11", "L7-12", "L7-13", "L7-14", "L7-15", "L7-16", "L7-17", "L7-18", "L7-19", "L7-20"], "img": "m/MM-WB10-L7-2.jpg", "cover": "c/wb10-L7-11-20.jpg", "status": "대기", "price": 10000, "sale": 8000}, {"code": "MM-SET-L7-2", "cat": "세트", "level": "L7", "name": "[맥스앤미아] Level 7 - 세트 - 11~20권", "spec": "그림책 5권 합본 2권(6×9인치) + 워크북 10권 합본 1권(A4)", "items": ["MM-PB-L7-3", "MM-PB-L7-4", "MM-WB10-L7-2"], "books": ["L7-11", "L7-12", "L7-13", "L7-14", "L7-15", "L7-16", "L7-17", "L7-18", "L7-19", "L7-20"], "img": "m/MM-SET-L7-2.jpg", "status": "대기", "price": 30000, "sale": 20000}, {"code": "MM-PBSET-ALL4", "cat": "세트", "level": "전체", "name": "[맥스앤미아] 그림책 전체 세트 - Level 1~4", "spec": "그림책 5권 합본 16권 (80권 수록)", "items": ["MM-PB-L1-1", "MM-PB-L1-2", "MM-PB-L1-3", "MM-PB-L1-4", "MM-PB-L2-1", "MM-PB-L2-2", "MM-PB-L2-3", "MM-PB-L2-4", "MM-PB-L3-1", "MM-PB-L3-2", "MM-PB-L3-3", "MM-PB-L3-4", "MM-PB-L4-1", "MM-PB-L4-2", "MM-PB-L4-3", "MM-PB-L4-4"], "books": [], "img": "m/MM-PBSET-ALL4.jpg", "status": "주문 가능", "price": 192000, "sale": 115000}, {"code": "MM-PBSET-ALL6", "cat": "세트", "level": "전체", "name": "[맥스앤미아] 그림책 전체 세트 - Level 1~6", "spec": "그림책 5권 합본 24권 (120권 수록)", "items": ["MM-PB-L1-1", "MM-PB-L1-2", "MM-PB-L1-3", "MM-PB-L1-4", "MM-PB-L2-1", "MM-PB-L2-2", "MM-PB-L2-3", "MM-PB-L2-4", "MM-PB-L3-1", "MM-PB-L3-2", "MM-PB-L3-3", "MM-PB-L3-4", "MM-PB-L4-1", "MM-PB-L4-2", "MM-PB-L4-3", "MM-PB-L4-4", "MM-PB-L5-1", "MM-PB-L5-2", "MM-PB-L5-3", "MM-PB-L5-4", "MM-PB-L6-1", "MM-PB-L6-2", "MM-PB-L6-3", "MM-PB-L6-4"], "books": [], "img": "m/MM-PBSET-ALL6.jpg", "status": "대기", "price": 288000, "sale": 172000}, {"code": "MM-VO-1", "cat": "단어장", "level": "단어장", "name": "[맥스앤미아] 단어장 1권 (Level 1·2) - 학생용", "spec": "A4 · 무선제본 · 151쪽", "books": [], "cover": "c/vo-w1.jpg", "status": "주문 가능", "img": "m/MM-VO-1.jpg", "price": 12000, "sale": 8000}, {"code": "MM-VO-2", "cat": "단어장", "level": "단어장", "name": "[맥스앤미아] 단어장 1권 (Level 1·2) - 정답지", "spec": "A4 · 무선제본 · 151쪽", "books": [], "cover": "c/vo-w1k.jpg", "status": "주문 가능", "img": "m/MM-VO-2.jpg", "price": 12000, "sale": 8000}, {"code": "MM-VO-3", "cat": "단어장", "level": "단어장", "name": "[맥스앤미아] 단어장 1권 (Level 1·2) - 단어 테스트", "spec": "A4 · 40쪽", "books": [], "cover": "c/vo-t1.jpg", "status": "주문 가능", "img": "m/MM-VO-3.jpg"}, {"code": "MM-VO-4", "cat": "단어장", "level": "단어장", "name": "[맥스앤미아] 단어장 2권 (Level 3·4) - 학생용", "spec": "A4 · 무선제본 · 150쪽", "books": [], "cover": "c/vo-w2.jpg", "status": "주문 가능", "img": "m/MM-VO-4.jpg", "price": 12000, "sale": 8000}, {"code": "MM-VO-5", "cat": "단어장", "level": "단어장", "name": "[맥스앤미아] 단어장 2권 (Level 3·4) - 정답지", "spec": "A4 · 무선제본 · 150쪽", "books": [], "cover": "c/vo-w2.jpg", "status": "주문 가능", "img": "m/MM-VO-5.jpg", "price": 12000, "sale": 8000}, {"code": "MM-VO-6", "cat": "단어장", "level": "단어장", "name": "[맥스앤미아] 단어장 2권 (Level 3·4) - 단어 테스트", "spec": "A4 · 40쪽", "books": [], "cover": "c/vo-t2.jpg", "status": "주문 가능", "img": "m/MM-VO-6.jpg"}]}</script>
+<script>
+if(!window.claude)window.claude={use:async()=>null};
+{
+const C=JSON.parse(document.getElementById('catalog').textContent);
+const P=C.products,T=Object.fromEntries(C.books);
+const ALL=P;
+const byCode=Object.fromEntries(ALL.map(x=>[x.code,x]));
+const STAT=['접수','견적 안내','입금 확인','인쇄 중','발송 완료','취소'];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const won=n=>n==null?'':n.toLocaleString('ko-KR')+'원';
+let cart={},prices={},db=null,usr=null,uid=null,isAdmin=false,mine=[],allOrders=[];
+try{cart=JSON.parse(localStorage.getItem('mm-cart')||'{}')}catch(e){}
+const keep=()=>{try{localStorage.setItem('mm-cart',JSON.stringify(cart))}catch(e){}};
+const priceOf=x=>{const v=prices[x.code];if(v>0)return v;if(x.price>0)return x.price;if(x.items){let t=0;for(const c of x.items){const p=prices[c];if(!(p>0))return null;t+=p}return t}return null};
+const blocked=x=>x.status!=='주문 가능';
+const SECS=[['one','낱권 100권','낱권'],['all','그림책 전체 세트','전체'],['vo','단어장','단어장'],...['L1','L2','L3','L4','L5','L6','L7'].map(L=>[L,'Level '+L[1],L])];
+const ORDER={'세트':0,'그림책':1,'워크북':2,'단어장':3};
+const LVINFO=[['1','순서 말하기 · a/an · 복수'],['2','명사 복수 · 대명사 he/she/they'],['3','3인칭 단수 -s · Does ~?'],['4','과거형 · can/will · Did ~?'],['5','will · because/so · 진행형'],['6','과거진행 · 비교급 · 최상급'],['7','to + 동사원형']];
+function home(){const open=L=>ALL.some(x=>x.level==='L'+L&&!blocked(x));
+ $('v-home').innerHTML=`<div class="hero"><div><div class="k" style="font:600 13px Fredoka;letter-spacing:3px;color:#e5482f">MYSTEP · MAX &amp; MIA READERS</div><h2>Max &amp; Mia<span>맥스앤미아 영어 그림책</span></h2><p>강아지 맥스와 미아의 하루로 영어 읽기를 시작합니다. Level 1부터 7까지 레벨마다 그림책 20권, 그 책에 맞춘 워크북과 단어장까지 한 시리즈로 이어집니다.</p><button class="cta" data-go="shop">쇼핑몰 들어가기 →</button><button class="cta sub" data-go="lv">레벨 보기</button><div class="facts"><div><b>7</b>레벨</div><div><b>140</b>권 (레벨당 20권)</div><div><b>800</b>단어 단어장 (L1~4)</div></div></div><div class="pic"><img src="h/hero.jpg" alt="맥스와 미아"></div></div>
+ <div class="hs" id="lvsec"><h3>레벨 구성</h3><p>레벨마다 그림책 20권 · 워크북 · 그 레벨의 핵심 문법이 함께 갑니다.</p><div class="lv7">${LVINFO.map(([n,g])=>`<button class="lc" data-lv="L${n}"><img src="h/lv${n}.jpg" alt=""><b>Level ${n}<span class="tag ${open(n)?'ok':'wait'}">${open(n)?'판매 중':'준비 중'}</span></b><small>${esc(g)}</small></button>`).join('')}</div></div>
+ <div class="hs" style="background:var(--card)"><h3>교재 구성</h3><p>필요한 것만 따로, 또는 세트로 주문할 수 있어요.</p><div class="kinds">
+ <div class="kd"><img src="h/lv1.jpg" alt=""><h4>그림책 5권 합본</h4><p>영어 원서와 같은 6×9인치 판형에 그림책 5권을 한 권으로 묶었습니다.</p></div>
+ <div class="kd"><img src="h/wb10-L1-01-10.jpg" alt=""><h4>워크북 10권 합본</h4><p>A4 크기, 그림책 10권의 단어·문장·문법 연습을 한 권에 담았습니다.</p></div>
+ <div class="kd"><img src="h/vo-w1.jpg" alt=""><h4>단어장</h4><p>Level 1~4 단어 800개를 2권에 담았고, 정답지와 단어 테스트도 따로 있습니다.</p></div>
+ <div class="kd"><img src="m/MM-ONE100.jpg" alt="" style="height:150px;border-radius:12px"><h4>세트 · 낱권 100권</h4><p>그림책+워크북 세트, 그림책 전체 세트, 낱권 100권 세트로도 주문할 수 있어요.</p></div></div></div>
+ <div class="band2"><h3>교재 주문은 쇼핑몰에서</h3><p>장바구니에 담아 한 번에 주문해 주세요.</p><button class="cta" data-go="shop">쇼핑몰 들어가기 →</button></div>`;
+}
+$('v-home').onclick=e=>{const g=e.target.closest('[data-go]');if(g){if(g.dataset.go==='lv'){$('lvsec').scrollIntoView({behavior:'smooth'});return}show(g.dataset.go);return}
+ const l=e.target.closest('[data-lv]');if(l){show('shop');setTimeout(()=>{const t=$(l.dataset.lv);if(t)t.scrollIntoView()},50)}};
+function nav(){$('lnav').innerHTML=SECS.map(([id,t,L])=>{const wait=ALL.filter(x=>x.level===L).every(blocked);return `<a href="#${id}" class="${wait?'off':''}">${esc(t)}${wait?'<i>대기</i>':''}</a>`}).join('')}
+function step(x){const n=cart[x.code]||0;if(blocked(x))return '<div class="meta">준비 중</div>';return n?`<div class="step"><button data-d="-1" data-k="${esc(x.code)}" aria-label="빼기">−</button><input data-k="${esc(x.code)}" value="${n}" inputmode="numeric" aria-label="수량"><button data-d="1" data-k="${esc(x.code)}" aria-label="더하기">+</button></div>`:`<button class="add" data-add="${esc(x.code)}">장바구니 담기</button>`}
+function card(x){const pr=priceOf(x);const w=blocked(x);
+ const rb=w?'<span class="rb w">대기</span>':x.cat==='세트'?'<span class="rb s">세트</span>':`<span class="rb">${esc(x.cat)}</span>`;
+ const bk=(x.books||[]).length?`<div class="bk">${x.books.map(b=>esc(b+' '+(T[b]||''))).join('<br>')}</div>`:'';
+ return `<div class="pc${w?' wait':''}${cart[x.code]?' has':''}" data-code="${esc(x.code)}"><div class="im"><img loading="lazy" src="${esc(x.img)}" alt="">${rb}</div><h3>${esc(x.name)}</h3><div class="sp">${esc(x.spec||'')}</div><div class="price${pr?'':' q'}">${w?'':pr?'정가 '+won(pr):'가격 견적 중'}</div>${bk}${step(x)}</div>`}
+function list(){
+ const q=$('q').value.trim().toLowerCase();
+ const hit=x=>!q||(x.name+' '+(x.books||[]).map(b=>b+' '+T[b]).join(' ')).toLowerCase().includes(q);
+ $('list').innerHTML=SECS.map(([id,t,L])=>{const g=ALL.filter(x=>x.level===L&&hit(x)).sort((a,b)=>ORDER[a.cat]-ORDER[b.cat]);if(!g.length)return '';
+  const wait=g.every(blocked);
+  const note=L==='낱권'?'합본이 아닌 낱권 그림책(A5) 100권을 한 번에 주문합니다. Level 1~5 각 20권이 한 세트입니다.':L==='전체'?'5권씩 묶은 그림책 합본을 레벨을 넘어 한 번에 주문하는 세트입니다. Level 1~6 세트는 Level 5·6이 열리면 주문할 수 있습니다.':L==='단어장'?'Level 1~4 단어 800개를 두 권에 담았습니다.':wait?'준비 중인 레벨입니다. 구성과 표지를 미리 보실 수 있어요. (아직 만들지 않은 책은 "Coming soon"으로 표시)':'그림책(5권 합본), 워크북(10권 합본)을 따로 주문하거나, 그림책 2권 + 워크북 1권 세트로 주문할 수 있어요.';
+  return `<section class="sec" id="${id}"><h2>${esc(t)} <span class="tag ${wait?'wait':'ok'}">${wait?'대기':'주문 가능'}</span></h2><p>${note}</p><div class="pg">${g.map(card).join('')}</div></section>`}).join('')||'<div class="empty">찾는 교재가 없습니다.</div>';
+}
+function side(){
+ const ks=Object.keys(cart).filter(k=>cart[k]>0&&byCode[k]);
+ let t=0,unk=0,cnt=0;
+ $('cart').innerHTML=ks.length?ks.map(k=>{const x=byCode[k],p=priceOf(x);cnt+=cart[k];if(p)t+=p*cart[k];else unk++;return `<div class="ln"><img src="${esc(x.img)}" alt=""><div><div class="nm">${esc(x.name.replace('[맥스앤미아] ',''))}</div><div class="pr">${p?won(p*cart[k]):'가격 견적 중'}</div></div><div class="step"><button data-d="-1" data-k="${esc(k)}" aria-label="빼기">−</button><input data-k="${esc(k)}" value="${cart[k]}" inputmode="numeric" aria-label="수량"><button data-d="1" data-k="${esc(k)}" aria-label="더하기">+</button></div></div>`}).join(''):'<div class="empty">장바구니가 비어 있습니다.</div>';
+ $('sum').textContent=won(t)||'0원';
+ $('sumNote').textContent=unk?`가격이 정해지지 않은 품목 ${unk}개는 합계에서 빠져 있습니다.`:'';
+ $('send').disabled=!ks.length||!db;
+ $('cnt').textContent=cnt;$('cnt2').textContent=cnt;
+}
+let tt;function toast(m){$('toast').textContent=m;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),1600)}
+function openCart(o){document.querySelector('.slip').classList.toggle('open',o);$('scrim').classList.toggle('open',o)}
+$('cartBtn').onclick=()=>openCart(true);$('topCart').onclick=()=>openCart(true);$('closeCart').onclick=()=>openCart(false);$('scrim').onclick=()=>openCart(false);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')openCart(false)});
+$('cart').onclick=e=>{const b=e.target.closest('button[data-d]');if(b)setQ(b.dataset.k,(cart[b.dataset.k]||0)+ +b.dataset.d)};
+$('cart').onchange=e=>{if(e.target.matches('input[data-k]'))setQ(e.target.dataset.k,e.target.value)};
+function setQ(k,v){v=Math.max(0,Math.min(9999,parseInt(v)||0));if(v)cart[k]=v;else delete cart[k];keep();list();side()}
+$('q').oninput=list;
+$('list').onclick=e=>{const zi=e.target.closest('.pc .im, .pc h3');if(zi){hovHide();openDt(zi.closest('.pc').dataset.code);return}const ad=e.target.closest('button[data-add]');if(ad){setQ(ad.dataset.add,1);toast('장바구니에 담았습니다');$('cartBtn').classList.remove('bump');void $('cartBtn').offsetWidth;$('cartBtn').classList.add('bump');return}const b=e.target.closest('button[data-d]');if(b)setQ(b.dataset.k,(cart[b.dataset.k]||0)+ +b.dataset.d)};
+let hovT=null;const hovHide=()=>{clearTimeout(hovT);$('hov').classList.remove('on')};
+if(matchMedia('(hover:hover)').matches){
+ $('list').addEventListener('mouseover',e=>{const im=e.target.closest('.pc .im');if(!im)return;const pc=im.closest('.pc'),x=byCode[pc.dataset.code];if(!x)return;clearTimeout(hovT);
+  hovT=setTimeout(()=>{const h=$('hov'),r=im.getBoundingClientRect(),pr=priceOf(x);$('hovImg').src=x.img;$('hovT').textContent=x.name;$('hovP').textContent=blocked(x)?'준비 중':pr?'정가 '+won(pr):'가격 견적 중';
+   const w=h.offsetWidth||420,hh=h.offsetHeight||520;let left=r.right+14;if(left+w>innerWidth-8)left=r.left-w-14;if(left<8)left=Math.max(8,(innerWidth-w)/2);
+   let top=r.top+r.height/2-hh/2;top=Math.max(8,Math.min(innerHeight-hh-8,top));h.style.left=left+'px';h.style.top=top+'px';h.classList.add('on')},180)});
+ $('list').addEventListener('mouseout',e=>{const im=e.target.closest('.pc .im');if(im&&!im.contains(e.relatedTarget))hovHide()});
+ addEventListener('scroll',hovHide,{passive:true});
+}
+function openDt(code){const x=byCode[code];if(!x)return;const pr=priceOf(x),w=blocked(x),n=cart[code]||0;
+ $('dtImg').src=x.img;$('dtImg').alt=x.name;
+ const its=(x.items||[]).map(c=>'<li>'+esc((byCode[c]||{}).name||c)+'</li>').join('');
+ const bks=(x.books||[]).map(b=>'<li>'+esc(b+' '+(T[b]||''))+'</li>').join('');
+ $('dtBody').innerHTML=`<span class="badge">${esc(x.cat)}${w?' · 준비 중':''}</span><h2 id="dtT">${esc(x.name)}</h2><div class="sp2">${esc(x.spec||'')}</div><div class="pr">${w?'준비 중':pr?'정가 '+won(pr):'가격 견적 중'}</div>${its?'<h4>구성</h4><ul>'+its+'</ul>':''}${bks?'<h4>들어 있는 책 ('+x.books.length+'권)</h4><ul>'+bks+'</ul>':''}${w?'<p class="sp2" style="margin-top:14px">책이 다 나오면 주문할 수 있습니다.</p>':`<div class="row2"><input id="dtQ" inputmode="numeric" value="${n||1}" aria-label="수량"><button class="add go" id="dtAdd" type="button">${n?'수량 바꾸기':'장바구니 담기'}</button></div>`}`;
+ $('dt').hidden=false;$('dt').dataset.code=code;$('dtX').focus()}
+$('dt').addEventListener('click',e=>{if(e.target.id==='dt'||e.target.id==='dtX'){$('dt').hidden=true;return}if(e.target.id==='dtAdd'){const c=$('dt').dataset.code;setQ(c,$('dtQ').value);toast('장바구니에 담았습니다');$('dt').hidden=true}});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('dt').hidden)$('dt').hidden=true});
+$('list').onchange=e=>{if(e.target.matches('input[data-k]'))setQ(e.target.dataset.k,e.target.value)};
+document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('button[data-v]');if(!b)return;show(b.dataset.v)};
+function show(v){if(v==='home'){document.body.classList.add('gmode');if(location.hash!=='#top')location.hash='top';else scrollTo(0,0);return}document.body.classList.remove('gmode');try{history.replaceState(null,'','#'+v)}catch(e){}scrollTo(0,0);for(const b of document.querySelectorAll('.tabs button'))b.classList.toggle('on',b.dataset.v===v);for(const s of['home','shop','mine','admin'])$('v-'+s).classList.toggle('hide',s!==v);if(v==='mine')renderMine();if(v==='admin')renderAdmin()}
+function msg(el,t,ok){el.textContent=t;el.className='msg show '+(ok?'ok':'err')}
+function lineTable(o){return `<div class="scroll"><table class="stack"><thead><tr><th>품목</th><th>수량</th><th>금액</th></tr></thead><tbody>${o.lines.map(l=>{const x=byCode[l.code]||{name:l.code};return `<tr><td>${esc(l.code)} ${esc(x.name)}</td><td class="n">${l.qty}부</td><td class="n">${l.price?won(l.price*l.qty):'견적'}</td></tr>`}).join('')}</tbody></table></div>`}
+const when=t=>{try{return new Date(t).toLocaleString('ko-KR',{dateStyle:'medium',timeStyle:'short'})}catch(e){return ''}};
+function renderMine(){
+ if(!db){$('mineList').innerHTML='<div class="empty">로그인한 상태에서만 주문 내역을 볼 수 있습니다.</div>';return}
+ $('mineList').innerHTML=mine.length?mine.slice().reverse().map(o=>`<div class="card"><div class="row"><h3>${esc(when(o.at))} 주문</h3><span class="badge b-chk">${esc(o.status)}</span></div><div class="meta">${esc(o.academy)} · ${esc(o.addr)}</div>${lineTable(o)}</div>`).join(''):'<div class="empty">아직 보낸 주문이 없습니다.</div>';
+}
+$('form').onsubmit=async e=>{
+ e.preventDefault();if(!db||!uid)return;
+ const lines=Object.keys(cart).filter(k=>cart[k]>0&&byCode[k]).map(k=>({code:k,qty:cart[k],price:priceOf(byCode[k])}));
+ if(!lines.length)return;
+ const o={id:Date.now().toString(36),at:Date.now(),academy:$('aca').value.trim(),name:$('who').value.trim(),tel:$('tel').value.trim(),addr:$('addr').value.trim(),due:$('due').value,memo:$('memo').value.trim(),lines,status:'접수'};
+ $('send').disabled=true;
+ try{const next=[...mine,o];await db.doc('orders/'+uid).set({list:next,academy:o.academy});mine=next;cart={};keep();list();side();msg($('msg'),'주문이 접수되었습니다. "내 주문" 탭에서 진행 상태를 볼 수 있습니다.',true)}
+ catch(err){msg($('msg'),'주문을 저장하지 못했습니다. 이 페이지에 주문 권한(참여 이상)이 있는지 확인해 주세요.',false);side()}
+};
+$('copy').onclick=async()=>{const ks=Object.keys(cart).filter(k=>cart[k]>0&&byCode[k]);if(!ks.length){msg($('msg'),'먼저 품목을 골라 주세요.',false);return}
+ const txt=['[맥스앤미아 교재 주문]','학원: '+$('aca').value,'원장님: '+$('who').value,'연락처: '+$('tel').value,'주소: '+$('addr').value,$('due').value?'희망일: '+$('due').value:'',$('memo').value?'요청: '+$('memo').value:'','',...ks.map(k=>`${k} ${byCode[k].name} × ${cart[k]}부`)].filter((x,i)=>x!==''||i===7).join('\n');
+ try{await navigator.clipboard.writeText(txt);msg($('msg'),'주문 내용을 복사했습니다. 문자나 카톡에 붙여 넣어 보내 주세요.',true)}catch(e){msg($('msg'),'복사하지 못했습니다. 브라우저에서 복사를 막고 있습니다.',false)}};
+function filtered(){const f=$('fStat').value;return allOrders.filter(x=>!f||x.o.status===f).sort((a,b)=>b.o.at-a.o.at)}
+function renderAdmin(){
+ if(!isAdmin)return;
+ const xs=filtered();
+ $('adminNote').textContent=`주문 ${allOrders.length}건 · 처리 전(접수) ${allOrders.filter(x=>x.o.status==='접수').length}건`;
+ $('orders').innerHTML=xs.length?xs.map(({u,o})=>`<div class="card"><div class="row"><h3>${esc(o.academy)} · ${esc(o.name)}</h3><select class="f" data-u="${esc(u)}" data-id="${esc(o.id)}">${STAT.map(s=>`<option${s===o.status?' selected':''}>${s}</option>`).join('')}</select></div><div class="meta">${esc(when(o.at))} · ${esc(o.tel)} · ${esc(o.addr)}${o.due?' · 희망 '+esc(o.due):''}</div>${o.memo?`<div class="meta">요청: ${esc(o.memo)}</div>`:''}${lineTable(o)}</div>`).join(''):'<div class="empty">들어온 주문이 없습니다.</div>';
+ const pq=$('pq').value.trim().toLowerCase();
+ $('ptab').innerHTML=ALL.filter(x=>!pq||(x.code+x.name).toLowerCase().includes(pq)).map(x=>`<tr><td>${esc(x.code)}</td><td>${esc(x.name)}</td><td><input class="f" style="max-width:140px" inputmode="numeric" data-p="${esc(x.code)}" value="${prices[x.code]||''}"></td></tr>`).join('');
+}
+$('fStat').innerHTML+=STAT.map(s=>`<option>${s}</option>`).join('');
+$('fStat').onchange=renderAdmin;$('pq').oninput=renderAdmin;
+$('ptab').onchange=e=>{const i=e.target.closest('[data-p]');if(!i)return;const v=parseInt(String(i.value).replace(/[^0-9]/g,''));if(v>0)prices[i.dataset.p]=v;else delete prices[i.dataset.p]};
+$('psave').onclick=async()=>{try{await db.doc('settings/prices').set({map:prices});msg($('pmsg'),'가격을 저장했습니다.',true);list();side()}catch(e){msg($('pmsg'),'저장하지 못했습니다.',false)}};
+$('orders').onchange=async e=>{const s=e.target.closest('select[data-u]');if(!s)return;const u=s.dataset.u;const rec=allOrders.filter(x=>x.u===u).map(x=>x.o);const o=rec.find(x=>x.id===s.dataset.id);if(!o)return;o.status=s.value;try{await db.doc('orders/'+u).update({list:rec})}catch(err){s.value='';alertBox('상태를 바꾸지 못했습니다.')}};
+function alertBox(t){$('adminNote').textContent=t}
+const csvCell=v=>{v=String(v??'');return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+async function save(name,rows){const d=await claude.use('downloads');const data='﻿'+rows.map(r=>r.map(csvCell).join(',')).join('\n');if(!d){alertBox('이 화면에서는 내려받기를 쓸 수 없습니다.');return}try{await d.save({filename:name,data})}catch(e){alertBox('내려받기가 취소되었습니다.')}}
+$('csvO').onclick=()=>{const rows=[['주문일','상태','학원','원장님','연락처','주소','희망일','요청','품목 코드','품명','수량','단가']];for(const{o}of filtered())for(const l of o.lines)rows.push([when(o.at),o.status,o.academy,o.name,o.tel,o.addr,o.due,o.memo,l.code,(byCode[l.code]||{}).name,l.qty,l.price||'']);save('맥스앤미아 주문 목록.csv',rows)};
+$('csvP').onclick=()=>{const tot={};for(const{o}of filtered()){if(o.status==='취소')continue;for(const l of o.lines){const x=byCode[l.code];const codes=x&&x.items?x.items:[l.code];for(const c of codes)tot[c]=(tot[c]||0)+l.qty}}const rows=[['품목 코드','품명','인쇄 부수']];for(const c of Object.keys(tot).sort())rows.push([c,(byCode[c]||{}).name,tot[c]]);save('인쇄소 품목 합계.csv',rows)};
+home();nav();list();side();$('lnav').addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();document.getElementById(a.getAttribute('href').slice(1))?.scrollIntoView({behavior:'smooth'})});addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(['shop','mine','admin'].includes(h))return show(h);const el=h&&document.getElementById(h);if(el&&el.closest('#shopw'))return});{const h=location.hash.slice(1);if(['shop','mine','admin'].includes(h))show(h)}
+(async()=>{
+ const t=0;
+ db=await claude.use('db');usr=await claude.use('user');clearTimeout(t);
+ if(!db){$('sumNote').textContent='';return}
+ try{uid=await usr.id()}catch(e){}
+ isAdmin=!!(usr&&((await usr.isOwner())||(await usr.canEdit())));
+ db.doc('settings/prices').onSnapshot(s=>{const d=s&&(s.data?s.data():s);prices=(d&&d.map)||{};list();side();if(isAdmin&&!$('v-admin').classList.contains('hide'))renderAdmin()},()=>{});
+ if(uid)db.doc('orders/'+uid).onSnapshot(s=>{const d=s&&(s.data?s.data():s);mine=(d&&d.list)||[];if(!$('v-mine').classList.contains('hide'))renderMine()},()=>{});
+ if(isAdmin){$('tabAdmin').classList.remove('hide');db.collection('orders').onSnapshot(q=>{const arr=[];const docs=q.docs||q||[];for(const d of docs){const v=d.data?d.data():d;for(const o of(v.list||[]))arr.push({u:d.id,o})}allOrders=arr;if(!$('v-admin').classList.contains('hide'))renderAdmin()},()=>{})}
+ side();
+})();
+}
+</script>
+</body></html>
