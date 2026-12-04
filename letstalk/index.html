@@ -40,15 +40,15 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--or);outline-of
 .cnt{font:600 20px Fredoka;color:var(--soft)}
 .hide{visibility:hidden}
 .grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
-.card{aspect-ratio:3/4;perspective:800px;background:none;padding:0}
+.card{aspect-ratio:auto;height:clamp(150px,calc((100vh - 330px)/2),420px);perspective:800px;background:none;padding:0}
 .card .in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
 .card.f .in{transform:rotateY(180deg)}
 .card .fr,.card .bk{position:absolute;inset:0;border-radius:18px;backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:2px solid var(--line);background:light-dark(#fff,#21454A);padding:8px}
-.card .bk{transform:rotateY(180deg);background:var(--teal);color:#fff;border-color:var(--teal);font:700 clamp(15px,1.7vw,22px)/1.2 Andika;text-align:center}
-.card .bk small{font:500 13px "Noto Sans KR";opacity:.9}
-.card img{width:80%;aspect-ratio:1;object-fit:contain}.card b{font:700 clamp(14px,1.5vw,20px) Andika}
+.card .bk{transform:rotateY(180deg);background:var(--teal);color:#fff;border-color:var(--teal);font:700 clamp(18px,2.2vw,32px)/1.2 Andika;text-align:center}
+.card .bk small{font:500 clamp(13px,1.2vw,18px) "Noto Sans KR";opacity:.9}
+.card img{width:auto;max-width:85%;height:72%;min-height:0;aspect-ratio:1;object-fit:contain}.card b{font:700 clamp(14px,1.5vw,20px) Andika}
 .dice{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:start}
-.die{width:150px;height:150px;border-radius:28px;background:#fff;border:5px solid var(--ink);display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:16px;margin:0 auto;box-shadow:0 10px 0 rgba(31,58,95,.2)}
+.die{width:clamp(96px,14vh,150px);height:clamp(96px,14vh,150px);border-radius:28px;background:#fff;border:5px solid var(--ink);display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:16px;margin:0 auto;box-shadow:0 10px 0 rgba(31,58,95,.2)}
 .die i{width:26px;height:26px;border-radius:50%;background:var(--or);margin:auto}
 .die.roll{animation:rl .6s linear infinite}@keyframes rl{0%{transform:rotate(0)}50%{transform:rotate(180deg) scale(.9)}100%{transform:rotate(360deg)}}
 .pick6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
@@ -59,7 +59,7 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--or);outline-of
 .team.turn{border-color:var(--teal);box-shadow:0 0 0 4px rgba(47,164,160,.2)}
 .team h3{margin:0 0 8px;font:700 18px "Noto Sans KR";display:flex;justify-content:space-between}
 .cells{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
-.cells span{aspect-ratio:1;border:2px dashed var(--line);border-radius:12px;display:flex;align-items:center;justify-content:center;font:600 20px Fredoka;color:var(--soft)}
+.cells span{aspect-ratio:auto;height:clamp(40px,7vh,72px);border:2px dashed var(--line);border-radius:12px;display:flex;align-items:center;justify-content:center;font:600 20px Fredoka;color:var(--soft)}
 .cells span.ok{background:var(--teal);border:2px solid var(--teal);color:#fff}
 .msg{min-height:34px;text-align:center;font-weight:700;font-size:19px;margin:10px 0}
 .win{position:absolute;inset:0;background:rgba(31,58,95,.75);border-radius:28px;display:flex;align-items:center;justify-content:center;flex-direction:column;color:#fff;font:600 clamp(32px,5vw,64px) Fredoka;gap:16px;text-align:center}
