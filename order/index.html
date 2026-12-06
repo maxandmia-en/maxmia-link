@@ -361,9 +361,9 @@ function total(){
 }
 const sp = (id, n) => Array.from({length:n}, (_,i) => `sample/${id}/p-${String(i+1).padStart(2,'0')}.jpg`);
 const SAMPLE = {
-  1: {title:'그림책 합본 L1-1 (신국판)', book:{srcs:sp('PB-L1-1',21), ratio:152/225}, wb:{srcs:sp('WB-L1-1',39), ratio:210/297, title:'워크북 합본 L1-1 (Books 1~10)'}},
-  2: {title:'그림책 합본 L2-1 (신국판)', book:{srcs:sp('PB-L2-1',19), ratio:152/225}, wb:{srcs:sp('WB-L2-1',39), ratio:210/297, title:'워크북 합본 L2-1 (Books 1~10)'}},
-  3: {title:'그림책 합본 L3-2 (신국판)', book:{srcs:sp('PB-L3-2',25), ratio:152/225}, wb:{srcs:sp('WB-L3-1',41), ratio:210/297, title:'워크북 합본 L3-1 (Books 1~10)'}},
+  1: {title:'그림책 합본 L1-1', book:{srcs:sp('PB-L1-1',21), ratio:152/225}, wb:{srcs:sp('WB-L1-1',39), ratio:210/297, title:'워크북 합본 L1-1 (Books 1~10)'}},
+  2: {title:'그림책 합본 L2-1', book:{srcs:sp('PB-L2-1',19), ratio:152/225}, wb:{srcs:sp('WB-L2-1',39), ratio:210/297, title:'워크북 합본 L2-1 (Books 1~10)'}},
+  3: {title:'그림책 합본 L3-2', book:{srcs:sp('PB-L3-2',25), ratio:152/225}, wb:{srcs:sp('WB-L3-1',41), ratio:210/297, title:'워크북 합본 L3-1 (Books 1~10)'}},
   4: {title:'Mia Makes a Friend at School', book:{id:'L4-04_book', n:34}, wb:{srcs:sp('WB-L4-1',47), ratio:210/297, title:'워크북 합본 L4-1 (Books 1~10)'}},
   5: {title:'Farmer Max and the Enormous Turnip', book:{srcs:Array.from({length:6},(_,i)=>`sample/L5-01/s-${String(i+1).padStart(2,'0')}.jpg`), spread:true, ratio:1215/575}, wb:null}
 };
@@ -453,7 +453,7 @@ function detailHTML(p){
   let lead='', body='';
   if (p.kind==='pb'){ const s=+p.code.slice(-1), a=(s-1)*5+1;
     lead = `Level ${p.L} 그림책 ${a}~${a+4}권, 5권을 한 권으로 묶은 합본입니다. 책마다 표지와 본문이 그대로 이어지고, 맨 앞에 목차가 있습니다.`;
-    body = `<h4>들어 있는 그림책 (5권)</h4>${bk(p.L,a,a+4)}<h4>규격</h4><ul><li>신국판 152×225mm</li></ul>`; }
+    body = `<h4>들어 있는 그림책 (5권)</h4>${bk(p.L,a,a+4)}<h4>규격</h4><ul><li>152×225mm</li></ul>`; }
   else if (p.kind==='wb'){ const s=+p.code.slice(-1), a=(s-1)*10+1;
     lead = `Level ${p.L} 워크북 ${a}~${a+9}권, 10권을 한 권으로 묶은 합본입니다. 그림책 합본과 같은 순서로 이어져 수업에 바로 씁니다.`;
     body = `<h4>들어 있는 워크북 (10권)</h4>${bk(p.L,a,a+9)}<h4>규격</h4><ul><li>A4</li></ul>`; }
