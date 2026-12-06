@@ -107,7 +107,7 @@ h2 i{font-style:normal;background:var(--navy);color:#fff;width:30px;height:30px;
 .sv{position:fixed;inset:0;z-index:50;background:#121a24;display:flex;flex-direction:column;color:#fff}
 .sv[hidden]{display:none}
 .sv header{display:flex;align-items:center;gap:12px;padding:10px 16px}
-.sv header b{flex:1;font-size:16px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sv .svt{flex:1;min-width:0}.sv header b{display:block;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sv header small{display:block;font-size:13px;color:#ffd23f;margin-top:2px}
 .sv header span{font-size:14px;opacity:.85;font-variant-numeric:tabular-nums}
 .sv header button{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:22px;cursor:pointer}
 .sv .main{flex:1;min-height:0;position:relative;display:flex;align-items:center;justify-content:center;padding:6px 56px 18px}
@@ -273,7 +273,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--navy);bo
 
 <div class="addr-layer" id="addr-layer" hidden role="dialog" aria-modal="true" aria-label="주소 찾기"><div class="bx"><div class="hd">주소 찾기<button type="button" id="addr-x">닫기</button></div><div class="wrap2" id="addr-wrap"></div></div></div>
 
-<div class="sv" id="sv" hidden role="dialog" aria-modal="true" aria-labelledby="sv-title"><header><b id="sv-title"></b><span id="sv-count"></span><button type="button" id="sv-close" aria-label="닫기">×</button></header><div class="main" id="sv-main"><button type="button" class="arw l" id="sv-prev" aria-label="이전 쪽">‹</button><div class="book" id="book"></div><button type="button" class="arw r" id="sv-next" aria-label="다음 쪽">›</button></div></div>
+<div class="sv" id="sv" hidden role="dialog" aria-modal="true" aria-labelledby="sv-title"><header><div class="svt"><b id="sv-title"></b><small id="sv-note"></small></div><span id="sv-count"></span><button type="button" id="sv-close" aria-label="닫기">×</button></header><div class="main" id="sv-main"><button type="button" class="arw l" id="sv-prev" aria-label="이전 쪽">‹</button><div class="book" id="book"></div><button type="button" class="arw r" id="sv-next" aria-label="다음 쪽">›</button></div></div>
 
 <div class="done" id="done" hidden role="dialog" aria-modal="true" aria-labelledby="d-title"><div class="bx">
   <h3 id="d-title">예약 신청이 접수되었습니다</h3>
@@ -360,10 +360,10 @@ function total(){
 }
 const sp = (id, n) => Array.from({length:n}, (_,i) => `sample/${id}/p-${String(i+1).padStart(2,'0')}.jpg`);
 const SAMPLE = {
-  1: {title:'그림책 합본 L1-1', book:{srcs:sp('PB-L1-1',21), ratio:152/225}, wb:{srcs:sp('WB-L1-1',39), ratio:210/297, title:'워크북 합본 L1-1 (Books 1~10)'}},
-  2: {title:'그림책 합본 L2-1', book:{srcs:sp('PB-L2-1',19), ratio:152/225}, wb:{srcs:sp('WB-L2-1',39), ratio:210/297, title:'워크북 합본 L2-1 (Books 1~10)'}},
-  3: {title:'그림책 합본 L3-2', book:{srcs:sp('PB-L3-2',25), ratio:152/225}, wb:{srcs:sp('WB-L3-1',41), ratio:210/297, title:'워크북 합본 L3-1 (Books 1~10)'}},
-  4: {title:'워크북 합본 L4-1', book:null, wb:{srcs:sp('WB-L4-1',47), ratio:210/297, title:'워크북 합본 L4-1 (Books 1~10)'}},
+  1: {title:'그림책 합본 L1-1', book:{srcs:sp('PB-L1-1',13), total:64, ratio:152/225}, wb:{srcs:sp('WB-L1-1',25), total:124, ratio:210/297, title:'워크북 합본 L1-1 (Books 1~10)'}},
+  2: {title:'그림책 합본 L2-1', book:{srcs:sp('PB-L2-1',13), total:62, ratio:152/225}, wb:{srcs:sp('WB-L2-1',25), total:125, ratio:210/297, title:'워크북 합본 L2-1 (Books 1~10)'}},
+  3: {title:'그림책 합본 L3-2', book:{srcs:sp('PB-L3-2',17), total:82, ratio:152/225}, wb:{srcs:sp('WB-L3-1',27), total:135, ratio:210/297, title:'워크북 합본 L3-1 (Books 1~10)'}},
+  4: {title:'워크북 합본 L4-1', book:null, wb:{srcs:sp('WB-L4-1',31), total:155, ratio:210/297, title:'워크북 합본 L4-1 (Books 1~10)'}},
   5: {title:'', book:null, wb:null}
 };
 const pageSrcs = x => x.srcs || Array.from({length:Math.ceil(x.n*0.3)}, (_,i) => `../pages/${x.id}/p-${String(i+1).padStart(2,'0')}.jpg`);
@@ -392,7 +392,7 @@ function paint(v){
 }
 function status(){
   const v = BV.views[BV.i], nums = v.filter(x=>x!=null).map(x=>x+1);
-  $('sv-count').textContent = `샘플 ${nums.join('–')} / ${BV.srcs.length}쪽`;
+  $('sv-count').textContent = `${nums.join('–')} / ${BV.srcs.length}쪽`;
   $('sv-prev').disabled = BV.i===0; $('sv-next').disabled = BV.i===BV.views.length-1;
   [BV.i+1, BV.i+2].forEach(j => (BV.views[j]||[]).forEach(k => { if (k!=null){ const x=new Image(); x.src=BV.srcs[k]; } }));
 }
@@ -424,6 +424,7 @@ function openSample(L, kind, btn){
   const s = SAMPLE[L], x = s[kind];
   BV.srcs = pageSrcs(x); BV.spread = !!x.spread; BV.ratio = x.ratio || 637/904; BV.i = 0; BV.busy = false;
   $('sv-title').textContent = `Level ${L} 샘플 · ${x.title || s.title} · ${kind==='book'?'그림책':'워크북'}`;
+  $('sv-note').textContent = x.total ? `샘플 보기 · 전체 ${x.total}쪽 중 ${BV.srcs.length}쪽만 샘플로 볼 수 있습니다` : '';
   $('sv').hidden = false; document.body.style.overflow = 'hidden';
   buildViews(); sizeBook(); paint(BV.views[0]); status();
   svLast = btn; $('sv-close').focus();
