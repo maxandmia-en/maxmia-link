@@ -335,10 +335,11 @@ function total(){
   $('s-ship').textContent = won(ship); $('s-tot').textContent = won(sub+ship);
   return {sub, cnt, ship, tot: sub+ship};
 }
+const sp = (id, n) => Array.from({length:n}, (_,i) => `sample/${id}/p-${String(i+1).padStart(2,'0')}.jpg`);
 const SAMPLE = {
-  1: {title:'Max Likes Red', book:{id:'L1-01_book', n:26}, wb:{id:'L1-01_workbook', n:16}},
-  2: {title:'Max, Surprise! A New Friend', book:{id:'L2-12_book', n:34}, wb:{id:'L2-12_workbook', n:18}},
-  3: {title:'Max, No! At School', book:{id:'L3-08_book', n:36}, wb:{id:'L3-08_workbook', n:13}},
+  1: {title:'그림책 합본 L1-1 (신국판)', book:{srcs:sp('PB-L1-1',64), ratio:152/225}, wb:{id:'L1-01_workbook', n:16}},
+  2: {title:'그림책 합본 L2-1 (신국판)', book:{srcs:sp('PB-L2-1',62), ratio:152/225}, wb:{id:'L2-12_workbook', n:18}},
+  3: {title:'그림책 합본 L3-2 (신국판)', book:{srcs:sp('PB-L3-2',82), ratio:152/225}, wb:{id:'L3-08_workbook', n:13}},
   4: {title:'Mia Makes a Friend at School', book:{id:'L4-04_book', n:34}, wb:{id:'L4-04_workbook', n:19}},
   5: {title:'Farmer Max and the Enormous Turnip', book:{srcs:Array.from({length:17},(_,i)=>`sample/L5-01/s-${String(i+1).padStart(2,'0')}.jpg`), spread:true, ratio:1215/575}, wb:null}
 };
