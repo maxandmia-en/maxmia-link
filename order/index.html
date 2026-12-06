@@ -91,6 +91,8 @@ h2 i{font-style:normal;background:var(--navy);color:#fff;width:30px;height:30px;
 .dt .grp{font-weight:700;margin-top:8px;font-size:14px}
 .dt .act{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px}
 .dt .act .step{width:200px;flex:none}
+.dt .srow{display:flex;gap:8px;margin-top:10px}
+.dt .srow .sbtn{flex:1;white-space:nowrap;padding:9px 10px}
 .dt .sbtn{border:1.5px solid var(--navy);background:#fff;color:var(--navy);border-radius:99px;padding:9px 16px;font:700 14px "Noto Sans KR";cursor:pointer;min-height:44px}
 .lvblock{margin-top:22px}.lvblock:first-child{margin-top:6px}
 .samples .lvn{background:var(--navy);color:#fff;border-radius:99px;padding:4px 14px;font:600 16px Fredoka,"Noto Sans KR"}
@@ -99,13 +101,31 @@ h2 i{font-style:normal;background:var(--navy);color:#fff;width:30px;height:30px;
 .samples button,.samples a{border:1.5px solid var(--navy);background:#fff;color:var(--navy);border-radius:99px;padding:7px 14px;font:700 14px "Noto Sans KR";cursor:pointer;min-height:40px;text-decoration:none;display:inline-flex;align-items:center}
 .samples button:hover{background:var(--navy);color:#fff}
 .samples a{border-color:var(--line);color:var(--mute);font-weight:500}
-.sv{position:fixed;inset:0;z-index:50;background:rgba(10,20,35,.92);display:flex;flex-direction:column}
+.sv{position:fixed;inset:0;z-index:50;background:#121a24;display:flex;flex-direction:column;color:#fff}
 .sv[hidden]{display:none}
-.sv header{display:flex;align-items:center;gap:12px;padding:10px 16px;color:#fff}
-.sv header b{flex:1;font-size:16px}
+.sv header{display:flex;align-items:center;gap:12px;padding:10px 16px}
+.sv header b{flex:1;font-size:16px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sv header span{font-size:14px;opacity:.85;font-variant-numeric:tabular-nums}
 .sv header button{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:22px;cursor:pointer}
-.sv .pages{flex:1;overflow:auto;padding:0 12px 40px}
-.sv .pages img{display:block;width:100%;max-width:900px;margin:0 auto 12px;border-radius:6px;background:#fff}
+.sv .main{flex:1;min-height:0;position:relative;display:flex;align-items:center;justify-content:center;padding:6px 56px 18px}
+@media(max-width:600px){.sv .main{padding:6px 8px 70px}}
+.sv .arw{position:absolute;top:50%;transform:translateY(-50%);z-index:5;width:46px;height:72px;border:0;border-radius:12px;background:rgba(255,255,255,.14);color:#fff;font-size:34px;cursor:pointer}
+.sv .arw:disabled{opacity:.2;cursor:default}
+.sv .arw.l{left:6px}.sv .arw.r{right:6px}
+@media(max-width:600px){.sv .arw{top:auto;bottom:10px;transform:none;height:50px;width:80px}.sv .arw.l{left:calc(50% - 90px)}.sv .arw.r{right:calc(50% - 90px)}}
+.book{position:relative;perspective:2400px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.book .pg{position:absolute;top:0;height:100%;background:#fff;overflow:hidden}
+.book .pg img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none}
+.book .pg.L{left:0;box-shadow:inset -18px 0 22px -18px rgba(0,0,0,.35)}
+.book .pg.R{right:0;box-shadow:inset 18px 0 22px -18px rgba(0,0,0,.35)}
+.book .pg.F{left:0;right:0;box-shadow:none}
+.book .shade{position:absolute;inset:0;box-shadow:0 24px 50px -20px rgba(0,0,0,.7);pointer-events:none}
+.leaf{position:absolute;top:0;height:100%;transform-style:preserve-3d;z-index:3;transition:transform .55s cubic-bezier(.3,.1,.2,1)}
+.leaf .fc{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#fff;overflow:hidden}
+.leaf .fc img{width:100%;height:100%;object-fit:contain;display:block}
+.leaf .bk{transform:rotateY(180deg)}
+.leaf .fc::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.18),rgba(0,0,0,0) 30%,rgba(0,0,0,0) 70%,rgba(0,0,0,.12));pointer-events:none}
+@media(prefers-reduced-motion:reduce){.leaf{transition:none}}
 .lvh{font-weight:700;margin:16px 0 8px;font-size:15px;color:var(--navy)}
 .form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}
 @media(max-width:640px){.form{grid-template-columns:1fr}}
@@ -234,7 +254,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--navy);bo
 
 <div class="dt" id="dt" hidden role="dialog" aria-modal="true" aria-labelledby="dt-name"><div class="bx"><button class="x" type="button" id="dt-x" aria-label="닫기">×</button><div class="ph"><img id="dt-img" alt=""></div><div id="dt-body"></div></div></div>
 
-<div class="sv" id="sv" hidden role="dialog" aria-modal="true" aria-labelledby="sv-title"><header><b id="sv-title"></b><button type="button" id="sv-close" aria-label="닫기">×</button></header><div class="pages" id="sv-pages"></div></div>
+<div class="sv" id="sv" hidden role="dialog" aria-modal="true" aria-labelledby="sv-title"><header><b id="sv-title"></b><span id="sv-count"></span><button type="button" id="sv-close" aria-label="닫기">×</button></header><div class="main" id="sv-main"><button type="button" class="arw l" id="sv-prev" aria-label="이전 쪽">‹</button><div class="book" id="book"></div><button type="button" class="arw r" id="sv-next" aria-label="다음 쪽">›</button></div></div>
 
 <div class="done" id="done" hidden role="dialog" aria-modal="true" aria-labelledby="d-title"><div class="bx">
   <h3 id="d-title">예약 신청이 접수되었습니다</h3>
@@ -320,18 +340,77 @@ const SAMPLE = {
   2: {title:'Max, Surprise! A New Friend', book:{id:'L2-12_book', n:34}, wb:{id:'L2-12_workbook', n:18}},
   3: {title:'Max, No! At School', book:{id:'L3-08_book', n:36}, wb:{id:'L3-08_workbook', n:13}},
   4: {title:'Mia Makes a Friend at School', book:{id:'L4-04_book', n:34}, wb:{id:'L4-04_workbook', n:19}},
-  5: {title:'Farmer Max and the Enormous Turnip', book:{srcs:[0,1,2].map(i=>`../library/bk/L5-01/h${i}.webp`)}, wb:null}
+  5: {title:'Farmer Max and the Enormous Turnip', book:{srcs:Array.from({length:17},(_,i)=>`sample/L5-01/s-${String(i+1).padStart(2,'0')}.jpg`), spread:true, ratio:1215/575}, wb:null}
 };
 const pageSrcs = x => x.srcs || Array.from({length:x.n}, (_,i) => `../pages/${x.id}/p-${String(i+1).padStart(2,'0')}.jpg`);
 let svLast = null;
+const BV = {srcs:[], views:[], i:0, two:false, ratio:637/904, busy:false};
+function buildViews(){
+  const n = BV.srcs.length;
+  BV.two = !BV.spread && innerWidth >= 760 && innerWidth > innerHeight;
+  BV.views = [];
+  if (BV.two){ BV.views.push([null,0]); for (let k=1; k<n; k+=2) BV.views.push([k, k+1<n?k+1:null]); }
+  else for (let k=0; k<n; k++) BV.views.push([k]);
+}
+function sizeBook(){
+  const m = $('sv-main'), cs = getComputedStyle(m);
+  const aw = m.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+  const ah = m.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+  const r = BV.ratio * (BV.two ? 2 : 1);
+  let w = aw, h = w / r; if (h > ah){ h = ah; w = h * r; }
+  $('book').style.width = Math.floor(w)+'px'; $('book').style.height = Math.floor(h)+'px';
+}
+const im = k => k==null ? '' : `<img src="${BV.srcs[k]}" alt="${k+1}쪽" draggable="false">`;
+function paint(v){
+  const b = $('book');
+  b.innerHTML = (BV.two ? (v[0]!=null?`<div class="pg L" style="width:50%">${im(v[0])}</div>`:'') + (v[1]!=null?`<div class="pg R" style="width:50%">${im(v[1])}</div>`:'')
+                        : `<div class="pg F">${im(v[0])}</div>`) + '<div class="shade"></div>';
+}
+function status(){
+  const v = BV.views[BV.i], nums = v.filter(x=>x!=null).map(x=>x+1);
+  $('sv-count').textContent = `${nums.join('–')} / ${BV.srcs.length}`;
+  $('sv-prev').disabled = BV.i===0; $('sv-next').disabled = BV.i===BV.views.length-1;
+  [BV.i+1, BV.i+2].forEach(j => (BV.views[j]||[]).forEach(k => { if (k!=null){ const x=new Image(); x.src=BV.srcs[k]; } }));
+}
+function turn(d){
+  const t = BV.i + d; if (BV.busy || t<0 || t>=BV.views.length) return;
+  const cur = BV.views[BV.i], nxt = BV.views[t], b = $('book');
+  BV.busy = true;
+  let base, front, back, side;
+  if (BV.two){
+    if (d>0){ base=[cur[0], nxt[1]]; front=cur[1]; back=nxt[0]; side='R'; }
+    else    { base=[nxt[0], cur[1]]; front=cur[0]; back=nxt[1]; side='L'; }
+  } else { base=[nxt[0]]; front=cur[0]; back=null; side='F'; }
+  paint(base);
+  const leaf = document.createElement('div'); leaf.className='leaf';
+  if (side==='R'){ Object.assign(leaf.style,{left:'50%',width:'50%',transformOrigin:'left center'}); }
+  else if (side==='L'){ Object.assign(leaf.style,{left:'0',width:'50%',transformOrigin:'right center'}); }
+  else { Object.assign(leaf.style,{left:'0',width:'100%',transformOrigin: d>0?'left center':'right center'}); }
+  leaf.innerHTML = `<div class="fc">${im(front)}</div><div class="fc bk">${back!=null?im(back):''}</div>`;
+  b.appendChild(leaf);
+  if (side==='F' && d<0){ // 앞으로 넘길 때: 이전 쪽이 덮어오도록
+    paint([cur[0]]); leaf.innerHTML = `<div class="fc">${im(nxt[0])}</div><div class="fc bk"></div>`;
+    leaf.style.transform='rotateY(180deg)'; b.appendChild(leaf); void leaf.offsetWidth; leaf.style.transform='rotateY(0deg)';
+  } else { void leaf.offsetWidth; leaf.style.transform = `rotateY(${side==='L'?180:-180}deg)`; }
+  const done = () => { BV.i = t; paint(BV.views[t]); status(); BV.busy = false; };
+  let fired=false; leaf.addEventListener('transitionend', () => { if(!fired){fired=true; done();} }, {once:true});
+  setTimeout(() => { if(!fired){fired=true; done();} }, 800);
+}
 function openSample(L, kind, btn){
   const s = SAMPLE[L], x = s[kind];
+  BV.srcs = pageSrcs(x); BV.spread = !!x.spread; BV.ratio = x.ratio || 637/904; BV.i = 0; BV.busy = false;
   $('sv-title').textContent = `Level ${L} 샘플 · ${s.title} · ${kind==='book'?'그림책':'워크북'}`;
-  $('sv-pages').innerHTML = pageSrcs(x).map((src,i) => `<img src="${src}" alt="${i+1}쪽" loading="${i<2?'eager':'lazy'}">`).join('');
-  $('sv-pages').scrollTop = 0; $('sv').hidden = false; document.body.style.overflow = 'hidden';
+  $('sv').hidden = false; document.body.style.overflow = 'hidden';
+  buildViews(); sizeBook(); paint(BV.views[0]); status();
   svLast = btn; $('sv-close').focus();
 }
-function closeSample(){ $('sv').hidden = true; $('sv-pages').innerHTML = ''; if ($('dt').hidden) document.body.style.overflow = ''; if (svLast) svLast.focus(); }
+function closeSample(){ $('sv').hidden = true; $('book').innerHTML = ''; if ($('dt').hidden) document.body.style.overflow = ''; if (svLast) svLast.focus(); }
+$('sv-prev').onclick = () => turn(-1); $('sv-next').onclick = () => turn(1);
+$('book').addEventListener('click', e => { const r = $('book').getBoundingClientRect(); turn(e.clientX - r.left < r.width/2 ? -1 : 1); });
+let tx=null; $('book').addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, {passive:true});
+$('book').addEventListener('touchend', e => { if (tx==null) return; const dx = e.changedTouches[0].clientX - tx; tx=null; if (Math.abs(dx)>40) turn(dx<0?1:-1); });
+document.addEventListener('keydown', e => { if ($('sv').hidden) return; if (e.key==='ArrowRight') turn(1); if (e.key==='ArrowLeft') turn(-1); });
+addEventListener('resize', () => { if ($('sv').hidden) return; const k = (BV.views[BV.i]||[]).find(x=>x!=null)||0; buildViews(); BV.i = Math.max(0, BV.views.findIndex(v=>v.includes(k))); sizeBook(); paint(BV.views[BV.i]); status(); });
 function samples(L){
   const box = document.createElement('div'); box.className = 'samples';
   const s = SAMPLE[L];
@@ -368,8 +447,10 @@ function openDetail(p, from){
   const act = $('dt-act'); const st = stepper(p); act.appendChild(st);
   st.dataset.code = p.code; st.querySelector('output').textContent = qty[p.code];
   const L = p.L || 1, S = SAMPLE[L];
+  const row = document.createElement('div'); row.className='srow';
   ['book','wb'].forEach(k => { if (!S[k]) return; const b=document.createElement('button'); b.type='button'; b.className='sbtn';
-    b.textContent = `Level ${L} 샘플 ${k==='book'?'그림책':'워크북'}`; b.onclick = () => openSample(L,k,b); act.appendChild(b); });
+    b.textContent = `Level ${L} 샘플 ${k==='book'?'그림책':'워크북'} 보기`; b.onclick = () => openSample(L,k,b); row.appendChild(b); });
+  act.after(row);
   $('dt').hidden = false; document.body.style.overflow='hidden'; dtLast = from; $('dt-x').focus();
 }
 function closeDetail(){ $('dt').hidden = true; $('dt-body').innerHTML=''; document.body.style.overflow=''; if (dtLast) dtLast.focus(); }
@@ -418,7 +499,6 @@ $('sv-close').onclick = closeSample;
 $('dt-x').onclick = closeDetail;
 $('dt').addEventListener('click', e => { if (e.target === $('dt')) closeDetail(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !e.defaultPrevented && $('sv').hidden && !$('dt').hidden) closeDetail(); });
-$('sv').addEventListener('click', e => { if (e.target === $('sv')) closeSample(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('sv').hidden) { e.preventDefault(); closeSample(); } });
 $('d-close').onclick = () => { $('done').hidden = true; location.reload(); };
 
