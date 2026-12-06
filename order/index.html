@@ -65,7 +65,10 @@ h2 i{font-style:normal;background:var(--navy);color:#fff;width:30px;height:30px;
 .step{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;align-self:stretch}
 .step button{width:44px;height:44px;border:0;background:var(--card);font-size:22px;cursor:pointer;color:var(--ink)}
 .step button:focus-visible,.tabs button:focus-visible,.cta:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
-.step output{flex:1;text-align:center;font:600 18px Fredoka}
+.step input{flex:1;width:100%;text-align:center;font:600 18px Fredoka,"Noto Sans KR";border:0;background:#fff;color:var(--ink);min-height:44px;-moz-appearance:textfield}
+.step input::-webkit-outer-spin-button,.step input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.step input:focus{outline:2px solid var(--navy);outline-offset:-2px}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#18222e;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;z-index:60;max-width:90vw}
 .big .step{max-width:220px}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}
 .tabs button{border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:8px 16px;font:700 14px "Noto Sans KR";cursor:pointer;min-height:42px;color:var(--ink)}
@@ -135,6 +138,14 @@ label .r{color:var(--red)}
 input[type=text],input[type=tel],input[type=email],input[type=date],textarea,select{width:100%;font:16px "Noto Sans KR";padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
 input:focus,textarea:focus,select:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(31,58,95,.15)}
 .bad{border-color:var(--red)!important}
+.addr{display:flex;gap:8px}.addr input{max-width:160px}
+.addr button,#addr-x{border:1.5px solid var(--navy);background:var(--navy);color:#fff;border-radius:10px;padding:0 16px;font:700 15px "Noto Sans KR";cursor:pointer;min-height:46px;white-space:nowrap}
+.addr-layer{position:fixed;inset:0;z-index:55;background:rgba(10,20,35,.6);display:flex;align-items:center;justify-content:center;padding:12px}
+.addr-layer[hidden]{display:none}
+.addr-layer .bx{background:#fff;border-radius:14px;width:min(520px,100%);height:min(560px,88vh);display:flex;flex-direction:column;overflow:hidden}
+.addr-layer .hd{display:flex;align-items:center;justify-content:space-between;padding:8px 8px 8px 16px;font-weight:700}
+.addr-layer #addr-x{background:var(--card);color:var(--ink);border:0;min-height:40px;padding:0 14px}
+.addr-layer .wrap2{flex:1;min-height:0}
 .hint{font-size:12.5px;color:var(--mute);margin-top:4px}
 .chk{display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:14.5px;margin:10px 0}
 .chk input{width:22px;height:22px;margin-top:2px;flex:none;accent-color:var(--navy)}
@@ -179,9 +190,9 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--navy);bo
 <form id="f" novalidate>
 
 <section>
-  <h2><i>1</i>그림책 합본 · 워크북 합본 (1권씩)</h2>
-  <p class="sub">그림책은 5권을 1권으로 묶은 <b>그림책 합본</b>, 워크북은 10권을 1권으로 묶은 <b>워크북 합본</b>입니다. 1권씩 고를 수 있고, 상품마다 2권 이상 주문해 주세요.</p>
-  <div id="singles"></div>
+  <h2><i>1</i>그림책 낱권 구매</h2>
+  <p class="sub">그림책 낱권은 100권 세트로만 판매합니다.</p>
+  <div id="one100"></div>
 </section>
 
 <section>
@@ -191,9 +202,9 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--navy);bo
 </section>
 
 <section>
-  <h2><i>3</i>그림책 낱권 구매</h2>
-  <p class="sub">그림책 낱권은 100권 세트로만 판매합니다.</p>
-  <div id="one100"></div>
+  <h2><i>3</i>그림책 합본 · 워크북 합본 (1권씩)</h2>
+  <p class="sub">그림책은 5권을 1권으로 묶은 <b>그림책 합본</b>, 워크북은 10권을 1권으로 묶은 <b>워크북 합본</b>입니다. 1권씩 고를 수 있고, 상품마다 2권 이상 주문해 주세요.</p>
+  <div id="singles"></div>
 </section>
 
 <section>
@@ -213,7 +224,11 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--navy);bo
   <div class="form">
     <div><label for="recipient">받는 분 <span class="r">*</span></label><input type="text" id="recipient" name="recipient" required></div>
     <div><label for="recipientPhone">받는 분 연락처 <span class="r">*</span></label><input type="tel" id="recipientPhone" name="recipientPhone" required inputmode="tel"></div>
-    <div class="full"><label for="address">배송 주소 (우편번호 포함) <span class="r">*</span></label><textarea id="address" name="address" rows="2" required autocomplete="street-address"></textarea></div>
+    <div class="full"><label for="addr1">배송 주소 <span class="r">*</span></label>
+      <div class="addr"><input type="text" id="zip" placeholder="우편번호" readonly><button type="button" id="find-addr">주소 찾기</button></div>
+      <input type="text" id="addr1" placeholder="주소 찾기를 눌러 주세요" readonly style="margin-top:8px">
+      <input type="text" id="addr2" placeholder="상세 주소 (동·호수, 건물 이름 등)" autocomplete="address-line2" style="margin-top:8px">
+      <input type="hidden" id="address"></div>
     <div class="full"><label for="memo">요청 사항</label><textarea id="memo" name="memo" rows="2"></textarea></div>
   </div>
 </section>
@@ -253,6 +268,8 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--navy);bo
 </div></div>
 
 <div class="dt" id="dt" hidden role="dialog" aria-modal="true" aria-labelledby="dt-name"><div class="bx"><button class="x" type="button" id="dt-x" aria-label="닫기">×</button><div class="ph"><img id="dt-img" alt=""></div><div id="dt-body"></div></div></div>
+
+<div class="addr-layer" id="addr-layer" hidden role="dialog" aria-modal="true" aria-label="주소 찾기"><div class="bx"><div class="hd">주소 찾기<button type="button" id="addr-x">닫기</button></div><div class="wrap2" id="addr-wrap"></div></div></div>
 
 <div class="sv" id="sv" hidden role="dialog" aria-modal="true" aria-labelledby="sv-title"><header><b id="sv-title"></b><span id="sv-count"></span><button type="button" id="sv-close" aria-label="닫기">×</button></header><div class="main" id="sv-main"><button type="button" class="arw l" id="sv-prev" aria-label="이전 쪽">‹</button><div class="book" id="book"></div><button type="button" class="arw r" id="sv-next" aria-label="다음 쪽">›</button></div></div>
 
@@ -295,10 +312,14 @@ const won = n => n.toLocaleString('ko-KR');
 const price = p => p.p[CONFIG.round-1];
 const $ = id => document.getElementById(id);
 
+let toastT; function flash(msg){ let t = document.querySelector('.toast'); if (!t){ t = document.createElement('div'); t.className='toast'; t.setAttribute('role','status'); document.body.appendChild(t); } t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 3200); }
 function stepper(p){
   const d = document.createElement('div'); d.className='step';
-  d.innerHTML = `<button type="button" aria-label="${p.name} 빼기">−</button><output aria-live="polite">0</output><button type="button" aria-label="${p.name} 더하기">+</button>`;
-  const [minus, , plus] = d.children;
+  d.innerHTML = `<button type="button" aria-label="${p.name} 빼기">−</button><input type="number" inputmode="numeric" min="0" max="500" step="1" value="0" aria-label="${p.name} 수량"><button type="button" aria-label="${p.name} 더하기">+</button>`;
+  const [minus, inp, plus] = d.children;
+  inp.addEventListener('focus', () => inp.select());
+  inp.addEventListener('change', () => { let n = Math.max(0, Math.min(500, Math.floor(+inp.value || 0))); if (n > 0 && n < p.min) { n = p.min; flash(`${p.name}은(는) ${p.min}${p.kind==='set'?'세트':'권'}부터 주문할 수 있어 ${p.min}(으)로 맞췄습니다.`); } set(p, n); });
+  inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); inp.blur(); } });
   minus.onclick = () => set(p, qty[p.code] <= p.min ? 0 : qty[p.code]-1);
   plus.onclick = () => set(p, qty[p.code] === 0 ? p.min : qty[p.code]+1);
   return d;
@@ -323,7 +344,7 @@ function set(p, n){
   qty[p.code] = n;
   document.querySelectorAll(`[data-code="${p.code}"]`).forEach(el => {
     el.classList.toggle('has', n>0);
-    el.querySelector('output').textContent = n;
+    const i = el.querySelector('input[type=number]'); if (i && document.activeElement !== i) i.value = n; else if (i) i.value = n;
   });
   total();
 }
@@ -337,13 +358,13 @@ function total(){
 }
 const sp = (id, n) => Array.from({length:n}, (_,i) => `sample/${id}/p-${String(i+1).padStart(2,'0')}.jpg`);
 const SAMPLE = {
-  1: {title:'그림책 합본 L1-1 (신국판)', book:{srcs:sp('PB-L1-1',64), ratio:152/225}, wb:{id:'L1-01_workbook', n:16}},
-  2: {title:'그림책 합본 L2-1 (신국판)', book:{srcs:sp('PB-L2-1',62), ratio:152/225}, wb:{id:'L2-12_workbook', n:18}},
-  3: {title:'그림책 합본 L3-2 (신국판)', book:{srcs:sp('PB-L3-2',82), ratio:152/225}, wb:{id:'L3-08_workbook', n:13}},
-  4: {title:'Mia Makes a Friend at School', book:{id:'L4-04_book', n:34}, wb:{id:'L4-04_workbook', n:19}},
-  5: {title:'Farmer Max and the Enormous Turnip', book:{srcs:Array.from({length:17},(_,i)=>`sample/L5-01/s-${String(i+1).padStart(2,'0')}.jpg`), spread:true, ratio:1215/575}, wb:null}
+  1: {title:'그림책 합본 L1-1 (신국판)', book:{srcs:sp('PB-L1-1',21), ratio:152/225}, wb:{srcs:sp('WB-L1-1',39), ratio:210/297, title:'워크북 합본 L1-1 (Books 1~10)'}},
+  2: {title:'그림책 합본 L2-1 (신국판)', book:{srcs:sp('PB-L2-1',19), ratio:152/225}, wb:{srcs:sp('WB-L2-1',39), ratio:210/297, title:'워크북 합본 L2-1 (Books 1~10)'}},
+  3: {title:'그림책 합본 L3-2 (신국판)', book:{srcs:sp('PB-L3-2',25), ratio:152/225}, wb:{srcs:sp('WB-L3-1',41), ratio:210/297, title:'워크북 합본 L3-1 (Books 1~10)'}},
+  4: {title:'Mia Makes a Friend at School', book:{id:'L4-04_book', n:34}, wb:{srcs:sp('WB-L4-1',47), ratio:210/297, title:'워크북 합본 L4-1 (Books 1~10)'}},
+  5: {title:'Farmer Max and the Enormous Turnip', book:{srcs:Array.from({length:6},(_,i)=>`sample/L5-01/s-${String(i+1).padStart(2,'0')}.jpg`), spread:true, ratio:1215/575}, wb:null}
 };
-const pageSrcs = x => x.srcs || Array.from({length:x.n}, (_,i) => `../pages/${x.id}/p-${String(i+1).padStart(2,'0')}.jpg`);
+const pageSrcs = x => x.srcs || Array.from({length:Math.ceil(x.n*0.3)}, (_,i) => `../pages/${x.id}/p-${String(i+1).padStart(2,'0')}.jpg`);
 let svLast = null;
 const BV = {srcs:[], views:[], i:0, two:false, ratio:637/904, busy:false};
 function buildViews(){
@@ -369,7 +390,7 @@ function paint(v){
 }
 function status(){
   const v = BV.views[BV.i], nums = v.filter(x=>x!=null).map(x=>x+1);
-  $('sv-count').textContent = `${nums.join('–')} / ${BV.srcs.length}`;
+  $('sv-count').textContent = `샘플 ${nums.join('–')} / ${BV.srcs.length}쪽`;
   $('sv-prev').disabled = BV.i===0; $('sv-next').disabled = BV.i===BV.views.length-1;
   [BV.i+1, BV.i+2].forEach(j => (BV.views[j]||[]).forEach(k => { if (k!=null){ const x=new Image(); x.src=BV.srcs[k]; } }));
 }
@@ -400,7 +421,7 @@ function turn(d){
 function openSample(L, kind, btn){
   const s = SAMPLE[L], x = s[kind];
   BV.srcs = pageSrcs(x); BV.spread = !!x.spread; BV.ratio = x.ratio || 637/904; BV.i = 0; BV.busy = false;
-  $('sv-title').textContent = `Level ${L} 샘플 · ${s.title} · ${kind==='book'?'그림책':'워크북'}`;
+  $('sv-title').textContent = `Level ${L} 샘플 · ${x.title || s.title} · ${kind==='book'?'그림책':'워크북'}`;
   $('sv').hidden = false; document.body.style.overflow = 'hidden';
   buildViews(); sizeBook(); paint(BV.views[0]); status();
   svLast = btn; $('sv-close').focus();
@@ -446,7 +467,7 @@ function openDetail(p, from){
   $('dt-img').src = IMG+p.img; $('dt-img').alt = p.name+' 사진';
   $('dt-body').innerHTML = detailHTML(p);
   const act = $('dt-act'); const st = stepper(p); act.appendChild(st);
-  st.dataset.code = p.code; st.querySelector('output').textContent = qty[p.code];
+  st.dataset.code = p.code; st.querySelector('input').value = qty[p.code];
   const L = p.L || 1, S = SAMPLE[L];
   const row = document.createElement('div'); row.className='srow';
   ['book','wb'].forEach(k => { if (!S[k]) return; const b=document.createElement('button'); b.type='button'; b.className='sbtn';
@@ -497,6 +518,19 @@ $('same').onchange = e => {
 };
 $('receipt').onchange = e => { $('biz-wrap').hidden = e.target.value === '필요 없음'; };
 $('sv-close').onclick = closeSample;
+function loadPostcode(cb){ if (window.daum && daum.Postcode) return cb(); const sc = document.createElement('script'); sc.src = 'https://t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js'; sc.onload = cb; sc.onerror = () => { $('zip').readOnly = false; $('addr1').readOnly = false; $('addr1').placeholder = '주소를 직접 적어 주세요'; flash('주소 찾기를 불러오지 못했습니다. 주소를 직접 적어 주세요.'); }; document.head.appendChild(sc); }
+function openAddr(){ loadPostcode(() => {
+  $('addr-wrap').innerHTML = ''; $('addr-layer').hidden = false;
+  new daum.Postcode({ width:'100%', height:'100%', oncomplete: d => {
+    $('zip').value = d.zonecode; $('addr1').value = d.roadAddress || d.jibunAddress;
+    if (d.buildingName && d.apartment === 'Y') $('addr1').value += ` (${d.buildingName})`;
+    $('addr-layer').hidden = true; $('addr1').classList.remove('bad'); $('addr2').focus(); } }).embed($('addr-wrap'));
+}); }
+$('find-addr').onclick = openAddr; $('addr1').onclick = () => { if (!$('addr1').value) openAddr(); };
+$('addr-x').onclick = () => { $('addr-layer').hidden = true; };
+$('addr1').readOnly = true;
+// 주소 찾기를 못 쓸 때 직접 입력할 수 있게
+setTimeout(() => { if (!(window.daum && daum.Postcode)) loadPostcode(()=>{}); }, 1500);
 $('dt-x').onclick = closeDetail;
 $('dt').addEventListener('click', e => { if (e.target === $('dt')) closeDetail(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !e.defaultPrevented && $('sv').hidden && !$('dt').hidden) closeDetail(); });
@@ -507,7 +541,8 @@ $('d-close').onclick = () => { $('done').hidden = true; location.reload(); };
 $('submit').onclick = async () => {
   const err = $('err'); err.textContent = '';
   const t = total();
-  const need = ['academy','director','phone','region','recipient','recipientPhone','address','payer'];
+  $('address').value = $('addr1').value ? `(${$('zip').value}) ${$('addr1').value} ${$('addr2').value.trim()}`.trim() : '';
+  const need = ['academy','director','phone','region','recipient','recipientPhone','addr1','payer'];
   const miss = need.filter(id => !$(id).value.trim());
   need.forEach(id => $(id).classList.toggle('bad', miss.includes(id)));
   const msgs = [];
