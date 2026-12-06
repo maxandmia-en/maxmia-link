@@ -38,7 +38,9 @@ h2 i{font-style:normal;background:var(--navy);color:#fff;width:30px;height:30px;
 .pc[hidden]{display:none}
 .pc.has{border-color:var(--red);box-shadow:0 0 0 1px var(--red)}
 .pc .im{aspect-ratio:1;border-radius:10px;overflow:hidden;background:#efefef}
-.pc .im img{width:100%;height:100%;object-fit:cover;display:block}
+.pc .im{position:relative}.pc .im img{width:100%;height:100%;object-fit:cover;display:block}
+.pc .kb{position:absolute;left:8px;top:8px;font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:6px;color:#fff;background:var(--navy)}
+.pc .kb.pb{background:#2f8f5b}.pc .kb.wb{background:#d9822b}
 .pc h3{font-size:14.5px;line-height:1.35;margin:4px 0 0;font-weight:700}
 .pc .ds{font-size:12.5px;color:var(--mute);line-height:1.45}
 .prs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:4px 0 2px}
@@ -66,6 +68,18 @@ h2 i{font-style:normal;background:var(--navy);color:#fff;width:30px;height:30px;
 .tabs button{border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:8px 16px;font:700 14px "Noto Sans KR";cursor:pointer;min-height:42px;color:var(--ink)}
 .tabs button.on{background:var(--navy);border-color:var(--navy);color:#fff}
 .tabs button em{font-style:normal;background:var(--red);color:#fff;border-radius:99px;font-size:11px;padding:1px 7px;margin-left:6px}
+.samples{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:-4px 0 14px;font-size:14px}
+.samples b{margin-right:4px}
+.samples button,.samples a{border:1.5px solid var(--navy);background:#fff;color:var(--navy);border-radius:99px;padding:7px 14px;font:700 14px "Noto Sans KR";cursor:pointer;min-height:40px;text-decoration:none;display:inline-flex;align-items:center}
+.samples button:hover{background:var(--navy);color:#fff}
+.samples a{border-color:var(--line);color:var(--mute);font-weight:500}
+.sv{position:fixed;inset:0;z-index:50;background:rgba(10,20,35,.92);display:flex;flex-direction:column}
+.sv[hidden]{display:none}
+.sv header{display:flex;align-items:center;gap:12px;padding:10px 16px;color:#fff}
+.sv header b{flex:1;font-size:16px}
+.sv header button{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:22px;cursor:pointer}
+.sv .pages{flex:1;overflow:auto;padding:0 12px 40px}
+.sv .pages img{display:block;width:100%;max-width:900px;margin:0 auto 12px;border-radius:6px;background:#fff}
 .lvh{font-weight:700;margin:16px 0 8px;font-size:15px;color:var(--navy)}
 .form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}
 @media(max-width:640px){.form{grid-template-columns:1fr}}
@@ -122,16 +136,18 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--navy);bo
   <h2><i>1</i>세트 구성</h2>
   <p class="sub">세트는 그림책 5권 합본 2권과 워크북 10권 합본 1권이 한 묶음입니다. 세트마다 2세트 이상 주문해 주세요.</p>
   <div class="tabs" data-for="set"></div>
+  <div class="samples" data-for="set"></div>
   <div class="grid" id="sets"></div>
 </section>
 
 <section>
-  <h2><i>2</i>합본 1권씩</h2>
-  <p class="sub">그림책 5권 합본과 워크북 10권 합본은 1권씩 고를 수 있습니다. 상품마다 2권 이상 주문해 주세요.</p>
+  <h2><i>2</i>그림책 합본 · 워크북 합본 (1권씩)</h2>
+  <p class="sub">그림책은 5권을 1권으로 묶은 <b>그림책 합본</b>, 워크북은 10권을 1권으로 묶은 <b>워크북 합본</b>입니다. 1권씩 고를 수 있고, 상품마다 2권 이상 주문해 주세요.</p>
   <div class="tabs" data-for="single"></div>
-  <div class="lvh">그림책 5권 합본</div>
+  <div class="samples" data-for="single"></div>
+  <div class="lvh">그림책 합본 (그림책 5권 → 1권)</div>
   <div class="grid" id="pbs"></div>
-  <div class="lvh">워크북 10권 합본</div>
+  <div class="lvh">워크북 합본 (워크북 10권 → 1권)</div>
   <div class="grid" id="wbs"></div>
 </section>
 
@@ -197,6 +213,8 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--navy);bo
   <button class="cta" id="submit" type="button">예약 신청하기</button>
 </div></div>
 
+<div class="sv" id="sv" hidden role="dialog" aria-modal="true" aria-labelledby="sv-title"><header><b id="sv-title"></b><button type="button" id="sv-close" aria-label="닫기">×</button></header><div class="pages" id="sv-pages"></div></div>
+
 <div class="done" id="done" hidden role="dialog" aria-modal="true" aria-labelledby="d-title"><div class="bx">
   <h3 id="d-title">예약 신청이 접수되었습니다</h3>
   <div>주문번호 <span class="no" id="d-no"></span></div>
@@ -247,10 +265,11 @@ function stepper(p){
 function prs(p){
   return `<div class="prs"><div class="p1"><small>1차 예약가</small><b>${won(p.p[0])}원</b></div><div class="p2"><small>2차 가격</small><b>${won(p.p[1])}원</b></div></div><div class="list">정가 ${won(p.list)}원</div>`;
 }
+const KB = {set:'세트', pb:'그림책 합본 · 5권', wb:'워크북 합본 · 10권'};
 function card(p){
   const el = document.createElement('article');
   el.className = 'pc'; el.dataset.code = p.code; if (p.L) el.dataset.lv = p.L;
-  el.innerHTML = `<div class="im"><img loading="lazy" src="${IMG+p.img}" alt="${p.name} 표지"></div>
+  el.innerHTML = `<div class="im">${KB[p.kind]?`<span class="kb ${p.kind}">${KB[p.kind]}</span>`:''}<img loading="lazy" src="${IMG+p.img}" alt="${p.name} 표지"></div>
     <h3>${p.name}</h3><div class="ds">${p.desc}</div>
     ${prs(p)}<div class="mn">${p.min}${p.kind==='set'?'세트':'권'} 이상</div>`;
   el.appendChild(stepper(p));
@@ -280,10 +299,36 @@ function total(){
 function tabs(box, onPick){
   for (let L=1; L<=5; L++){
     const b = document.createElement('button'); b.type='button'; b.dataset.lv=L; b.textContent=`Level ${L}`;
-    b.onclick = () => { box.querySelectorAll('button').forEach(x=>x.classList.toggle('on', x===b)); onPick(L); };
+    b.onclick = () => { box.querySelectorAll('button').forEach(x=>x.classList.toggle('on', x===b)); onPick(L); samples(box.dataset.for, L); };
     box.appendChild(b);
   }
   box.firstChild.click();
+}
+const SAMPLE = {
+  1: {title:'Max Likes Red', book:{id:'L1-01_book', n:26}, wb:{id:'L1-01_workbook', n:16}},
+  2: {title:'Max, Surprise! A New Friend', book:{id:'L2-12_book', n:34}, wb:{id:'L2-12_workbook', n:18}},
+  3: {title:'Max, No! At School', book:{id:'L3-08_book', n:36}, wb:{id:'L3-08_workbook', n:13}},
+  4: {title:'Mia Makes a Friend at School', book:{id:'L4-04_book', n:34}, wb:{id:'L4-04_workbook', n:19}},
+  5: {title:'Farmer Max and the Enormous Turnip', book:{srcs:[0,1,2].map(i=>`../library/bk/L5-01/h${i}.webp`)}, wb:null}
+};
+const pageSrcs = x => x.srcs || Array.from({length:x.n}, (_,i) => `../pages/${x.id}/p-${String(i+1).padStart(2,'0')}.jpg`);
+let svLast = null;
+function openSample(L, kind, btn){
+  const s = SAMPLE[L], x = s[kind];
+  $('sv-title').textContent = `Level ${L} 샘플 · ${s.title} · ${kind==='book'?'그림책':'워크북'}`;
+  $('sv-pages').innerHTML = pageSrcs(x).map((src,i) => `<img src="${src}" alt="${i+1}쪽" loading="${i<2?'eager':'lazy'}">`).join('');
+  $('sv-pages').scrollTop = 0; $('sv').hidden = false; document.body.style.overflow = 'hidden';
+  svLast = btn; $('sv-close').focus();
+}
+function closeSample(){ $('sv').hidden = true; $('sv-pages').innerHTML = ''; document.body.style.overflow = ''; if (svLast) svLast.focus(); }
+function samples(which, L){
+  const box = document.querySelector(`.samples[data-for="${which}"]`); if (!box) return;
+  const s = SAMPLE[L];
+  box.innerHTML = `<b>Level ${L} 샘플</b><span>${s.title}</span>`;
+  ['book','wb'].forEach(k => { if (!s[k]) return;
+    const b = document.createElement('button'); b.type='button'; b.textContent = k==='book' ? '그림책 보기' : '워크북 보기';
+    b.onclick = () => openSample(L, k, b); box.appendChild(b); });
+  box.insertAdjacentHTML('beforeend', '<a href="../library/" target="_blank" rel="noopener">영어 도서관에서 전체 보기 ↗</a>');
 }
 function show(gridIds, L){ gridIds.forEach(id => $(id).querySelectorAll('.pc').forEach(c => c.hidden = +c.dataset.lv !== L)); }
 
@@ -322,6 +367,9 @@ $('same').onchange = e => {
   $('recipient').value = $('director').value; $('recipientPhone').value = $('phone').value;
 };
 $('receipt').onchange = e => { $('biz-wrap').hidden = e.target.value === '필요 없음'; };
+$('sv-close').onclick = closeSample;
+$('sv').addEventListener('click', e => { if (e.target === $('sv')) closeSample(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('sv').hidden) closeSample(); });
 $('d-close').onclick = () => { $('done').hidden = true; location.reload(); };
 
 /* 신청 */
