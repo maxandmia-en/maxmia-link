@@ -71,6 +71,27 @@ h2 i{font-style:normal;background:var(--navy);color:#fff;width:30px;height:30px;
 .tabs button{border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:8px 16px;font:700 14px "Noto Sans KR";cursor:pointer;min-height:42px;color:var(--ink)}
 .tabs button.on{background:var(--navy);border-color:var(--navy);color:#fff}
 .tabs button em{font-style:normal;background:var(--red);color:#fff;border-radius:99px;font-size:11px;padding:1px 7px;margin-left:6px}
+.pc .im,.pc h3{cursor:pointer}
+.pc .more{background:none;border:0;padding:0;color:var(--navy);font:700 13px "Noto Sans KR";text-align:left;cursor:pointer;text-decoration:underline;text-underline-offset:3px;min-height:28px}
+.big .more{background:none;border:0;padding:0;color:var(--navy);font:700 14px "Noto Sans KR";cursor:pointer;text-decoration:underline;margin-bottom:10px;min-height:32px}
+.dt{position:fixed;inset:0;z-index:45;background:rgba(10,20,35,.72);display:flex;align-items:center;justify-content:center;padding:16px}
+.dt[hidden]{display:none}
+.dt .bx{background:#fff;border-radius:18px;max-width:960px;width:100%;max-height:92vh;overflow:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;padding:22px;position:relative}
+@media(max-width:760px){.dt .bx{grid-template-columns:1fr;padding:16px}}
+.dt .ph{border-radius:12px;overflow:hidden;background:#efefef;aspect-ratio:1;align-self:start}.dt .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.dt .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:var(--card);font-size:22px;cursor:pointer;z-index:2}
+.dt h3{margin:6px 0 2px;font-size:23px;line-height:1.3;padding-right:44px}
+.dt .kind{display:inline-block;font-size:12px;font-weight:800;color:#fff;background:var(--navy);border-radius:6px;padding:3px 9px}
+.dt .kind.pb{background:#2f8f5b}.dt .kind.wb{background:#d9822b}
+.dt .lead{color:var(--mute);font-size:14.5px;margin:6px 0 0}
+.dt .prs{margin:14px 0 4px}.dt .prs b{font-size:22px}.dt .prs .p1 b{font-size:25px}
+.dt h4{margin:16px 0 6px;font-size:14.5px}
+.dt ol,.dt ul{margin:0;padding-left:22px;font-size:14px;line-height:1.75}
+.dt ol li span{color:var(--mute);margin-right:6px;font-size:12.5px}
+.dt .grp{font-weight:700;margin-top:8px;font-size:14px}
+.dt .act{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px}
+.dt .act .step{width:200px;flex:none}
+.dt .sbtn{border:1.5px solid var(--navy);background:#fff;color:var(--navy);border-radius:99px;padding:9px 16px;font:700 14px "Noto Sans KR";cursor:pointer;min-height:44px}
 .samples{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:-4px 0 14px;font-size:14px}
 .samples b{margin-right:4px}
 .samples button,.samples a{border:1.5px solid var(--navy);background:#fff;color:var(--navy);border-radius:99px;padding:7px 14px;font:700 14px "Noto Sans KR";cursor:pointer;min-height:40px;text-decoration:none;display:inline-flex;align-items:center}
@@ -216,6 +237,8 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--navy);bo
   <button class="cta" id="submit" type="button">예약 신청하기</button>
 </div></div>
 
+<div class="dt" id="dt" hidden role="dialog" aria-modal="true" aria-labelledby="dt-name"><div class="bx"><button class="x" type="button" id="dt-x" aria-label="닫기">×</button><div class="ph"><img id="dt-img" alt=""></div><div id="dt-body"></div></div></div>
+
 <div class="sv" id="sv" hidden role="dialog" aria-modal="true" aria-labelledby="sv-title"><header><b id="sv-title"></b><button type="button" id="sv-close" aria-label="닫기">×</button></header><div class="pages" id="sv-pages"></div></div>
 
 <div class="done" id="done" hidden role="dialog" aria-modal="true" aria-labelledby="d-title"><div class="bx">
@@ -275,6 +298,9 @@ function card(p){
   el.innerHTML = `<div class="im">${KB[p.kind]?`<span class="kb ${p.kind}">${KB[p.kind]}</span>`:''}<img loading="lazy" src="${IMG+p.img}" alt="${p.name} 표지"></div>
     <h3>${p.name}</h3><div class="ds">${p.desc}</div>
     ${prs(p)}<div class="mn">${p.min}${p.kind==='set'?'세트':'권'} 이상</div>`;
+  const mb = document.createElement('button'); mb.type='button'; mb.className='more'; mb.textContent='상품 설명 보기';
+  mb.onclick = () => openDetail(p, mb); el.appendChild(mb);
+  el.querySelector('.im').onclick = el.querySelector('h3').onclick = () => openDetail(p, mb);
   el.appendChild(stepper(p));
   return el;
 }
@@ -323,7 +349,7 @@ function openSample(L, kind, btn){
   $('sv-pages').scrollTop = 0; $('sv').hidden = false; document.body.style.overflow = 'hidden';
   svLast = btn; $('sv-close').focus();
 }
-function closeSample(){ $('sv').hidden = true; $('sv-pages').innerHTML = ''; document.body.style.overflow = ''; if (svLast) svLast.focus(); }
+function closeSample(){ $('sv').hidden = true; $('sv-pages').innerHTML = ''; if ($('dt').hidden) document.body.style.overflow = ''; if (svLast) svLast.focus(); }
 function samples(which, L){
   const box = document.querySelector(`.samples[data-for="${which}"]`); if (!box) return;
   const s = SAMPLE[L];
@@ -333,6 +359,37 @@ function samples(which, L){
     b.onclick = () => openSample(L, k, b); box.appendChild(b); });
   box.insertAdjacentHTML('beforeend', '<a href="../library/" target="_blank" rel="noopener">영어 도서관에서 전체 보기 ↗</a>');
 }
+const TITLES = {"L1-01": "Max Likes Red", "L1-02": "One, Two, Max!", "L1-03": "Peekaboo, Max!", "L1-04": "Max Can Try!", "L1-05": "Max, Look! A Bug", "L1-06": "Max, Yes! Snack Time", "L1-07": "Max, No! Bath Time", "L1-08": "Max, Hop! Animal Moves", "L1-09": "Max, Love! My Best Friend", "L1-10": "Max, Shh! Baby Is Sleeping", "L1-11": "Max, No! In the Garden", "L1-12": "Let's Do It Together!", "L1-13": "Max, Yes! Can I Play?", "L1-14": "Max, Stop! On the Road", "L1-15": "Max, Bye-Bye! School Day", "L1-16": "Max, Love! A Card for Mom", "L1-17": "Max, Hello! New Neighbor", "L1-18": "Max and the Christmas Star", "L1-19": "Max, Wait! At the Vet", "L1-20": "Max, No! Clean-Up Time", "L2-01": "Max, Surprise! Snow Day", "L2-02": "Max, Help! Up the Tree", "L2-03": "Max, No! At the Zoo", "L2-04": "Max, No! At the Library", "L2-05": "Max, Thank You! The Lost Key", "L2-06": "Max, Sorry! The Torn Book", "L2-07": "Max, Love! Get Well Soon", "L2-08": "Max, You Can Do It!", "L2-09": "Max, Wow! Bubbles and Kites", "L2-10": "Max, Surprise! The Big Box", "L2-11": "Max, Yes! Beach Day", "L2-12": "Max, Surprise! A New Friend", "L2-13": "Max, Please! Share the Toys", "L2-14": "Max, Surprise! Picnic Day", "L2-15": "Mia's Costume Party", "L2-16": "Merry Christmas, Max!", "L2-17": "Max, Please! At the Park", "L2-18": "Max, Thank You! Lost Teddy", "L2-19": "Max, Please! Bedtime", "L2-20": "Max, No!", "L3-01": "Max, Yes! Helping Day", "L3-02": "Max, Sorry! The Missing Cake", "L3-03": "Max and the Slow Snail", "L3-04": "The Broken Bike", "L3-05": "Max, No! Cooking Day", "L3-06": "Max, No! At the Doctor", "L3-07": "Max, Thank You! Grandpa's Garden", "L3-08": "Max, No! At School", "L3-09": "Hana Comes to Play", "L3-10": "Our Class Garden", "L3-11": "Max Helps a Bird", "L3-12": "Max's Christmas Wish", "L3-13": "Max, Please! Dinner Time", "L3-14": "Max, Thank You! Rainy Day", "L3-15": "Max, Thank You! Grandma's Glasses", "L3-16": "Max, Sorry! The Broken Vase", "L3-17": "Max, Sorry! Muddy Paws", "L3-18": "Max, Sorry! Mia Is Sorry Too", "L3-19": "Max, Surprise! Birthday Party", "L3-20": "Max, No! Good Morning", "L4-01": "The Lost Kite", "L4-02": "Grandma's Birthday Cake", "L4-03": "Max and the Big Storm", "L4-04": "Mia Makes a Friend at School", "L4-05": "Max Keeps Running", "L4-06": "Mia and Max Go Camping", "L4-07": "The New Puppy Next Door", "L4-08": "Max Is Brave in the Water", "L4-09": "Max and the Treasure Map", "L4-10": "Max at the Dog Show", "L4-11": "Mia's Lemonade Team", "L4-12": "The Day Max Got Lost", "L4-13": "Happy New Year, Max!", "L4-14": "Max's Bad Day", "L4-15": "Max's Christmas Surprise", "L4-16": "Mia's Lost Tooth", "L4-17": "Mia and Baby Sam", "L4-18": "Max, No! At the Store", "L4-19": "In a Dark, Dark Night", "L4-20": "Trick or Treat! Who Is It?", "L5-01": "Farmer Max and the Enormous Turnip", "L5-02": "Mia and the Magic Cooking Pot", "L5-03": "Mia's First Line", "L5-04": "I Will Be a Good Big Sister", "L5-05": "The Empty Pot", "L5-06": "The Lion's Whisker", "L5-07": "I Will Try Tomorrow", "L5-08": "The Mitten", "L5-09": "The North Wind and the Sun", "L5-10": "Taller Than Leo", "L5-11": "", "L5-12": "", "L5-13": "", "L5-14": "", "L5-15": "", "L5-16": "", "L5-17": "", "L5-18": "", "L5-19": "", "L5-20": ""};
+const bk = (L, a, b) => { if (![...Array(b-a+1)].some((_,k)=>TITLES[`L${L}-${String(a+k).padStart(2,'0')}`])) return `<ul><li>Level ${L} ${a}~${b}권</li></ul>`; const out=[]; for (let i=a; i<=b; i++){ const c=`L${L}-${String(i).padStart(2,'0')}`; out.push(`<li><span>${c}</span>${TITLES[c]||''}</li>`);} return `<ol start="${a}">${out.join('')}</ol>`; };
+function detailHTML(p){
+  const kindName = {one:'그림책 낱권 세트', set:'세트', pb:'그림책 합본', wb:'워크북 합본'}[p.kind];
+  let lead='', body='';
+  if (p.kind==='pb'){ const s=+p.code.slice(-1), a=(s-1)*5+1;
+    lead = `Level ${p.L} 그림책 ${a}~${a+4}권, 5권을 한 권으로 묶은 합본입니다. 책마다 표지와 본문이 그대로 이어지고, 맨 앞에 목차가 있습니다.`;
+    body = `<h4>들어 있는 그림책 (5권)</h4>${bk(p.L,a,a+4)}<h4>규격</h4><ul><li>신국판 152×225mm</li></ul>`; }
+  else if (p.kind==='wb'){ const s=+p.code.slice(-1), a=(s-1)*10+1;
+    lead = `Level ${p.L} 워크북 ${a}~${a+9}권, 10권을 한 권으로 묶은 합본입니다. 그림책 합본과 같은 순서로 이어져 수업에 바로 씁니다.`;
+    body = `<h4>들어 있는 워크북 (10권)</h4>${bk(p.L,a,a+9)}<h4>규격</h4><ul><li>A4</li></ul>`; }
+  else if (p.kind==='set'){ const s=+p.code.slice(-1), a=(s-1)*10+1;
+    lead = `Level ${p.L} ${a}~${a+9}권을 그림책 합본 2권 + 워크북 합본 1권으로 한 번에 받는 묶음입니다. 따로 사는 것보다 저렴합니다.`;
+    body = `<h4>구성 (3권)</h4><div class="grp">그림책 합본 L${p.L}-${s*2-1}</div>${bk(p.L,a,a+4)}<div class="grp">그림책 합본 L${p.L}-${s*2}</div>${bk(p.L,a+5,a+9)}<div class="grp">워크북 합본 L${p.L}-${s} (위 10권의 워크북)</div>`; }
+  else { lead = 'Level 1~5 그림책 낱권 100권을 한 번에 받는 세트입니다. 레벨마다 20권씩, 책 한 권씩 나눠 줄 수 있는 낱권 구성입니다.';
+    body = `<h4>구성</h4><ul>${[1,2,3,4,5].map(L=>`<li>Level ${L} · 20권 (${TITLES[`L${L}-01`]} 외)</li>`).join('')}</ul>`; }
+  return `<span class="kind ${p.kind}">${kindName}</span><h3 id="dt-name">${p.name}</h3><p class="lead">${lead}</p>${prs(p)}
+    <div class="mn">${p.kind==='one'?'1세트부터':p.min+(p.kind==='set'?'세트':'권')+' 이상'} 주문</div>${body}<div class="act" id="dt-act"></div>`;
+}
+let dtLast=null;
+function openDetail(p, from){
+  $('dt-img').src = IMG+p.img; $('dt-img').alt = p.name+' 사진';
+  $('dt-body').innerHTML = detailHTML(p);
+  const act = $('dt-act'); const st = stepper(p); act.appendChild(st);
+  st.dataset.code = p.code; st.querySelector('output').textContent = qty[p.code];
+  const L = p.L || 1, S = SAMPLE[L];
+  ['book','wb'].forEach(k => { if (!S[k]) return; const b=document.createElement('button'); b.type='button'; b.className='sbtn';
+    b.textContent = `Level ${L} 샘플 ${k==='book'?'그림책':'워크북'}`; b.onclick = () => openSample(L,k,b); act.appendChild(b); });
+  $('dt').hidden = false; document.body.style.overflow='hidden'; dtLast = from; $('dt-x').focus();
+}
+function closeDetail(){ $('dt').hidden = true; $('dt-body').innerHTML=''; document.body.style.overflow=''; if (dtLast) dtLast.focus(); }
 function show(gridIds, L){ gridIds.forEach(id => $(id).querySelectorAll('.pc').forEach(c => c.hidden = +c.dataset.lv !== L)); }
 
 /* 그리기 */
@@ -341,6 +398,7 @@ const big = document.createElement('div'); big.className='big'; big.dataset.code
 big.innerHTML = `<div class="im"><img src="${IMG+one.img}" alt="그림책 100권 세트"></div>
   <div><h3>${one.name}</h3>${prs(one)}
   <ul><li>${one.desc}</li><li>1세트부터 주문할 수 있습니다.</li></ul></div>`;
+{ const mb = document.createElement('button'); mb.type='button'; mb.className='more'; mb.textContent='상품 설명 보기'; mb.onclick = () => openDetail(one, mb); big.lastElementChild.appendChild(mb); big.querySelector('.im').style.cursor='pointer'; big.querySelector('.im').onclick = () => openDetail(one, mb); }
 big.lastElementChild.appendChild(stepper(one));
 $('one100').appendChild(big);
 P.filter(p=>p.kind==='set').forEach(p => $('sets').appendChild(card(p)));
@@ -371,8 +429,11 @@ $('same').onchange = e => {
 };
 $('receipt').onchange = e => { $('biz-wrap').hidden = e.target.value === '필요 없음'; };
 $('sv-close').onclick = closeSample;
+$('dt-x').onclick = closeDetail;
+$('dt').addEventListener('click', e => { if (e.target === $('dt')) closeDetail(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !e.defaultPrevented && $('sv').hidden && !$('dt').hidden) closeDetail(); });
 $('sv').addEventListener('click', e => { if (e.target === $('sv')) closeSample(); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('sv').hidden) closeSample(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('sv').hidden) { e.preventDefault(); closeSample(); } });
 $('d-close').onclick = () => { $('done').hidden = true; location.reload(); };
 
 /* 신청 */
