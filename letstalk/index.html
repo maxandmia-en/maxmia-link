@@ -1,7 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko"><head><meta charset="utf-8">
-<meta name="robots" content="noai, noimageai">
-<meta name="copyright" content="© 2026 마이스텝 MYSTEP. 맥스(Max)·미아(Mia) 캐릭터는 마이스텝이 출원한 상표입니다(제16류 출원공고). AI 학습·AI 이미지 생성에 사용 금지."><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex"><title>Let's Talk 수업 보드</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Andika:wght@700&family=Gowun+Dodum&family=Noto+Sans+KR:wght@500;700&display=swap" rel="stylesheet">
@@ -79,6 +77,11 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--or);outline-of
 .bub[data-r]{cursor:pointer}.big.tap{cursor:pointer}
 .wait{font:600 clamp(40px,6vw,72px)/1 Fredoka;color:var(--or);text-align:center;min-height:1em}
 .hint{text-align:center;color:var(--soft);font-size:15px;margin-top:6px}
+.pick{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:clamp(220px,40vh,460px)}.pick .big{max-height:33vh;width:auto}
+.pick .back{width:clamp(200px,30vh,330px);aspect-ratio:3/4;border-radius:28px;background:var(--teal);color:#fff;display:grid;place-items:center;font:700 clamp(90px,14vh,150px) Fredoka;box-shadow:0 8px 0 rgba(31,58,95,.18);animation:wob .45s ease-in-out}
+.pick .pop{animation:pop .35s ease-out}
+@keyframes wob{0%,100%{transform:rotate(0)}25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
+@keyframes pop{0%{transform:scale(.6) rotateY(90deg);opacity:0}100%{transform:none;opacity:1}}
 @media(max-width:700px){.talk{grid-template-columns:1fr}.talk .r{align-items:flex-start}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.dice{grid-template-columns:1fr}.lsel{margin-left:0}}
 @media(prefers-reduced-motion:reduce){.die.roll{animation:none}.card .in{transition:none}}
 </style></head><body>
@@ -88,8 +91,8 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--or);outline-of
 <main class="stage" id="stage"><p>불러오는 중…</p></main>
 <script>
 {
-const TABS=[["talk","듣고 말하기"],["cards","카드 뒤집기"],["dice","주사위 게임"],["you","Your Turn"],["spin","랜덤 뽑기"]];
-let L=[],cur=0,tab="talk",st={},au=new Audio(),stopAt=0,auto=0,T=[],talkGo=null,talkStep=null;
+const TABS=[["cards","카드 뒤집기"],["talk","듣고 말하기"],["dice","주사위 게임"],["you","Your Turn"],["spin","랜덤 뽑기"]];
+let L=[],cur=0,tab="cards",st={},au=new Audio(),stopAt=0,auto=0,T=[],talkGo=null,talkStep=null;
 const clr=()=>{T.forEach(clearTimeout);T=[]};const later=(f,ms)=>T.push(setTimeout(f,ms));
 function runAuto(){const l=L[cur],i=st.i||0,it=l.items[i];st.show=0;st.w=0;render();play(it.qa);
   const q=(it.qa[1]-it.qa[0])*1000+400;let c=3;
@@ -150,18 +153,20 @@ function render(){head();const l=L[cur],S=$("stage");
     <div class="bub a ${st.show?"":"hide"}">${esc(y.t)}<span class="ko">${esc(y.ko)}</span></div><button class="btn" id="ya">${y.quiz?"정답 보기":"칭찬 듣기"}</button></div></div>`;
     $("yq").onclick=()=>{play(y.qa);const w=(y.qa[1]-y.qa[0])*1000+300;let c=3;setTimeout(function tick(){st.c=c;render();if(c-->0)setTimeout(tick,1000);else{st.c=0;st.show=1;render();play(y.aa)}},w)};
     $("ya").onclick=()=>{st.show=1;render();play(y.aa)}}
-  if(tab==="spin"){const it=l.items[st.k||0];
-    S.innerHTML=`<img class="big" id="sp" src="${IM(it.img)}" alt=""><div class="blank" id="sl">${st.done?esc(lab(l,it)):"?"}</div>
-    <div class="ctl"><button class="btn or" id="go">🎯 뽑기</button><button class="btn" id="sq" ${st.done?"":"disabled"}>▶ 질문</button><button class="btn alt" id="sa" ${st.done?"":"disabled"}>▶ 대답</button></div>
-    ${st.done&&st.ans?`<div class="ctl"><div class="bub a">${esc(it.t)}<span class="ko">${esc(it.ko)}</span></div></div>`:""}`;
-    $("go").onclick=()=>{st.done=0;st.ans=0;let d=60,k=0;const step=()=>{k=(k+1+Math.floor(Math.random()*3))%l.items.length;$("sp").src=IM(l.items[k].img);d*=1.18;if(d<420)setTimeout(step,d);else{st.k=k;st.done=1;render();play(l.items[k].qa)}};$("sl").textContent="…";step()};
-    $("sq").onclick=()=>play(it.qa);$("sa").onclick=()=>{st.ans=1;render();play(it.aa)}}
+  if(tab==="spin"){const has=st.k!=null,it=has?l.items[st.k]:null;st.used=st.used||[];
+    S.innerHTML=`<div class="pick ${has?"on":""}">${has?`<img class="big pop" src="${IM(it.img)}" alt=""><div class="blank">${esc(lab(l,it))}</div>`:`<div class="back">?</div>`}</div>
+    <div class="hint" style="font-size:18px;margin:10px 0">선생님이 질문하거나, 뽑은 학생이 친구에게 질문하고 대답해요</div>
+    <div class="ctl"><button class="btn or" id="go">🎯 ${has?"다시 뽑기":"뽑기"}</button>${has?`<button class="btn alt" id="sa">${st.ans?"대답 숨기기":"모범 대답 보기"}</button>`:""}<span class="hint" style="margin:0">${st.used.length}/${l.items.length}장 뽑음</span></div>
+    ${has&&st.ans?`<div class="ctl"><div class="bub a">${esc(it.t)}<span class="ko">${esc(it.ko)}</span></div></div>`:""}`;
+    $("go").onclick=()=>{au.pause();if(st.used.length>=l.items.length)st.used=[];const left=l.items.map((_,i)=>i).filter(i=>!st.used.includes(i));
+      const k=left[Math.floor(Math.random()*left.length)];st.used.push(k);st.k=null;st.ans=0;render();setTimeout(()=>{st.k=k;render()},450)};
+    if(has)$("sa").onclick=()=>{st.ans=!st.ans;render();if(st.ans)play(it.aa)}}
 }
 document.addEventListener("click",e=>{const b=e.target.closest("[data-l],[data-t]");if(!b)return;au.pause();clr();auto=0;
   if(b.dataset.l){cur=+b.dataset.l;st={}}else{tab=b.dataset.t;st={}}try{localStorage.lt=JSON.stringify([cur,tab])}catch(_){}render()});
 document.addEventListener("keydown",e=>{if(tab!=="talk"||e.target.closest("input,textarea"))return;
   if(e.key===" "||e.key==="Enter"){e.preventDefault();auto=0;talkStep&&talkStep()}
   if(e.key==="ArrowRight"){auto=0;clr();talkGo&&talkGo((st.i||0)+1)}if(e.key==="ArrowLeft"){auto=0;clr();talkGo&&talkGo((st.i||0)-1)}});
-fetch("lessons.json").then(r=>r.json()).then(d=>{L=d;try{const s=JSON.parse(localStorage.lt||"null");if(s){cur=s[0]||0;tab=s[1]||"talk"}}catch(_){}render()}).catch(()=>{$("stage").textContent="자료를 불러오지 못했어요. 새로고침해 주세요."});
+fetch("lessons.json").then(r=>r.json()).then(d=>{L=d;try{const s=JSON.parse(localStorage.lt||"null");if(s){cur=s[0]||0;tab=s[1]||"cards"}}catch(_){}render()}).catch(()=>{$("stage").textContent="자료를 불러오지 못했어요. 새로고침해 주세요."});
 }
 </script></body></html>
