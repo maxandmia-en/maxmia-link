@@ -31,6 +31,12 @@ section{margin-top:34px}
 h2{font:600 24px Fredoka,"Noto Sans KR";margin:0 0 4px;display:flex;align-items:center;gap:10px}
 h2 i{font-style:normal;background:var(--navy);color:#fff;width:30px;height:30px;border-radius:50%;display:inline-grid;place-items:center;font:600 16px Fredoka}
 .sub{margin:0 0 14px;color:var(--mute);font-size:14px}
+.save{margin:0 0 14px;padding:12px 14px;border:2px solid #e8590c;border-radius:12px;background:#fff4e6;color:#7a2e00;font-size:14px;line-height:1.55}
+.save strong{display:block;font-size:16px;color:#d9480f;margin-bottom:4px}
+.save table{border-collapse:collapse;margin-top:6px;font-size:13px}
+.save td,.save th{padding:3px 10px 3px 0;text-align:left}
+.save .x{text-decoration:line-through;color:#868e96}
+.svb{font-size:12px;font-weight:700;color:#d9480f;background:#fff4e6;border-radius:6px;padding:3px 6px;align-self:flex-start}
 .note{background:#fff8dc;border:1px solid #f1df9a;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.6;margin:10px 0 0}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:18px 14px}
 @media(max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px}}
@@ -197,6 +203,11 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--navy);bo
 <section>
   <h2><i>1</i>세트 구성</h2>
   <p class="sub">세트는 그림책 5권 합본 2권과 워크북 10권 합본 1권이 한 묶음입니다. 세트마다 2세트 이상 주문해 주세요.</p>
+  <div class="save"><strong>그림책·워크북을 따로 사는 것보다 세트가 훨씬 저렴합니다</strong>
+    같은 3권(그림책 합본 2권 + 워크북 합본 1권)을 1권씩 따로 사면 1차 21,000원, 세트로 사면 15,000원입니다.
+    <table><tr><th></th><th>따로 3권</th><th>세트</th><th>아끼는 금액</th></tr>
+    <tr><td>1차</td><td class="x">21,000원</td><td><b>15,000원</b></td><td><b>6,000원 (약 29%)</b></td></tr>
+    <tr><td>2차</td><td class="x">22,500원</td><td><b>16,000원</b></td><td><b>6,500원 (약 29%)</b></td></tr></table></div>
   <div id="sets"></div>
 </section>
 
@@ -208,7 +219,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--navy);bo
 
 <section>
   <h2><i>3</i>그림책 낱권 구매</h2>
-  <p class="sub">그림책 낱권은 100권 세트로만 판매합니다.</p>
+  <p class="sub">Level 1~5 레벨마다 20권씩, 총 100권의 원서입니다. 그림책 낱권은 100권 세트로만 판매합니다.</p>
   <div id="one100"></div>
 </section>
 
@@ -299,7 +310,7 @@ const CONFIG = {
 
 const IMG = '../shop/m/';
 const P = [];
-P.push({code:'ONE100', kind:'one', name:'그림책 낱권 100권 세트', desc:'Level 1~5 그림책 낱권 100권', img:'MM-ONE100.jpg', p:[219000,249000,299000], list:345000, min:1});
+P.push({code:'ONE100', kind:'one', name:'그림책 낱권 100권 세트', desc:'Level 1 20권 · Level 2 20권 · Level 3 20권 · Level 4 20권 · Level 5 20권, 총 100권의 원서', img:'MM-ONE100.jpg', p:[219000,249000,299000], list:345000, min:1});
 for (let L=1; L<=5; L++) for (const s of [1,2]) {
   const a = s===1 ? [1,2] : [3,4];
   P.push({code:`SET-L${L}-${s}`, kind:'set', L, name:`L${L} 세트 ${s}`, desc:`그림책 합본 L${L}-${a[0]}·L${L}-${a[1]} + 워크북 합본 L${L}-${s}`, img:`MM-SET-L${L}-${s}.jpg`, p:[15000,16000,17000], list:30000, min:2});
@@ -335,7 +346,7 @@ function card(p){
   el.className = 'pc'; el.dataset.code = p.code; if (p.L) el.dataset.lv = p.L;
   el.innerHTML = `<div class="im">${KB[p.kind]?`<span class="kb ${p.kind}">${KB[p.kind]}</span>`:''}<img loading="lazy" src="${IMG+p.img}" alt="${p.name} 표지"></div>
     <h3>${p.name}</h3><div class="ds">${p.desc}</div>
-    ${prs(p)}<div class="mn">${p.min}${p.kind==='set'?'세트':'권'} 이상</div>`;
+    ${prs(p)}${p.kind==='set'?'<div class="svb">따로 사면 21,000원 → 세트 15,000원 (6,000원 절약)</div>':''}<div class="mn">${p.min}${p.kind==='set'?'세트':'권'} 이상</div>`;
   const mb = document.createElement('button'); mb.type='button'; mb.className='more'; mb.textContent='상품 설명 보기';
   mb.onclick = () => openDetail(p, mb); el.appendChild(mb);
   el.querySelector('.im').onclick = el.querySelector('h3').onclick = () => openDetail(p, mb);
@@ -456,11 +467,11 @@ function detailHTML(p){
     body = `<h4>들어 있는 그림책 (5권)</h4>${bk(p.L,a,a+4)}<h4>규격</h4><ul><li>152×225mm</li></ul>`; }
   else if (p.kind==='wb'){ const s=+p.code.slice(-1), a=(s-1)*10+1;
     lead = `Level ${p.L} 워크북 ${a}~${a+9}권, 10권을 한 권으로 묶은 합본입니다. 그림책 합본과 같은 순서로 이어져 수업에 바로 씁니다.`;
-    body = `<h4>들어 있는 워크북 (10권)</h4>${bk(p.L,a,a+9)}<h4>규격</h4><ul><li>A4</li></ul>`; }
+    body = `<h4>들어 있는 워크북 (10권)</h4>${bk(p.L,a,a+9)}<h4>규격</h4><ul><li>200×280mm</li></ul>`; }
   else if (p.kind==='set'){ const s=+p.code.slice(-1), a=(s-1)*10+1;
-    lead = `Level ${p.L} ${a}~${a+9}권을 그림책 합본 2권 + 워크북 합본 1권으로 한 번에 받는 묶음입니다. 따로 사는 것보다 저렴합니다.`;
+    lead = `Level ${p.L} ${a}~${a+9}권을 그림책 합본 2권 + 워크북 합본 1권으로 한 번에 받는 묶음입니다. 따로 사면 1차 21,000원인 3권을 세트로 15,000원에 받아 6,000원을 아낍니다.`;
     body = `<h4>구성 (3권)</h4><div class="grp">그림책 합본 L${p.L}-${s*2-1}</div>${bk(p.L,a,a+4)}<div class="grp">그림책 합본 L${p.L}-${s*2}</div>${bk(p.L,a+5,a+9)}<div class="grp">워크북 합본 L${p.L}-${s} (위 10권의 워크북)</div>`; }
-  else { lead = 'Level 1~5 그림책 낱권 100권을 한 번에 받는 세트입니다. 레벨마다 20권씩, 책 한 권씩 나눠 줄 수 있는 낱권 구성입니다.';
+  else { lead = 'Level 1 20권, Level 2 20권, Level 3 20권, Level 4 20권, Level 5 20권, 총 100권의 원서를 한 번에 받는 세트입니다. 책 한 권씩 나눠 줄 수 있는 낱권 구성입니다.';
     body = `<h4>구성</h4><ul>${[1,2,3,4,5].map(L=>`<li>Level ${L} · 20권 (${TITLES[`L${L}-01`]} 외)</li>`).join('')}</ul>`; }
   return `<span class="kind ${p.kind}">${kindName}</span><h3 id="dt-name">${p.name}</h3><p class="lead">${lead}</p>${prs(p)}
     <div class="mn">${p.kind==='one'?'1세트부터':p.min+(p.kind==='set'?'세트':'권')+' 이상'} 주문</div>${body}<div class="act" id="dt-act"></div>`;
