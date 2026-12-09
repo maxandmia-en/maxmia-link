@@ -82,6 +82,7 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--or);outline-of
 .pick .pop{animation:pop .35s ease-out}
 @keyframes wob{0%,100%{transform:rotate(0)}25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
 @keyframes pop{0%{transform:scale(.6) rotateY(90deg);opacity:0}100%{transform:none;opacity:1}}
+.blank:empty,.p6 div:empty,.fr b:empty{display:none}
 @media(max-width:700px){.talk{grid-template-columns:1fr}.talk .r{align-items:flex-start}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.dice{grid-template-columns:1fr}.lsel{margin-left:0}}
 @media(prefers-reduced-motion:reduce){.die.roll{animation:none}.card .in{transition:none}}
 </style></head><body>
@@ -107,6 +108,7 @@ function play(seg){if(!seg)return;const src="au/L"+L[cur].n+".mp3";if(!au.src.en
   const go=()=>{au.currentTime=seg[0];stopAt=seg[1];au.play().catch(()=>{})};if(au.readyState>=1)go();else au.addEventListener("loadedmetadata",go,{once:true})}
 const DOT={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
 const die=n=>[...Array(9)].map((_,k)=>DOT[n].includes(k)?"<i></i>":"<span></span>").join("");
+function nm(L,it){return L.n===2?lab(L,it):""}
 function lab(L,it){let t=it.t.replace(/[.!]$/,"");if(L.n===12)return it.q.replace(/^Is it an? /,"").replace("?","");
   for(const p of[/^I'm /,/^My name is /,/^It's an? /,/^It's the /,/^It's /,/^They're /,/^I like /,/^I see (an?|the) /,/^I have an? /,/^I can /,/^He is /,/^There (is|are) /,/ is in the box$/,/^An? /])t=t.replace(p,"");return t}
 function head(){const l=L[cur];$("h1").textContent="Lesson "+l.n+"  "+l.q;$("hko").textContent=l.qko;
@@ -130,7 +132,7 @@ function render(){head();const l=L[cur],S=$("stage");
     $("auto").onclick=()=>{auto=!auto;clr();if(auto)runAuto();else render()};
     talkGo=go;talkStep=step}
   if(tab==="cards"){st.f=st.f||[];
-    S.innerHTML=`<div class="grid">${l.items.map((it,k)=>`<button class="card ${st.f[k]?"f":""}" data-c="${k}"><div class="in"><div class="fr"><img src="${IM(it.img)}" alt=""><b>${esc(lab(l,it))}</b></div><div class="bk">${esc(it.t)}<small>${esc(it.ko)}</small></div></div></button>`).join("")}</div>
+    S.innerHTML=`<div class="grid">${l.items.map((it,k)=>`<button class="card ${st.f[k]?"f":""}" data-c="${k}"><div class="in"><div class="fr"><img src="${IM(it.img)}" alt=""><b>${esc(nm(l,it))}</b></div><div class="bk">${esc(it.t)}<small>${esc(it.ko)}</small></div></div></button>`).join("")}</div>
     <div class="ctl"><button class="btn alt" id="rs">모두 뒤집기</button></div>`;
     S.querySelectorAll(".card").forEach(b=>b.onclick=()=>{const k=+b.dataset.c;st.f[k]=!st.f[k];b.classList.toggle("f");if(st.f[k])play(l.items[k].aa)});
     $("rs").onclick=()=>{st.f=[];render()}}
@@ -139,7 +141,7 @@ function render(){head();const l=L[cur],S=$("stage");
     S.innerHTML=`<div class="dice"><div><div class="die ${st.rolling?"roll":""}" id="die">${die(st.v||6)}</div><div class="msg" id="msg">${esc(st.msg||"주사위를 굴려 나온 그림으로 대답해요!")}</div>
     <div class="ctl"><button class="btn or" id="roll" ${st.rolling||st.win?"disabled":""}>🎲 굴리기</button><button class="btn" id="okb" ${st.pend?"":"disabled"}>✔ 맞게 말했어요</button><button class="btn alt" id="pass">다음 팀</button></div>
     ${team(0,"🙋 1팀")}${team(1,"🙋 2팀")}</div>
-    <div class="pick6">${P.map((p,k)=>`<div class="p6 ${st.v===k+1&&!st.rolling?"hit":""}"><em>${k+1}</em><img src="${IM(l.items[p].img)}" alt=""><div>${esc(lab(l,l.items[p]))}</div></div>`).join("")}</div></div>
+    <div class="pick6">${P.map((p,k)=>`<div class="p6 ${st.v===k+1&&!st.rolling?"hit":""}"><em>${k+1}</em><img src="${IM(l.items[p].img)}" alt=""><div>${esc(nm(l,l.items[p]))}</div></div>`).join("")}</div></div>
     ${st.win?`<div class="win">🎉 ${st.win} 승리! 🎉<button class="btn or" id="again">다시 하기</button></div>`:""}`;
     $("roll").onclick=()=>{st.rolling=1;st.pend=0;st.msg="데구르르…";render();let k=0;const t=setInterval(()=>{const d=$("die");if(d)d.innerHTML=die(1+Math.floor(Math.random()*6));if(++k>9){clearInterval(t);st.rolling=0;st.v=1+Math.floor(Math.random()*6);
       const it=l.items[P[st.v-1]];if(st.t[st.turn].includes(st.v)){st.msg=`${st.v}번은 이미 채웠어요. 한 번 쉬어요!`;st.pend=0}else{st.msg=`${st.v}번! ${l.n===12?"Is it a "+lab(l,it)+"?":l.q} 대답해 봐요.`;st.pend=1;play(it.qa)}render()}},110)};
@@ -154,7 +156,7 @@ function render(){head();const l=L[cur],S=$("stage");
     $("yq").onclick=()=>{play(y.qa);const w=(y.qa[1]-y.qa[0])*1000+300;let c=3;setTimeout(function tick(){st.c=c;render();if(c-->0)setTimeout(tick,1000);else{st.c=0;st.show=1;render();play(y.aa)}},w)};
     $("ya").onclick=()=>{st.show=1;render();play(y.aa)}}
   if(tab==="spin"){const has=st.k!=null,it=has?l.items[st.k]:null;st.used=st.used||[];
-    S.innerHTML=`<div class="pick ${has?"on":""}">${has?`<img class="big pop" src="${IM(it.img)}" alt=""><div class="blank">${esc(lab(l,it))}</div>`:`<div class="back">?</div>`}</div>
+    S.innerHTML=`<div class="pick ${has?"on":""}">${has?`<img class="big pop" src="${IM(it.img)}" alt=""><div class="blank">${esc(nm(l,it))}</div>`:`<div class="back">?</div>`}</div>
     <div class="hint" style="font-size:18px;margin:10px 0">선생님이 질문하거나, 뽑은 학생이 친구에게 질문하고 대답해요</div>
     <div class="ctl"><button class="btn or" id="go">🎯 ${has?"다시 뽑기":"뽑기"}</button>${has?`<button class="btn alt" id="sa">${st.ans?"대답 숨기기":"모범 대답 보기"}</button>`:""}<span class="hint" style="margin:0">${st.used.length}/${l.items.length}장 뽑음</span></div>
     ${has&&st.ans?`<div class="ctl"><div class="bub a">${esc(it.t)}<span class="ko">${esc(it.ko)}</span></div></div>`:""}`;
