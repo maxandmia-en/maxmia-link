@@ -31,10 +31,13 @@ section{margin-top:34px}
 h2{font:600 24px Fredoka,"Noto Sans KR";margin:0 0 4px;display:flex;align-items:center;gap:10px}
 h2 i{font-style:normal;background:var(--navy);color:#fff;width:30px;height:30px;border-radius:50%;display:inline-grid;place-items:center;font:600 16px Fredoka}
 .sub{margin:0 0 14px;color:var(--mute);font-size:14px}
+.soont{font-size:12px;font-weight:800;color:#fff;background:#adb5bd;border-radius:6px;padding:2px 8px;margin-left:6px;vertical-align:middle}
 .save1{margin:0 0 14px;color:#d9480f;font-size:14px}
 .note{background:#fff8dc;border:1px solid #f1df9a;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.6;margin:10px 0 0}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:18px 14px}
 @media(max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px}}
+.soonb{text-align:center;font-weight:800;font-size:14px;color:#868e96;background:#f1f3f5;border-radius:10px;padding:10px}
+.pc.soon .im img{opacity:.55}.pc.soon .prs{opacity:.6}
 .pc{border:1px solid var(--line);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:6px;background:#fff}
 .pc[hidden]{display:none}
 .pc.has{border-color:var(--red);box-shadow:0 0 0 1px var(--red)}
@@ -183,7 +186,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--navy);bo
 <header class="top"><div class="in">
   <a class="home" href="../">← MYSTEP 홈페이지</a>
   <h1>맥스앤미아 <b>1차 사전 예약</b></h1>
-  <div>원장님 교재 예약 신청서입니다. 신청 후 안내 계좌로 입금해 주시면, 입금이 확인된 순서로 주문이 확정됩니다.</div>
+  <div>지금은 <b>워크북 합본</b>만 주문할 수 있습니다. 그림책 합본·세트는 출시 예정입니다.</div>
   <div class="facts">
     <span>예약 마감 <b id="f-deadline"></b></span>
     <span>발송 예정 <b id="f-ship"></b></span>
@@ -197,25 +200,25 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--navy);bo
 
 <section>
   <h2><i>1</i>워크북 합본 (1권씩)</h2>
-  <p class="sub">워크북 10권을 1권으로 묶은 <b>워크북 합본</b>입니다. 상품마다 2권 이상 주문해 주세요.</p>
+  <p class="sub">워크북 10권을 1권으로 묶은 합본입니다. 상품마다 2권 이상 주문해 주세요.</p>
   <div id="wbs"></div>
 </section>
 
 <section>
-  <h2><i>2</i>그림책 합본 (1권씩)</h2>
-  <p class="sub">그림책 5권을 1권으로 묶은 <b>그림책 합본</b>입니다. 상품마다 2권 이상 주문해 주세요.</p>
+  <h2><i>2</i>그림책 합본 (1권씩) <small class="soont">출시 예정</small></h2>
+  <p class="sub">그림책 5권을 1권으로 묶은 합본입니다. 곧 주문을 받습니다.</p>
   <div id="pbs"></div>
 </section>
 
 <section>
-  <h2><i>3</i>세트 구성</h2>
-  <p class="sub">세트는 그림책 5권 합본 2권과 워크북 10권 합본 1권이 한 묶음입니다. 세트마다 2세트 이상 주문해 주세요.</p>
+  <h2><i>3</i>세트 구성 <small class="soont">출시 예정</small></h2>
+  <p class="sub">그림책 합본 2권 + 워크북 합본 1권 묶음입니다. 그림책 합본과 함께 출시됩니다.</p>
   <p class="save1">그림책·워크북을 따로 사는 것보다 <b>세트가 더 저렴합니다</b> (1차 기준 3권에 6,000원 절약).</p>
   <div id="sets"></div>
 </section>
 
 <section>
-  <h2><i>4</i>그림책 낱권 구매</h2>
+  <h2><i>4</i>그림책 낱권 구매 <small class="soont">출시 예정</small></h2>
   <p class="sub">Level 1~5 레벨마다 20권씩, 총 100권의 원서입니다. 그림책 낱권은 100권 세트로만 판매합니다.</p>
   <div id="one100"></div>
 </section>
@@ -323,7 +326,9 @@ const price = p => p.p[CONFIG.round-1];
 const $ = id => document.getElementById(id);
 
 let toastT; function flash(msg){ let t = document.querySelector('.toast'); if (!t){ t = document.createElement('div'); t.className='toast'; t.setAttribute('role','status'); document.body.appendChild(t); } t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 3200); }
+const SOON = {pb:1, set:1, one:1}; // 출시 예정: 주문 불가
 function stepper(p){
+  if (SOON[p.kind]) { const d = document.createElement('div'); d.className='soonb'; d.textContent='출시 예정'; return d; }
   const d = document.createElement('div'); d.className='step';
   d.innerHTML = `<button type="button" aria-label="${p.name} 빼기">−</button><input type="number" inputmode="numeric" min="0" max="500" step="1" value="0" aria-label="${p.name} 수량"><button type="button" aria-label="${p.name} 더하기">+</button>`;
   const [minus, inp, plus] = d.children;
@@ -340,7 +345,7 @@ function prs(p){
 const KB = {set:'세트', pb:'그림책 합본 · 5권', wb:'워크북 합본 · 10권'};
 function card(p){
   const el = document.createElement('article');
-  el.className = 'pc'; el.dataset.code = p.code; if (p.L) el.dataset.lv = p.L;
+  el.className = 'pc' + (SOON[p.kind] ? ' soon' : ''); el.dataset.code = p.code; if (p.L) el.dataset.lv = p.L;
   el.innerHTML = `<div class="im">${KB[p.kind]?`<span class="kb ${p.kind}">${KB[p.kind]}</span>`:''}<img loading="lazy" src="${IMG+p.img}" alt="${p.name} 표지"></div>
     <h3>${p.name}</h3><div class="ds">${p.desc}</div>
     ${prs(p)}<div class="mn">${p.min}${p.kind==='set'?'세트':'권'} 이상</div>`;
@@ -478,7 +483,7 @@ function openDetail(p, from){
   $('dt-img').src = IMG+p.img; $('dt-img').alt = p.name+' 사진';
   $('dt-body').innerHTML = detailHTML(p);
   const act = $('dt-act'); const st = stepper(p); act.appendChild(st);
-  st.dataset.code = p.code; st.querySelector('input').value = qty[p.code];
+  st.dataset.code = p.code; if (st.querySelector('input')) st.querySelector('input').value = qty[p.code];
   const L = p.L || 1, S = SAMPLE[L];
   const row = document.createElement('div'); row.className='srow';
   ['book','wb'].forEach(k => { if (!S[k]) return; const b=document.createElement('button'); b.type='button'; b.className='sbtn';
