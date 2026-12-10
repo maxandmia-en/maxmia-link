@@ -44,7 +44,9 @@ h2 i{font-style:normal;background:var(--navy);color:#fff;width:30px;height:30px;
 .pc .im{aspect-ratio:1;border-radius:10px;overflow:hidden;background:#efefef}
 .pc .im{position:relative}.pc .im img{width:100%;height:100%;object-fit:cover;display:block}
 .pc .kb{position:absolute;left:8px;top:8px;font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:6px;color:#fff;background:var(--navy)}
-.pc .kb.pb{background:#2f8f5b}.pc .kb.wb{background:#d9822b}
+.pc .kb.pb{background:#2f8f5b}.pc .kb.wb{background:#d9822b}.pc .kb.an{background:#c0392b}
+.top .gift{margin-top:10px;display:inline-block;background:#fff4d6;color:#7a4b00;border:1.5px solid #f0c24b;border-radius:10px;padding:8px 12px;font-size:15px}
+#ans .grid{grid-template-columns:repeat(auto-fill,minmax(220px,280px))}
 .pc h3{font-size:14.5px;line-height:1.35;margin:4px 0 0;font-weight:700}
 .pc .ds{font-size:12.5px;color:var(--mute);line-height:1.45}
 .prs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:4px 0 2px}
@@ -186,7 +188,8 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--navy);bo
 <header class="top"><div class="in">
   <a class="home" href="../">← MYSTEP 홈페이지</a>
   <h1>맥스앤미아 <b>1차 사전 예약</b></h1>
-  <div>지금은 <b>워크북 합본</b>만 주문할 수 있습니다. 그림책 합본·세트는 출시 예정입니다.</div>
+  <div>지금은 <b>워크북 합본</b>과 <b>알파벳 노트</b>를 주문할 수 있습니다. 그림책 합본·세트는 출시 예정입니다.</div>
+  <div class="gift">🎁 <b>선착순 10분</b>께 알파벳 노트 10권을 드립니다. (주문 순서대로, 상품 종류 상관없이)</div>
   <div class="facts">
     <span>예약 마감 <b id="f-deadline"></b></span>
     <span>발송 예정 <b id="f-ship"></b></span>
@@ -205,26 +208,33 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--navy);bo
 </section>
 
 <section>
-  <h2><i>2</i>그림책 합본 (1권씩) <small class="soont">출시 예정</small></h2>
+  <h2><i>2</i>알파벳 노트 (10권 묶음)</h2>
+  <p class="sub">MYSTEP Phonics 1 알파벳 쓰기 노트입니다. 10권 묶음 단위로만 주문할 수 있습니다.</p>
+  <p class="save1">선착순 10분께는 알파벳 노트 10권을 <b>무료로</b> 함께 보내드립니다.</p>
+  <div id="ans"></div>
+</section>
+
+<section>
+  <h2><i>3</i>그림책 합본 (1권씩) <small class="soont">출시 예정</small></h2>
   <p class="sub">그림책 5권을 1권으로 묶은 합본입니다. 곧 주문을 받습니다.</p>
   <div id="pbs"></div>
 </section>
 
 <section>
-  <h2><i>3</i>세트 구성 <small class="soont">출시 예정</small></h2>
+  <h2><i>4</i>세트 구성 <small class="soont">출시 예정</small></h2>
   <p class="sub">그림책 합본 2권 + 워크북 합본 1권 묶음입니다. 그림책 합본과 함께 출시됩니다.</p>
   <p class="save1">그림책·워크북을 따로 사는 것보다 <b>세트가 더 저렴합니다</b> (1차 기준 3권에 6,000원 절약).</p>
   <div id="sets"></div>
 </section>
 
 <section>
-  <h2><i>4</i>그림책 낱권 구매 <small class="soont">출시 예정</small></h2>
+  <h2><i>5</i>그림책 낱권 구매 <small class="soont">출시 예정</small></h2>
   <p class="sub">Level 1~5 레벨마다 20권씩, 총 100권의 원서입니다. 그림책 낱권은 100권 세트로만 판매합니다.</p>
   <div id="one100"></div>
 </section>
 
 <section>
-  <h2><i>5</i>학원 정보</h2>
+  <h2><i>6</i>학원 정보</h2>
   <div class="form">
     <div><label for="academy">학원 이름 <span class="r">*</span></label><input type="text" id="academy" name="academy" required autocomplete="organization"></div>
     <div><label for="director">원장님 성함 <span class="r">*</span></label><input type="text" id="director" name="director" required autocomplete="name"></div>
@@ -235,7 +245,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--navy);bo
 </section>
 
 <section>
-  <h2><i>6</i>배송</h2>
+  <h2><i>7</i>배송</h2>
   <label class="chk"><input type="checkbox" id="same"> 학원 정보와 받는 분이 같아요</label>
   <div class="form">
     <div><label for="recipient">받는 분 <span class="r">*</span></label><input type="text" id="recipient" name="recipient" required></div>
@@ -250,7 +260,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--navy);bo
 </section>
 
 <section>
-  <h2><i>7</i>결제</h2>
+  <h2><i>8</i>결제</h2>
   <div class="form">
     <div><label for="payer" id="payer-l">입금자명 <span class="r">*</span></label><input type="text" id="payer" name="payer" required><div class="hint" id="payer-h">통장에 찍힐 입금자 이름을 적어 주세요. (학원 이름도 좋습니다)</div></div>
   </div>
@@ -258,7 +268,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--navy);bo
 </section>
 
 <section>
-  <h2><i>8</i>안내 · 동의</h2>
+  <h2><i>9</i>안내 · 동의</h2>
   <div class="terms">
     <ul id="terms"></ul>
   </div>
@@ -320,12 +330,15 @@ for (let L=1; L<=5; L++) for (let s=1; s<=4; s++)
 for (let L=1; L<=5; L++) for (const s of [1,2])
   P.push({code:`WB-L${L}-${s}`, kind:'wb', L, name:`워크북 합본 L${L}-${s}`, desc:`L${L} ${(s-1)*10+1}~${s*10}권 (10권 합본)`, img:`MM-WB10-L${L}-${s}.jpg`, p:[7000,7500,null], list:10000, min:2});
 
+P.push({code:'AN10', kind:'an', name:'알파벳 노트 10권 묶음', desc:'MYSTEP Phonics 1 · A4 43쪽 · 10권 한 묶음 (1권당 2,000원)', img:'MM-AN10.jpg', p:[20000,20000,20000], list:null, min:1});
+
 const qty = {}; P.forEach(p => qty[p.code] = 0);
 const won = n => n.toLocaleString('ko-KR');
 const price = p => p.p[CONFIG.round-1];
 const $ = id => document.getElementById(id);
 
 let toastT; function flash(msg){ let t = document.querySelector('.toast'); if (!t){ t = document.createElement('div'); t.className='toast'; t.setAttribute('role','status'); document.body.appendChild(t); } t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 3200); }
+const UNIT = p => p.kind==='set' ? '세트' : p.kind==='an' ? '묶음' : '권';
 const SOON = {pb:1, set:1, one:1}; // 출시 예정: 주문 불가
 function stepper(p){
   if (SOON[p.kind]) { const d = document.createElement('div'); d.className='soonb'; d.textContent='출시 예정'; return d; }
@@ -333,22 +346,23 @@ function stepper(p){
   d.innerHTML = `<button type="button" aria-label="${p.name} 빼기">−</button><input type="number" inputmode="numeric" min="0" max="500" step="1" value="0" aria-label="${p.name} 수량"><button type="button" aria-label="${p.name} 더하기">+</button>`;
   const [minus, inp, plus] = d.children;
   inp.addEventListener('focus', () => inp.select());
-  inp.addEventListener('change', () => { let n = Math.max(0, Math.min(500, Math.floor(+inp.value || 0))); if (n > 0 && n < p.min) { n = p.min; flash(`${p.name}은(는) ${p.min}${p.kind==='set'?'세트':'권'}부터 주문할 수 있어 ${p.min}(으)로 맞췄습니다.`); } set(p, n); });
+  inp.addEventListener('change', () => { let n = Math.max(0, Math.min(500, Math.floor(+inp.value || 0))); if (n > 0 && n < p.min) { n = p.min; flash(`${p.name}은(는) ${p.min}${UNIT(p)}부터 주문할 수 있어 ${p.min}(으)로 맞췄습니다.`); } set(p, n); });
   inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); inp.blur(); } });
   minus.onclick = () => set(p, qty[p.code] <= p.min ? 0 : qty[p.code]-1);
   plus.onclick = () => set(p, qty[p.code] === 0 ? p.min : qty[p.code]+1);
   return d;
 }
 function prs(p){
+  if (p.kind==='an') return `<div class="prs"><div class="p1"><small>10권</small><b>${won(p.p[0])}원</b></div></div><div class="list">1권당 ${won(p.p[0]/10)}원</div>`;
   return `<div class="prs"><div class="p1"><small>1차</small><b>${won(p.p[0])}원</b></div><div class="p2"><small>2차</small><b>${won(p.p[1])}원</b></div><div class="p3"><small>3차</small>${p.p[2]?`<b>${won(p.p[2])}원</b>`:'<em>추후 안내</em>'}</div></div><div class="list">정가 ${won(p.list)}원</div>`;
 }
-const KB = {set:'세트', pb:'그림책 합본 · 5권', wb:'워크북 합본 · 10권'};
+const KB = {set:'세트', pb:'그림책 합본 · 5권', wb:'워크북 합본 · 10권', an:''};
 function card(p){
   const el = document.createElement('article');
   el.className = 'pc' + (SOON[p.kind] ? ' soon' : ''); el.dataset.code = p.code; if (p.L) el.dataset.lv = p.L;
   el.innerHTML = `<div class="im">${KB[p.kind]?`<span class="kb ${p.kind}">${KB[p.kind]}</span>`:''}<img loading="lazy" src="${IMG+p.img}" alt="${p.name} 표지"></div>
     <h3>${p.name}</h3><div class="ds">${p.desc}</div>
-    ${prs(p)}<div class="mn">${p.min}${p.kind==='set'?'세트':'권'} 이상</div>`;
+    ${prs(p)}<div class="mn">${p.kind==='an'?'10권 묶음 단위로 주문':p.min+UNIT(p)+' 이상'}</div>`;
   const mb = document.createElement('button'); mb.type='button'; mb.className='more'; mb.textContent='상품 설명 보기';
   mb.onclick = () => openDetail(p, mb); el.appendChild(mb);
   el.querySelector('.im').onclick = el.querySelector('h3').onclick = () => openDetail(p, mb);
@@ -377,7 +391,8 @@ const SAMPLE = {
   2: {title:'그림책 합본 L2-1', book:{srcs:sp('PB-L2-1',13), total:62, ratio:152/225}, wb:{srcs:sp('WB-L2-1',25), total:125, ratio:210/297, title:'워크북 합본 L2-1 (Books 1~10)'}},
   3: {title:'그림책 합본 L3-2', book:{srcs:sp('PB-L3-2',17), total:82, ratio:152/225}, wb:{srcs:sp('WB-L3-1',27), total:135, ratio:210/297, title:'워크북 합본 L3-1 (Books 1~10)'}},
   4: {title:'워크북 합본 L4-1', book:null, wb:{srcs:sp('WB-L4-1',31), total:155, ratio:210/297, title:'워크북 합본 L4-1 (Books 1~10)'}},
-  5: {title:'', book:null, wb:null}
+  5: {title:'', book:null, wb:null},
+  AN: {title:'알파벳 노트', book:null, wb:{srcs:sp('AN10',9), total:43, ratio:210/297, title:'알파벳 노트 (Phonics 1)'}}
 };
 const pageSrcs = x => x.srcs || Array.from({length:Math.ceil(x.n*0.3)}, (_,i) => `../pages/${x.id}/p-${String(i+1).padStart(2,'0')}.jpg`);
 let svLast = null;
@@ -436,7 +451,7 @@ function turn(d){
 function openSample(L, kind, btn){
   const s = SAMPLE[L], x = s[kind];
   BV.srcs = pageSrcs(x); BV.spread = !!x.spread; BV.ratio = x.ratio || 637/904; BV.i = 0; BV.busy = false;
-  $('sv-title').textContent = `Level ${L} 샘플 · ${x.title || s.title} · ${kind==='book'?'그림책':'워크북'}`;
+  $('sv-title').textContent = L==='AN' ? `샘플 · ${x.title}` : `Level ${L} 샘플 · ${x.title || s.title} · ${kind==='book'?'그림책':'워크북'}`;
   $('sv-note').textContent = x.total ? `샘플 보기 · 전체 ${x.total}쪽 중 ${BV.srcs.length}쪽만 샘플로 볼 수 있습니다` : '';
   $('sv').hidden = false; document.body.style.overflow = 'hidden';
   buildViews(); sizeBook(); paint(BV.views[0]); status();
@@ -462,7 +477,7 @@ function samples(L){
 const TITLES = {"L1-01": "Max Likes Red", "L1-02": "One, Two, Max!", "L1-03": "Peekaboo, Max!", "L1-04": "Max Can Try!", "L1-05": "Max, Look! A Bug", "L1-06": "Max, Yes! Snack Time", "L1-07": "Max, No! Bath Time", "L1-08": "Max, Hop! Animal Moves", "L1-09": "Max, Love! My Best Friend", "L1-10": "Max, Shh! Baby Is Sleeping", "L1-11": "Max, No! In the Garden", "L1-12": "Let's Do It Together!", "L1-13": "Max, Yes! Can I Play?", "L1-14": "Max, Stop! On the Road", "L1-15": "Max, Bye-Bye! School Day", "L1-16": "Max, Love! A Card for Mom", "L1-17": "Max, Hello! New Neighbor", "L1-18": "Max and the Christmas Star", "L1-19": "Max, Wait! At the Vet", "L1-20": "Max, No! Clean-Up Time", "L2-01": "Max, Surprise! Snow Day", "L2-02": "Max, Help! Up the Tree", "L2-03": "Max, No! At the Zoo", "L2-04": "Max, No! At the Library", "L2-05": "Max, Thank You! The Lost Key", "L2-06": "Max, Sorry! The Torn Book", "L2-07": "Max, Love! Get Well Soon", "L2-08": "Max, You Can Do It!", "L2-09": "Max, Wow! Bubbles and Kites", "L2-10": "Max, Surprise! The Big Box", "L2-11": "Max, Yes! Beach Day", "L2-12": "Max, Surprise! A New Friend", "L2-13": "Max, Please! Share the Toys", "L2-14": "Max, Surprise! Picnic Day", "L2-15": "Mia's Costume Party", "L2-16": "Merry Christmas, Max!", "L2-17": "Max, Please! At the Park", "L2-18": "Max, Thank You! Lost Teddy", "L2-19": "Max, Please! Bedtime", "L2-20": "Max, No!", "L3-01": "Max, Yes! Helping Day", "L3-02": "Max, Sorry! The Missing Cake", "L3-03": "Max and the Slow Snail", "L3-04": "The Broken Bike", "L3-05": "Max, No! Cooking Day", "L3-06": "Max, No! At the Doctor", "L3-07": "Max, Thank You! Grandpa's Garden", "L3-08": "Max, No! At School", "L3-09": "Hana Comes to Play", "L3-10": "Our Class Garden", "L3-11": "Max Helps a Bird", "L3-12": "Max's Christmas Wish", "L3-13": "Max, Please! Dinner Time", "L3-14": "Max, Thank You! Rainy Day", "L3-15": "Max, Thank You! Grandma's Glasses", "L3-16": "Max, Sorry! The Broken Vase", "L3-17": "Max, Sorry! Muddy Paws", "L3-18": "Max, Sorry! Mia Is Sorry Too", "L3-19": "Max, Surprise! Birthday Party", "L3-20": "Max, No! Good Morning", "L4-01": "The Lost Kite", "L4-02": "Grandma's Birthday Cake", "L4-03": "Max and the Big Storm", "L4-04": "Mia Makes a Friend at School", "L4-05": "Max Keeps Running", "L4-06": "Mia and Max Go Camping", "L4-07": "The New Puppy Next Door", "L4-08": "Max Is Brave in the Water", "L4-09": "Max and the Treasure Map", "L4-10": "Max at the Dog Show", "L4-11": "Mia's Lemonade Team", "L4-12": "The Day Max Got Lost", "L4-13": "Happy New Year, Max!", "L4-14": "Max's Bad Day", "L4-15": "Max's Christmas Surprise", "L4-16": "Mia's Lost Tooth", "L4-17": "Mia and Baby Sam", "L4-18": "Max, No! At the Store", "L4-19": "In a Dark, Dark Night", "L4-20": "Trick or Treat! Who Is It?", "L5-01": "Farmer Max and the Enormous Turnip", "L5-02": "Mia and the Magic Cooking Pot", "L5-03": "Mia's First Line", "L5-04": "I Will Be a Good Big Sister", "L5-05": "The Empty Pot", "L5-06": "The Lion's Whisker", "L5-07": "I Will Try Tomorrow", "L5-08": "The Mitten", "L5-09": "The North Wind and the Sun", "L5-10": "Taller Than Leo", "L5-11": "", "L5-12": "", "L5-13": "", "L5-14": "", "L5-15": "", "L5-16": "", "L5-17": "", "L5-18": "", "L5-19": "", "L5-20": ""};
 const bk = (L, a, b) => { if (![...Array(b-a+1)].some((_,k)=>TITLES[`L${L}-${String(a+k).padStart(2,'0')}`])) return `<ul><li>Level ${L} ${a}~${b}권</li></ul>`; const out=[]; for (let i=a; i<=b; i++){ const c=`L${L}-${String(i).padStart(2,'0')}`; out.push(`<li><span>${c}</span>${TITLES[c]||''}</li>`);} return `<ol start="${a}">${out.join('')}</ol>`; };
 function detailHTML(p){
-  const kindName = {one:'그림책 낱권 세트', set:'세트', pb:'그림책 합본', wb:'워크북 합본'}[p.kind];
+  const kindName = {one:'그림책 낱권 세트', set:'세트', pb:'그림책 합본', wb:'워크북 합본', an:'알파벳 노트'}[p.kind];
   let lead='', body='';
   if (p.kind==='pb'){ const s=+p.code.slice(-1), a=(s-1)*5+1;
     lead = `Level ${p.L} 그림책 ${a}~${a+4}권, 5권을 한 권으로 묶은 합본입니다. 책마다 표지와 본문이 그대로 이어지고, 맨 앞에 목차가 있습니다.`;
@@ -473,10 +488,13 @@ function detailHTML(p){
   else if (p.kind==='set'){ const s=+p.code.slice(-1), a=(s-1)*10+1;
     lead = `Level ${p.L} ${a}~${a+9}권을 그림책 합본 2권 + 워크북 합본 1권으로 한 번에 받는 묶음입니다.`;
     body = `<h4>구성 (3권)</h4><div class="grp">그림책 합본 L${p.L}-${s*2-1}</div>${bk(p.L,a,a+4)}<div class="grp">그림책 합본 L${p.L}-${s*2}</div>${bk(p.L,a+5,a+9)}<div class="grp">워크북 합본 L${p.L}-${s} (위 10권의 워크북)</div>`; }
+  else if (p.kind==='an'){
+    lead = 'MYSTEP Phonics 1 (Single Letters) 알파벳 쓰기 노트입니다. A부터 Z까지 글자마다 한 쪽씩 대문자·소문자를 따라 쓰고 혼자 써 보며, 마지막에 복습 쪽이 있습니다.';
+    body = `<h4>구성</h4><ul><li>표지 + 알파벳 26쪽 + 복습 쪽, 전체 43쪽</li><li>10권 한 묶음 (1권당 ${won(p.p[0]/10)}원)</li></ul><h4>규격</h4><ul><li>A4 (210×297mm), 중철</li></ul>`; }
   else { lead = 'Level 1 20권, Level 2 20권, Level 3 20권, Level 4 20권, Level 5 20권, 총 100권의 원서를 한 번에 받는 세트입니다. 책 한 권씩 나눠 줄 수 있는 낱권 구성입니다.';
     body = `<h4>구성</h4><ul>${[1,2,3,4,5].map(L=>`<li>Level ${L} · 20권 (${TITLES[`L${L}-01`]} 외)</li>`).join('')}</ul>`; }
   return `<span class="kind ${p.kind}">${kindName}</span><h3 id="dt-name">${p.name}</h3><p class="lead">${lead}</p>${prs(p)}
-    <div class="mn">${p.kind==='one'?'1세트부터':p.min+(p.kind==='set'?'세트':'권')+' 이상'} 주문</div>${body}<div class="act" id="dt-act"></div>`;
+    <div class="mn">${p.kind==='one'?'1세트부터 주문':p.kind==='an'?'10권 묶음 단위로 주문':p.min+UNIT(p)+' 이상 주문'}</div>${body}<div class="act" id="dt-act"></div>`;
 }
 let dtLast=null;
 function openDetail(p, from){
@@ -484,10 +502,10 @@ function openDetail(p, from){
   $('dt-body').innerHTML = detailHTML(p);
   const act = $('dt-act'); const st = stepper(p); act.appendChild(st);
   st.dataset.code = p.code; if (st.querySelector('input')) st.querySelector('input').value = qty[p.code];
-  const L = p.L || 1, S = SAMPLE[L];
+  const L = p.kind==='an' ? 'AN' : (p.L || 1), S = SAMPLE[L];
   const row = document.createElement('div'); row.className='srow';
   ['book','wb'].forEach(k => { if (!S[k]) return; const b=document.createElement('button'); b.type='button'; b.className='sbtn';
-    b.textContent = `Level ${L} 샘플 ${k==='book'?'그림책':'워크북'} 보기`; b.onclick = () => openSample(L,k,b); row.appendChild(b); });
+    b.textContent = L==='AN' ? '샘플 보기' : `Level ${L} 샘플 ${k==='book'?'그림책':'워크북'} 보기`; b.onclick = () => openSample(L,k,b); row.appendChild(b); });
   act.after(row);
   $('dt').hidden = false; document.body.style.overflow='hidden'; dtLast = from; $('dt-x').focus();
 }
@@ -502,6 +520,11 @@ big.innerHTML = `<div class="im"><img src="${IMG+one.img}" alt="그림책 100권
 { const mb = document.createElement('button'); mb.type='button'; mb.className='more'; mb.textContent='상품 설명 보기'; mb.onclick = () => openDetail(one, mb); big.lastElementChild.appendChild(mb); big.querySelector('.im').style.cursor='pointer'; big.querySelector('.im').onclick = () => openDetail(one, mb); }
 big.lastElementChild.appendChild(stepper(one));
 $('one100').appendChild(big);
+{ const g = document.createElement('div'); g.className = 'grid';
+  P.filter(p => p.kind==='an').forEach(p => g.appendChild(card(p)));
+  const box = document.createElement('div'); box.className='samples'; box.innerHTML = '<b class="lvn">알파벳 노트</b><span>샘플</span>';
+  const b = document.createElement('button'); b.type='button'; b.textContent='노트 보기'; b.onclick = () => openSample('AN','wb',b); box.appendChild(b);
+  $('ans').appendChild(box); $('ans').appendChild(g); }
 for (let L=1; L<=5; L++){
   [['wbs',['wb']], ['pbs',['pb']], ['sets',['set']]].forEach(([id, kinds]) => {
     const blk = document.createElement('div'); blk.className = 'lvblock';
@@ -519,9 +542,10 @@ $('account-note').textContent = CONFIG.accountText + ' · 입금이 확인된 �
 const terms = [
   `1차 예약 마감은 ${CONFIG.deadlineText}입니다. 화면의 가격은 1차 예약 특가입니다.`,
   `발송 예정일: ${CONFIG.shipText}.`,
-  `세트·합본은 상품마다 2개 이상, 그림책 100권 세트는 1세트부터 주문할 수 있습니다.`,
+  `세트·합본은 상품마다 2개 이상, 그림책 100권 세트는 1세트부터, 알파벳 노트는 10권 묶음 단위로 주문할 수 있습니다.`,
   `택배비는 주문 1건마다 ${won(CONFIG.shipping)}원입니다.`,
   `신청 후 안내 계좌(카카오뱅크 3333-23-2855761 최희진)로 입금해 주시면, 입금이 확인된 순서로 주문이 확정됩니다.`,
+  `선착순 10분(주문 접수 순서, 취소 제외)께 알파벳 노트 10권을 함께 보내드립니다. 해당되면 주문 완료 화면과 메일에 표시됩니다.`,
   `발송이 늦어지면 바로 연락드리고, 원하시면 전액 환불해 드립니다.`,
   `1차 예약으로 구매한 워크북도 파트너클럽·리더클럽 권수에 포함됩니다.`
 ];
@@ -586,6 +610,7 @@ $('submit').onclick = async () => {
     $('d-no').textContent = r.orderNo;
     $('d-items').innerHTML = data.items.map(i => { const p = P.find(x=>x.code===i.code);
       return `<tr><td>${p.name}</td><td>${i.qty} × ${won(price(p))}원</td></tr>`; }).join('') +
+      (r.gift ? `<tr><td>🎁 알파벳 노트 10권 (선착순 증정)</td><td>0원</td></tr>` : '') +
       `<tr><td>택배비</td><td>${won(r.shipping)}원</td></tr>`;
     $('d-pay').innerHTML = `입금할 금액 <b>${won(r.total)}원</b><br>${CONFIG.accountText}<br>입금자명: ${String(data.payer).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')}`;
     $('done').hidden = false; $('d-close').focus();
