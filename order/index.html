@@ -188,7 +188,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--navy);bo
 <header class="top"><div class="in">
   <a class="home" href="../">← MYSTEP 홈페이지</a>
   <h1>맥스앤미아 <b>1차 사전 예약</b></h1>
-  <div>지금은 <b>워크북 합본</b>, <b>그림책 합본 (Level 1~3)</b>, <b>세트 (Level 1~3)</b>, <b>알파벳 노트</b>를 주문할 수 있습니다. 그림책 합본·세트 Level 4·5는 출시 예정입니다.</div>
+  <div>지금은 <b>워크북 합본</b>, <b>그림책 합본 (Level 1~3, Level 5 1~10권)</b>, <b>세트 (Level 1~3, L5 세트 1)</b>, <b>알파벳 노트</b>를 주문할 수 있습니다. 나머지는 출시 예정입니다.</div>
   <div class="facts">
     <span>예약 마감 <b id="f-deadline"></b></span>
     <span>발송 예정 <b id="f-ship"></b></span>
@@ -214,13 +214,13 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--navy);bo
 
 <section>
   <h2><i>3</i>그림책 합본 (1권씩)</h2>
-  <p class="sub">그림책 5권을 1권으로 묶은 합본입니다. Level 1~3은 지금 주문할 수 있고, Level 4·5는 출시 예정입니다. 상품마다 2권 이상 주문해 주세요.</p>
+  <p class="sub">그림책 5권을 1권으로 묶은 합본입니다. Level 1~3과 Level 5 합본 1·2(1~10권)는 지금 주문할 수 있고, 나머지는 출시 예정입니다. 상품마다 2권 이상 주문해 주세요.</p>
   <div id="pbs"></div>
 </section>
 
 <section>
   <h2><i>4</i>세트 구성</h2>
-  <p class="sub">그림책 합본 2권 + 워크북 합본 1권 묶음입니다. Level 1~3은 지금 주문할 수 있고, Level 4·5는 출시 예정입니다. 세트마다 2세트 이상 주문해 주세요.</p>
+  <p class="sub">그림책 합본 2권 + 워크북 합본 1권 묶음입니다. Level 1~3과 L5 세트 1은 지금 주문할 수 있고, 나머지는 출시 예정입니다. 세트마다 2세트 이상 주문해 주세요.</p>
   <p class="save1">그림책·워크북을 따로 사는 것보다 <b>세트가 더 저렴합니다</b> (1차 기준 3권에 6,000원 절약).</p>
   <div id="sets"></div>
 </section>
@@ -340,8 +340,8 @@ const UNIT = p => p.kind==='set' ? '세트' : p.kind==='an' ? '묶음' : '권';
 let FREE_LEFT = 10;
 const maxOf = p => p.kind==='free' ? Math.max(0, Math.min(p.max, FREE_LEFT)) : 500;
 const SOON = {pb:1, set:1, one:1}; // 출시 예정: 주문 불가
-const PB_OPEN = new Set(['PB-L1-1','PB-L1-2','PB-L1-3','PB-L1-4','PB-L2-1','PB-L2-2','PB-L2-3','PB-L2-4','PB-L3-1','PB-L3-2','PB-L3-3','PB-L3-4']); // 파일 준비된 그림책 합본
-const SET_OPEN = new Set(['SET-L1-1','SET-L1-2','SET-L2-1','SET-L2-2','SET-L3-1','SET-L3-2']); // 그림책 합본이 준비된 세트
+const PB_OPEN = new Set(['PB-L1-1','PB-L1-2','PB-L1-3','PB-L1-4','PB-L2-1','PB-L2-2','PB-L2-3','PB-L2-4','PB-L3-1','PB-L3-2','PB-L3-3','PB-L3-4','PB-L5-1','PB-L5-2']); // 파일 준비된 그림책 합본
+const SET_OPEN = new Set(['SET-L1-1','SET-L1-2','SET-L2-1','SET-L2-2','SET-L3-1','SET-L3-2','SET-L5-1']); // 그림책 합본이 준비된 세트
 const isSoon = p => SOON[p.kind] && !(p.kind==='pb' && PB_OPEN.has(p.code)) && !(p.kind==='set' && SET_OPEN.has(p.code));
 function stepper(p){
   if (isSoon(p)) { const d = document.createElement('div'); d.className='soonb'; d.textContent='출시 예정'; return d; }
