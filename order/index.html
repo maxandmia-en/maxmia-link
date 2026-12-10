@@ -189,7 +189,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--navy);bo
   <a class="home" href="../">← MYSTEP 홈페이지</a>
   <h1>맥스앤미아 <b>1차 사전 예약</b></h1>
   <div>지금은 <b>워크북 합본</b>과 <b>알파벳 노트</b>를 주문할 수 있습니다. 그림책 합본·세트는 출시 예정입니다.</div>
-  <div class="gift">🎁 알파벳 노트 <b>무료 신청</b>: 학원당 10권까지 · 남은 수량 <b class="free-left">70</b>권</div>
+  <div class="gift">🎁 알파벳 노트 <b>무료 신청</b>: 학원당 10권까지 · 남은 수량 <b class="free-left">55</b>권</div>
   <div class="facts">
     <span>예약 마감 <b id="f-deadline"></b></span>
     <span>발송 예정 <b id="f-ship"></b></span>
@@ -215,7 +215,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--navy);bo
 
 <section>
   <h2><i>3</i>알파벳 노트 무료 신청</h2>
-  <p class="sub">한 학원당 <b>10권까지</b> 무료로 신청할 수 있습니다. 남은 수량 <b class="free-left">70</b>권, 다 떨어지면 마감합니다. 무료 신청만 하실 때도 택배비 3,000원이 붙습니다.</p>
+  <p class="sub">한 학원당 <b>10권까지</b> 무료로 신청할 수 있습니다. 남은 수량 <b class="free-left">55</b>권, 다 떨어지면 마감합니다. 무료 신청만 하실 때도 택배비 3,000원이 붙습니다.</p>
   <div id="frees"></div>
 </section>
 
@@ -345,7 +345,7 @@ const $ = id => document.getElementById(id);
 
 let toastT; function flash(msg){ let t = document.querySelector('.toast'); if (!t){ t = document.createElement('div'); t.className='toast'; t.setAttribute('role','status'); document.body.appendChild(t); } t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 3200); }
 const UNIT = p => p.kind==='set' ? '세트' : p.kind==='an' ? '묶음' : '권';
-let FREE_LEFT = 70;
+let FREE_LEFT = 55;
 const maxOf = p => p.kind==='free' ? Math.max(0, Math.min(p.max, FREE_LEFT)) : 500;
 const SOON = {pb:1, set:1, one:1}; // 출시 예정: 주문 불가
 function stepper(p){
