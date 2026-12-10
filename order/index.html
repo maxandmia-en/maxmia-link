@@ -196,26 +196,32 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--navy);bo
 <form id="f" novalidate>
 
 <section>
-  <h2><i>1</i>세트 구성</h2>
+  <h2><i>1</i>워크북 합본 (1권씩)</h2>
+  <p class="sub">워크북 10권을 1권으로 묶은 <b>워크북 합본</b>입니다. 상품마다 2권 이상 주문해 주세요.</p>
+  <div id="wbs"></div>
+</section>
+
+<section>
+  <h2><i>2</i>그림책 합본 (1권씩)</h2>
+  <p class="sub">그림책 5권을 1권으로 묶은 <b>그림책 합본</b>입니다. 상품마다 2권 이상 주문해 주세요.</p>
+  <div id="pbs"></div>
+</section>
+
+<section>
+  <h2><i>3</i>세트 구성</h2>
   <p class="sub">세트는 그림책 5권 합본 2권과 워크북 10권 합본 1권이 한 묶음입니다. 세트마다 2세트 이상 주문해 주세요.</p>
   <p class="save1">그림책·워크북을 따로 사는 것보다 <b>세트가 더 저렴합니다</b> (1차 기준 3권에 6,000원 절약).</p>
   <div id="sets"></div>
 </section>
 
 <section>
-  <h2><i>2</i>그림책 합본 · 워크북 합본 (1권씩)</h2>
-  <p class="sub">그림책은 5권을 1권으로 묶은 <b>그림책 합본</b>, 워크북은 10권을 1권으로 묶은 <b>워크북 합본</b>입니다. 1권씩 고를 수 있고, 상품마다 2권 이상 주문해 주세요.</p>
-  <div id="singles"></div>
-</section>
-
-<section>
-  <h2><i>3</i>그림책 낱권 구매</h2>
+  <h2><i>4</i>그림책 낱권 구매</h2>
   <p class="sub">Level 1~5 레벨마다 20권씩, 총 100권의 원서입니다. 그림책 낱권은 100권 세트로만 판매합니다.</p>
   <div id="one100"></div>
 </section>
 
 <section>
-  <h2><i>4</i>학원 정보</h2>
+  <h2><i>5</i>학원 정보</h2>
   <div class="form">
     <div><label for="academy">학원 이름 <span class="r">*</span></label><input type="text" id="academy" name="academy" required autocomplete="organization"></div>
     <div><label for="director">원장님 성함 <span class="r">*</span></label><input type="text" id="director" name="director" required autocomplete="name"></div>
@@ -226,7 +232,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--navy);bo
 </section>
 
 <section>
-  <h2><i>5</i>배송</h2>
+  <h2><i>6</i>배송</h2>
   <label class="chk"><input type="checkbox" id="same"> 학원 정보와 받는 분이 같아요</label>
   <div class="form">
     <div><label for="recipient">받는 분 <span class="r">*</span></label><input type="text" id="recipient" name="recipient" required></div>
@@ -241,7 +247,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--navy);bo
 </section>
 
 <section>
-  <h2><i>6</i>결제</h2>
+  <h2><i>7</i>결제</h2>
   <div class="form">
     <div><label for="payer" id="payer-l">입금자명 <span class="r">*</span></label><input type="text" id="payer" name="payer" required><div class="hint" id="payer-h">통장에 찍힐 입금자 이름을 적어 주세요. (학원 이름도 좋습니다)</div></div>
   </div>
@@ -249,7 +255,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--navy);bo
 </section>
 
 <section>
-  <h2><i>7</i>안내 · 동의</h2>
+  <h2><i>8</i>안내 · 동의</h2>
   <div class="terms">
     <ul id="terms"></ul>
   </div>
@@ -492,7 +498,7 @@ big.innerHTML = `<div class="im"><img src="${IMG+one.img}" alt="그림책 100권
 big.lastElementChild.appendChild(stepper(one));
 $('one100').appendChild(big);
 for (let L=1; L<=5; L++){
-  [['sets',['set']], ['singles',['pb','wb']]].forEach(([id, kinds]) => {
+  [['wbs',['wb']], ['pbs',['pb']], ['sets',['set']]].forEach(([id, kinds]) => {
     const blk = document.createElement('div'); blk.className = 'lvblock';
     blk.appendChild(samples(L));
     const g = document.createElement('div'); g.className = 'grid';
@@ -556,7 +562,7 @@ $('submit').onclick = async () => {
   if (!$('agree').checked) msgs.push('안내·개인정보 동의에 체크해 주세요.');
   if (msgs.length) {
     err.textContent = msgs.join('\n');
-    (miss.length ? $(miss[0]) : (!t.cnt ? $('sets') : $('agree'))).scrollIntoView({behavior:'smooth', block:'center'});
+    (miss.length ? $(miss[0]) : (!t.cnt ? $('wbs') : $('agree'))).scrollIntoView({behavior:'smooth', block:'center'});
     return;
   }
   if (!CONFIG.endpoint) { err.textContent = '아직 신청서가 시트와 연결되지 않았습니다. 잠시 후 다시 시도해 주세요.'; return; }
