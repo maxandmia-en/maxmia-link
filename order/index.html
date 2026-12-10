@@ -188,7 +188,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--navy);bo
 <header class="top"><div class="in">
   <a class="home" href="../">← MYSTEP 홈페이지</a>
   <h1>맥스앤미아 <b>1차 사전 예약</b></h1>
-  <div>지금은 <b>워크북 합본</b>과 <b>알파벳 노트</b>를 주문할 수 있습니다. 그림책 합본·세트는 출시 예정입니다.</div>
+  <div>지금은 <b>워크북 합본</b>, <b>그림책 합본 (Level 1~3)</b>, <b>알파벳 노트</b>를 주문할 수 있습니다. 그림책 합본 Level 4·5와 세트는 출시 예정입니다.</div>
   <div class="gift">🎁 알파벳 노트 <b>무료 신청</b>: 학원당 10권까지 · 남은 수량 <b class="free-left">30</b>권</div>
   <div class="facts">
     <span>예약 마감 <b id="f-deadline"></b></span>
@@ -220,8 +220,8 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--navy);bo
 </section>
 
 <section>
-  <h2><i>4</i>그림책 합본 (1권씩) <small class="soont">출시 예정</small></h2>
-  <p class="sub">그림책 5권을 1권으로 묶은 합본입니다. 곧 주문을 받습니다.</p>
+  <h2><i>4</i>그림책 합본 (1권씩)</h2>
+  <p class="sub">그림책 5권을 1권으로 묶은 합본입니다. Level 1~3은 지금 주문할 수 있고, Level 4·5는 출시 예정입니다. 상품마다 2권 이상 주문해 주세요.</p>
   <div id="pbs"></div>
 </section>
 
@@ -348,8 +348,10 @@ const UNIT = p => p.kind==='set' ? '세트' : p.kind==='an' ? '묶음' : '권';
 let FREE_LEFT = 30;
 const maxOf = p => p.kind==='free' ? Math.max(0, Math.min(p.max, FREE_LEFT)) : 500;
 const SOON = {pb:1, set:1, one:1}; // 출시 예정: 주문 불가
+const PB_OPEN = new Set(['PB-L1-1','PB-L1-2','PB-L1-3','PB-L1-4','PB-L2-1','PB-L2-2','PB-L2-3','PB-L2-4','PB-L3-1','PB-L3-2','PB-L3-3','PB-L3-4']); // 파일 준비된 그림책 합본
+const isSoon = p => SOON[p.kind] && !(p.kind==='pb' && PB_OPEN.has(p.code));
 function stepper(p){
-  if (SOON[p.kind]) { const d = document.createElement('div'); d.className='soonb'; d.textContent='출시 예정'; return d; }
+  if (isSoon(p)) { const d = document.createElement('div'); d.className='soonb'; d.textContent='출시 예정'; return d; }
   const d = document.createElement('div'); d.className='step';
   d.innerHTML = `<button type="button" aria-label="${p.name} 빼기">−</button><input type="number" inputmode="numeric" min="0" max="500" step="1" value="0" aria-label="${p.name} 수량"><button type="button" aria-label="${p.name} 더하기">+</button>`;
   const [minus, inp, plus] = d.children;
@@ -368,7 +370,7 @@ function prs(p){
 const KB = {set:'세트', pb:'그림책 합본 · 5권', wb:'워크북 합본 · 10권', an:''};
 function card(p){
   const el = document.createElement('article');
-  el.className = 'pc' + (SOON[p.kind] ? ' soon' : ''); el.dataset.code = p.code; if (p.L) el.dataset.lv = p.L;
+  el.className = 'pc' + (isSoon(p) ? ' soon' : ''); el.dataset.code = p.code; if (p.L) el.dataset.lv = p.L;
   el.innerHTML = `<div class="im">${KB[p.kind]?`<span class="kb ${p.kind}">${KB[p.kind]}</span>`:''}<img loading="lazy" src="${IMG+p.img}" alt="${p.name} 표지"></div>
     <h3>${p.name}</h3><div class="ds">${p.desc}</div>
     ${prs(p)}<div class="mn">${p.kind==='an'?'10권 묶음 단위로 주문':p.kind==='free'?'1권 단위, 학원당 10권까지':p.min+UNIT(p)+' 이상'}</div>`;
