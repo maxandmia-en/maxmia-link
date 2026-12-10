@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>문자 보내기 · 맥스앤미아</title>
+<style>
+body{margin:0;font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;background:#f6f4ef;color:#222}
+.w{max-width:460px;margin:0 auto;padding:24px 18px}
+h1{font-size:19px;margin:0 0 4px}
+.to{color:#666;margin:0 0 14px;font-size:14px}
+pre{white-space:pre-wrap;background:#fff;border:1px solid #ddd;border-radius:12px;padding:14px;font:15px/1.55 inherit;margin:0 0 16px}
+a.btn,button{display:block;width:100%;box-sizing:border-box;text-align:center;border:0;border-radius:12px;padding:15px;font-size:17px;font-weight:700;text-decoration:none;cursor:pointer;margin-bottom:10px}
+a.btn{background:#3b5bdb;color:#fff}
+button{background:#fff;color:#333;border:1px solid #ccc;font-weight:600}
+.n{font-size:13px;color:#777;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="w">
+  <h1>문자 보내기</h1>
+  <p class="to" id="to"></p>
+  <pre id="msg"></pre>
+  <a class="btn" id="go" href="#">문자 앱 열기</a>
+  <button type="button" id="cp">문구 복사</button>
+  <p class="n">휴대폰에서 '문자 앱 열기'를 누르면 받는 번호와 내용이 채워진 문자 창이 열립니다. 내용을 확인하고 보내기를 눌러 주세요. 열리지 않으면 '문구 복사'를 눌러 문자 앱에 붙여 넣으세요.</p>
+</div>
+<script>
+(function(){
+  var h = location.hash.slice(1), p = {};
+  h.split('&').forEach(function(kv){ var i = kv.indexOf('='); if (i > 0) p[kv.slice(0,i)] = decodeURIComponent(kv.slice(i+1).replace(/\+/g,' ')); });
+  var to = (p.to || '').replace(/[^0-9]/g,''), body = p.body || '';
+  document.getElementById('to').textContent = to ? '받는 번호: ' + to.replace(/^(\d{3})(\d{3,4})(\d{4})$/,'$1-$2-$3') : '받는 번호가 없습니다.';
+  document.getElementById('msg').textContent = body;
+  var ios = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+  var href = 'sms:' + to + (ios ? '&' : '?') + 'body=' + encodeURIComponent(body);
+  var go = document.getElementById('go'); go.href = href;
+  document.getElementById('cp').onclick = function(){
+    var b = this;
+    (navigator.clipboard ? navigator.clipboard.writeText(body) : Promise.reject()).then(function(){ b.textContent = '복사했습니다'; }, function(){
+      var t = document.createElement('textarea'); t.value = body; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); b.textContent = '복사했습니다'; } catch(e){} document.body.removeChild(t);
+    });
+  };
+  if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent) && to) setTimeout(function(){ location.href = href; }, 400);
+})();
+</script>
+</body>
+</html>
