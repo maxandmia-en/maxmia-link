@@ -18,7 +18,7 @@
   function cur(i) { return i.k !== 'home' && here.indexOf(new URL(base + i.h).pathname) === 0; }
 
   var css = 'html{scroll-padding-top:72px}' +
-    '#msnav{position:sticky;top:0;z-index:50;background:rgba(255,252,245,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid #EADFCF;font-family:"Noto Sans KR","IBM Plex Sans KR",sans-serif}' +
+    '#msnav{position:sticky;top:0;z-index:30;background:rgba(255,252,245,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid #EADFCF;font-family:"Noto Sans KR","IBM Plex Sans KR",sans-serif}' +
     '#msnav *{box-sizing:border-box}' +
     '#msnav .mn-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:10px 16px;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}' +
     '#msnav .mn-logo{display:flex;align-items:center;gap:8px;text-decoration:none;color:#1F3A5F;font:700 20px/1 Fredoka,sans-serif;letter-spacing:.02em;white-space:nowrap}' +
