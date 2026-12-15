@@ -239,6 +239,12 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--navy);bo
   <div id="phs"></div>
 </section>
 
+<section id="grow-sec" hidden>
+  <h2><i>★</i>더그로우 전용</h2>
+  <p class="sub">더그로우 코드로 들어왔을 때만 보입니다. 스티커맵·챕터북·그림책 10권 합본을 주문할 수 있고, 위의 출시 예정 상품도 모두 주문할 수 있습니다. (택배비·입금 없음, 원장님 확인 후 인쇄소로 넘어갑니다)</p>
+  <div id="grows"></div>
+</section>
+
 <section>
   <h2><i>7</i>학원 정보</h2>
   <div class="codebox" id="codebox" hidden>
@@ -349,8 +355,25 @@ for (let L=1; L<=5; L++) for (const s of [1,2])
 const PH_NAME={1:'Single Letters',2:'Short Vowels',3:'Long Vowels',4:'Digraphs & Blends'}, PH_PG={1:[122,88],2:[97,57],3:[90,50],4:[97,57]};
 [1,2,3,4].forEach(n => P.push({code:`PH-SET-${n}`, kind:'ph', n, name:`Phonics ${n} 세트`, desc:`${PH_NAME[n]} · 스튜던트북(QR 영상) + 워크북`, img:`MM-PH-SET-${n}.jpg`, p:[12000,12000,12000], list:null, min:2}));
 [1,2,3].forEach(n => P.push({code:`SW-${n}`, kind:'sw', n, name:`Sight Words ${n}`, desc:`사이트워드 리더(QR 영상) + 워크북`, img:`MM-SW-${n}.jpg`, p:[4000,4000,4000], list:null, min:2}));
+/* 더그로우 코드(#thegrow…)로 열면: 출시 예정 상품까지 모두 + 더그로우 전용 상품, 최소 수량 1 (서버가 코드로 다시 확인) */
+const GROW = /^thegrow/.test(decodeURIComponent((location.hash || '').slice(1)).toLowerCase().replace(/[^a-z0-9]/g, ''));
+const GP = [];
+if (GROW) {
+  const SMT = {1:'The Turtle Sticker', 2:'The Penguin Sticker', 3:'The Bee Sticker'};
+  [1,2,3].forEach(n => {
+    GP.push({code:`SM-PB-${n}`, g:'스티커맵', name:`스티커맵 ${n} 그림책`, desc:`${SMT[n]} · 230×212mm 가로형 · 17쪽`});
+    GP.push({code:`SM-WB-${n}`, g:'스티커맵', name:`스티커맵 ${n} 워크북 (학생용)`, desc:`${SMT[n]} · A4 · 19쪽`});
+    GP.push({code:`SM-AK-${n}`, g:'스티커맵', name:`스티커맵 ${n} 정답지 (교사용)`, desc:`${SMT[n]} · A4 · 19쪽`});
+  });
+  GP.push({code:'CH-L6-1', g:'챕터북', name:'챕터북 L6 1-4권 합본', desc:'신국판'});
+  GP.push({code:'CH-L7-1', g:'챕터북', name:'챕터북 L7 1-4권 합본', desc:'신국판'});
+  GP.push({code:'CHWB-L7-1', g:'챕터북', name:'챕터북 L7 워크북 1-4권 합본', desc:'200×280'});
+  for (let L=1; L<=5; L++) for (const s of [1,2]) GP.push({code:`PB10-L${L}-${s}`, g:'그림책 10권 합본', name:`그림책 L${L} 10권 합본 (${s===1?'1-10':'11-20'})`, desc: L===1&&s===1 ? '신국판 · 파일 준비됨' : '신국판 · 파일 준비 중'});
+  GP.forEach(x => P.push({code:x.code, kind:'grow', g:x.g, name:x.name, desc:x.desc, img:`MM-${x.code}.jpg`, p:[0,0,0], list:null, min:1}));
+}
 P.push({code:'AN10', kind:'an', name:'알파벳 노트 10권 묶음', desc:'MYSTEP Phonics 1 · A4 43쪽 · 10권 한 묶음 (1권당 2,000원)', img:'MM-AN10.jpg', p:[20000,20000,20000], list:null, min:1});
 
+if (GROW) P.forEach(p => { p.min = 1; });
 const qty = {}; P.forEach(p => qty[p.code] = 0);
 const ACCT = {code:'', bal:0, editOf:'', editCredit:0};
 const won = n => n.toLocaleString('ko-KR');
@@ -364,7 +387,7 @@ const maxOf = p => p.kind==='free' ? Math.max(0, Math.min(p.max, FREE_LEFT)) : 5
 const SOON = {pb:1, set:1}; // 출시 예정: 주문 불가
 const PB_OPEN = new Set(['PB-L1-1','PB-L1-2','PB-L1-3','PB-L1-4','PB-L2-1','PB-L2-2','PB-L2-3','PB-L2-4','PB-L3-1','PB-L3-2','PB-L3-3','PB-L3-4','PB-L5-1','PB-L5-2']); // 파일 준비된 그림책 합본
 const SET_OPEN = new Set(['SET-L1-1','SET-L1-2','SET-L2-1','SET-L2-2','SET-L3-1','SET-L3-2','SET-L5-1']); // 그림책 합본이 준비된 세트
-const isSoon = p => SOON[p.kind] && !(p.kind==='pb' && PB_OPEN.has(p.code)) && !(p.kind==='set' && SET_OPEN.has(p.code));
+const isSoon = p => !GROW && SOON[p.kind] && !(p.kind==='pb' && PB_OPEN.has(p.code)) && !(p.kind==='set' && SET_OPEN.has(p.code));
 function stepper(p){
   if (isSoon(p)) { const d = document.createElement('div'); d.className='soonb'; d.textContent='출시 예정'; return d; }
   const d = document.createElement('div'); d.className='step';
@@ -378,12 +401,13 @@ function stepper(p){
   return d;
 }
 function prs(p){
+  if (p.kind==='grow') return `<div class="prs"><div class="p1"><small>더그로우</small><b>직접 주문</b></div></div><div class="list">${p.g}</div>`;
   if (p.kind==='free') return `<div class="prs"><div class="p1"><small>무료</small><b>0원</b></div></div><div class="list">남은 수량 <b class="free-left">${FREE_LEFT}</b>권</div>`;
   if (p.kind==='ph'||p.kind==='sw') return `<div class="prs"><div class="p1"><small>${p.kind==='ph'?'2권 세트':'2권 세트'}</small><b>${won(p.p[0])}원</b></div></div><div class="list">${p.kind==='ph'?'스튜던트북 + 워크북':'리더 + 워크북'}</div>`;
   if (p.kind==='an') return `<div class="prs"><div class="p1"><small>10권</small><b>${won(p.p[0])}원</b></div></div><div class="list">1권당 ${won(p.p[0]/10)}원</div>`;
   return `<div class="prs"><div class="p1"><small>1차</small><b>${won(p.p[0])}원</b></div><div class="p2"><small>2차</small><b>${won(p.p[1])}원</b></div><div class="p3"><small>3차</small>${p.p[2]?`<b>${won(p.p[2])}원</b>`:'<em>추후 안내</em>'}</div></div><div class="list">정가 ${won(p.list)}원</div>`;
 }
-const KB = {set:'세트', pb:'그림책 합본 · 5권', wb:'워크북 합본 · 10권', an:'', ph:'파닉스 · 2권', sw:'사이트워드 · 2권'};
+const KB = {grow:'더그로우 전용', set:'세트', pb:'그림책 합본 · 5권', wb:'워크북 합본 · 10권', an:'', ph:'파닉스 · 2권', sw:'사이트워드 · 2권'};
 function card(p){
   const el = document.createElement('article');
   el.className = 'pc' + (isSoon(p) ? ' soon' : ''); el.dataset.code = p.code; if (p.L) el.dataset.lv = p.L;
@@ -407,7 +431,7 @@ function set(p, n){
 function total(){
   let sub=0, cnt=0;
   P.forEach(p => { if (qty[p.code]) { sub += qty[p.code]*price(p); cnt += qty[p.code]; } });
-  const ship = cnt ? CONFIG.shipping : 0;
+  const ship = cnt && !GROW ? CONFIG.shipping : 0;
   const cr = creditFor(sub);
   $('s-count').textContent = won(cnt); $('s-sub').textContent = won(sub);
   $('s-ship').textContent = won(ship); $('s-tot').textContent = won(sub+ship-cr);
@@ -566,6 +590,10 @@ $('one100').appendChild(big);
 { const g = document.createElement('div'); g.className = 'grid';
   P.filter(p => p.kind==='ph' || p.kind==='sw').forEach(p => g.appendChild(card(p)));
   $('phs').appendChild(g); }
+if (GROW) { $('grow-sec').hidden = false;
+  ['스티커맵','챕터북','그림책 10권 합본'].forEach(gn => { const h = document.createElement('h3'); h.className = 'lvn'; h.textContent = gn; h.style.margin = '18px 0 8px';
+    const g = document.createElement('div'); g.className = 'grid'; P.filter(p => p.kind==='grow' && p.g===gn).forEach(p => g.appendChild(card(p)));
+    $('grows').appendChild(h); $('grows').appendChild(g); }); }
 function showFree(){ document.querySelectorAll('.free-left').forEach(el => el.textContent = FREE_LEFT);
   const f = P.find(p=>p.kind==='free'); if (f && qty[f.code] > maxOf(f)) set(f, maxOf(f)); }
 if (CONFIG.endpoint) fetch(CONFIG.endpoint).then(r=>r.json()).then(j => { if (typeof j.freeLeft === 'number') { FREE_LEFT = Math.max(0, j.freeLeft); showFree(); } }).catch(()=>{});
@@ -593,7 +621,7 @@ const terms = [
   `1차 예약으로 구매한 워크북도 파트너클럽·리더클럽 권수에 포함됩니다.`
 ];
 $('terms').innerHTML = terms.map(t => `<li>${t}</li>`).join('');
-const CLOSED = CONFIG.closed || new Date() > new Date(CONFIG.deadline);
+const CLOSED = !GROW && (CONFIG.closed || new Date() > new Date(CONFIG.deadline));
 
 /* ===== 학원 코드 · 적립금 · 주문 수정 ===== */
 function creditFor(sub){
@@ -601,7 +629,7 @@ function creditFor(sub){
   return Math.max(0, Math.min(ACCT.bal + ACCT.editCredit, Math.floor(sub * CONFIG.creditRate / 100) * 100));
 }
 const hashCode = decodeURIComponent((location.hash || '').replace(/^#/, '')).toLowerCase().replace(/[^a-z0-9]/g, '');
-const CODE_ON = CONFIG.codeOn || /^zztest/.test(hashCode);
+const CODE_ON = CONFIG.codeOn || GROW || /^zztest/.test(hashCode);
 const editNo = new URLSearchParams(location.search).get('edit') || '';
 async function loadCode(code, quiet){
   code = String(code || '').toLowerCase().replace(/[^a-z0-9]/g, ''); const msg = $('code-msg');
@@ -709,7 +737,7 @@ $('submit').onclick = async () => {
     $('d-items').innerHTML = data.items.map(i => { const p = P.find(x=>x.code===i.code);
       return `<tr><td>${p.name}</td><td>${i.qty} × ${won(price(p))}원</td></tr>`; }).join('') +
       `<tr><td>택배비</td><td>${won(r.shipping)}원</td></tr>` + (r.credit ? `<tr><td>적립금 사용</td><td>-${won(r.credit)}원</td></tr>` : '');
-    $('d-pay').innerHTML = (r.replaced ? `이전 주문 ${r.replaced}은(는) 자동으로 취소되었습니다.<br>` : '') + `입금할 금액 <b>${won(r.payable || r.total)}원</b><br>${CONFIG.accountText}<br>입금자명: ${String(data.payer).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')}`;
+    $('d-pay').innerHTML = r.grow ? '더그로우 직접 주문으로 접수했습니다. 입금·택배비 없이, 원장님이 주문 시트에서 확인(완료)하면 인쇄소 시트에 인쇄할 책으로 표시됩니다.' : (r.replaced ? `이전 주문 ${r.replaced}은(는) 자동으로 취소되었습니다.<br>` : '') + `입금할 금액 <b>${won(r.payable || r.total)}원</b><br>${CONFIG.accountText}<br>입금자명: ${String(data.payer).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')}`;
     $('done').hidden = false; $('d-close').focus();
   } catch (e) {
     err.textContent = '신청이 저장되지 않았습니다. ' + e.message + '\n같은 문제가 계속되면 원장님께 연락 주세요.';
