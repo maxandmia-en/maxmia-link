@@ -33,6 +33,7 @@ h2 i{font-style:normal;background:var(--navy);color:#fff;width:30px;height:30px;
 .sub{margin:0 0 14px;color:var(--mute);font-size:14px}
 .soont{font-size:12px;font-weight:800;color:#fff;background:#adb5bd;border-radius:6px;padding:2px 8px;margin-left:6px;vertical-align:middle}
 .save1{margin:0 0 14px;color:#d9480f;font-size:14px}
+.closed{margin:18px 0 0;background:#fff0f0;border:1.5px solid #ffa8a8;color:#8a1c1c;border-radius:14px;padding:14px 16px;font-size:15.5px;line-height:1.6}.closed b{font-size:17px;display:block;margin-bottom:2px}
 .note{background:#fff8dc;border:1px solid #f1df9a;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.6;margin:10px 0 0}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:18px 14px}
 @media(max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px}}
@@ -314,6 +315,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--navy);bo
 const CONFIG = {
   endpoint: 'https://script.google.com/macros/s/AKfycbwtnzyHilgp4Der8RA48wdlLdDnzwCgSX3wEGZOPe9ZVVB6f9I0uyvQkCZbpbaUtF0B/exec',                 // 구글 Apps Script 웹 앱 주소 (https://script.google.com/macros/s/.../exec)
   round: 1,                     // 지금 받는 가격 차수 (Apps Script의 ROUND와 같게)
+  closed: true,                 // true면 주문 접수 중단 (1차 마감: 2026-12-15)
   deadline: '2026-12-14T23:59:59+09:00',
   deadlineText: '12월 14일(월)',
   shipText: '12월 16일(수)~17일(목) 사이 발송', // 발송 예정일
@@ -578,7 +580,13 @@ const terms = [
   `1차 예약으로 구매한 워크북도 파트너클럽·리더클럽 권수에 포함됩니다.`
 ];
 $('terms').innerHTML = terms.map(t => `<li>${t}</li>`).join('');
-if (new Date() > new Date(CONFIG.deadline)) { $('submit').disabled = true; $('submit').textContent = '1차 예약 마감'; }
+const CLOSED = CONFIG.closed || new Date() > new Date(CONFIG.deadline);
+if (CLOSED) {
+  $('submit').disabled = true; $('submit').textContent = '1차 예약 마감';
+  const cb = document.createElement('div'); cb.className = 'closed';
+  cb.innerHTML = '<b>1차 사전 예약이 마감되었습니다.</b> 주문해 주신 원장님들께 감사드립니다. 지금은 주문을 받지 않으며, 다음 주문 안내는 따로 알려 드리겠습니다.';
+  document.querySelector('main.wrap').prepend(cb);
+}
 
 $('same').onchange = e => {
   if (!e.target.checked) return;
@@ -606,6 +614,7 @@ $('d-close').onclick = () => { $('done').hidden = true; location.reload(); };
 
 /* 신청 */
 $('submit').onclick = async () => {
+  if (CLOSED) { flash('1차 사전 예약이 마감되었습니다.'); return; }
   const err = $('err'); err.textContent = '';
   const t = total();
   $('address').value = $('addr1').value ? `(${$('zip').value}) ${$('addr1').value} ${$('addr2').value.trim()}`.trim() : '';
