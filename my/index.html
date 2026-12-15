@@ -53,6 +53,7 @@ body{margin:0;background:#fff;color:var(--ink);font:16px/1.55 "Noto Sans KR",sys
 .sum .t{border-top:1px solid var(--line);margin-top:4px;padding-top:7px;font-weight:800;font-size:16px}
 .note{margin-top:10px;background:#fff8dc;border:1px solid #f1df9a;border-radius:12px;padding:10px 14px;font-size:14px}
 .foot{margin-top:30px;color:var(--mute);font-size:13px;line-height:1.7;border-top:1px solid var(--line);padding-top:14px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.acts a,.acts button{flex:1 1 140px;text-align:center;border-radius:12px;padding:11px 12px;font:700 15px "Noto Sans KR",sans-serif;cursor:pointer;text-decoration:none;border:1.5px solid var(--navy)}.acts a{background:var(--navy);color:#fff}.acts button{background:#fff;color:#c0392b;border-color:#e8a29a}.acts button.sure{background:#c0392b;color:#fff;border-color:#c0392b}.acts .h{flex-basis:100%;font-size:12.5px;color:var(--mute);margin:0}.st.cr{background:#eef4ff;border:1px solid #c5d6f5;color:#1f3a5f}.new{display:block;text-align:center;margin-top:22px;border-radius:12px;padding:12px;background:var(--yel);color:var(--ink);font-weight:800;text-decoration:none}
 .err{margin:40px auto;max-width:460px;text-align:center;color:var(--mute);padding:0 16px}
 .err b{display:block;color:var(--ink);font-size:18px;margin-bottom:6px}
 </style>
@@ -61,25 +62,81 @@ body{margin:0;background:#fff;color:var(--ink);font:16px/1.55 "Noto Sans KR",sys
 <div id="app"><p class="err">주문 내역을 불러오는 중입니다…</p></div>
 <script src="data.js"></script>
 <script>
+/* 2차 주문을 열 때 live: true → 시트에서 바로 불러오고, 입금 전 주문은 수정·취소 버튼이 보입니다 */
+var CFG = { live: false, api: 'https://script.google.com/macros/s/AKfycbwtnzyHilgp4Der8RA48wdlLdDnzwCgSX3wEGZOPe9ZVVB6f9I0uyvQkCZbpbaUtF0B/exec' };
 window.addEventListener('hashchange', function(){ location.reload(); });
 (async function(){
   var app = document.getElementById('app');
   var fail = function(){ app.innerHTML = '<div class="err"><b>주문 내역을 찾을 수 없습니다</b>받으신 문자의 링크를 다시 눌러 주세요. 계속 안 열리면 문자로 답장 주시면 바로 확인해 드리겠습니다.</div>'; };
   var code = (location.hash || '').replace(/^#/, '').trim().toLowerCase();
-  if (!code || !window.crypto || !crypto.subtle) return fail();
+  if (!code) return fail();
+  var LIVE = CFG.live || /^zztest/.test(code), D = null;
   var enc = new TextEncoder();
   var hex = function(buf){ return Array.from(new Uint8Array(buf)).map(function(x){ return x.toString(16).padStart(2,'0'); }).join(''); };
-  try {
+  if (window.crypto && crypto.subtle) try {
     var id = hex(await crypto.subtle.digest('SHA-256', enc.encode('mm-id:' + code))).slice(0,16);
-    var b64 = (window.MM_ORDERS || {})[id]; if (!b64) return fail();
+    var b64 = (window.MM_ORDERS || {})[id]; if (!b64) throw 0;
     var raw = Uint8Array.from(atob(b64), function(c){ return c.charCodeAt(0); });
     var kb = await crypto.subtle.digest('SHA-256', enc.encode('mm-key:' + code));
     var key = await crypto.subtle.importKey('raw', kb, 'AES-GCM', false, ['decrypt']);
     var pt = await crypto.subtle.decrypt({name:'AES-GCM', iv: raw.slice(0,12)}, key, raw.slice(12));
-    var D = JSON.parse(new TextDecoder().decode(pt));
-  } catch (e) { return fail(); }
+    D = JSON.parse(new TextDecoder().decode(pt));
+  } catch (e) { D = null; }
   var won = function(n){ return n === 0 ? '무료' : n.toLocaleString('ko-KR') + '원'; };
   var esc = function(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
+  if (LIVE) {
+    try {
+      var L = await fetch(CFG.api, {method:'POST', body: JSON.stringify({action:'lookup', code: code})}).then(function(r){ return r.json(); });
+      if (L.ok) return renderLive(L);
+    } catch (e) {}
+  }
+  if (!D) return fail();
+  function renderLive(L){
+    var live = L.orders || [];
+    var due = live.reduce(function(a,o){ return a + (o.status === '대기' ? o.payable : 0); }, 0);
+    var h = '<header class="top"><div class="in"><small>맥스앤미아 · 내 주문</small>'
+      + '<h1>' + esc(L.academy) + ' <b>' + esc(L.director) + '</b> 원장님</h1>'
+      + '<div class="facts"><div><span>주문</span><b>' + live.length + '건</b></div>'
+      + '<div><span>입금할 금액</span><b>' + (due ? due.toLocaleString('ko-KR') + '원' : '없음') + '</b></div>'
+      + '<div><span>남은 적립금</span><b>' + (L.creditBalance || 0).toLocaleString('ko-KR') + '원</b></div></div></div></header><main class="wrap">';
+    if (L.credit) h += '<p class="st cr"><b>적립금 ' + L.creditBalance.toLocaleString('ko-KR') + '원</b>이 남아 있습니다. 주문할 때 학원 코드를 넣으면 책값의 50%까지 쓸 수 있어요. (택배비 제외 · 현금 환불은 안 됩니다)</p>';
+    if (due) h += '<p class="st wait"><b>입금 대기 중입니다.</b> 입금하실 금액 <b>' + due.toLocaleString('ko-KR') + '원</b> · 카카오뱅크 3333-23-2855761 (예금주 최희진). 입금 전까지는 아래에서 직접 고치거나 취소할 수 있습니다.</p>';
+    if (!live.length) h += '<p class="st ok">지금 진행 중인 주문이 없습니다.</p>';
+    live.forEach(function(o){
+      var paid = o.status !== '대기';
+      h += '<section class="od"><h2>주문번호 ' + esc(o.no) + (paid ? ' <em>입금 완료</em>' : ' <em class="w">입금 대기</em>') + '</h2>'
+        + '<p class="sub">' + esc(o.date) + ' 접수' + (o.ship ? ' · ' + esc(o.ship) : '') + '</p><div class="grid">';
+      o.items.forEach(function(i){
+        h += '<div class="pc"><div class="im"><img loading="lazy" alt="' + esc(i.name) + ' 표지" src="../shop/m/MM-' + esc(i.code) + '.jpg" onerror="this.style.visibility=\'hidden\'">'
+          + '<span class="qty">× ' + i.qty + '</span></div><h3>' + esc(i.name) + '</h3>'
+          + '<div class="n"><span>' + i.qty + '개</span><b>' + won(i.amount) + '</b></div></div>';
+      });
+      h += '</div><div class="sum"><div><span>상품 금액</span><span>' + won(o.subtotal) + '</span></div>'
+        + '<div><span>배송비</span><span>' + won(o.shipping) + '</span></div>'
+        + (o.credit ? '<div><span>적립금 사용</span><span>-' + o.credit.toLocaleString('ko-KR') + '원</span></div>' : '')
+        + '<div class="t"><span>' + (paid ? '결제 금액' : '입금할 금액') + '</span><span>' + won(o.payable) + '</span></div></div>';
+      if (o.cancelable) h += '<div class="acts">' + (o.editable ? '<a href="../order/?edit=' + encodeURIComponent(o.no) + '#' + encodeURIComponent(code) + '">주문 고치기</a>' : '')
+        + '<button type="button" data-cancel="' + esc(o.no) + '">주문 취소</button><p class="h">입금 전에만 고치거나 취소할 수 있어요.' + (o.credit ? ' 취소하면 쓴 적립금은 다시 돌아옵니다.' : '') + '</p></div>';
+      h += '</section>';
+    });
+    if (L.open) h += '<a class="new" href="../order/#' + encodeURIComponent(code) + '">새로 주문하기</a>';
+    h += '<p class="foot">입금이 확인된 주문은 화면에서 바꿀 수 없습니다. 바꾸실 부분이 있으면 메일이나 문자로 알려 주세요.<br>© 2026 MYSTEP 마이스텝</p></main>';
+    app.innerHTML = h;
+    document.title = L.academy + ' 내 주문 | 맥스앤미아';
+    app.querySelectorAll('[data-cancel]').forEach(function(b){
+      b.onclick = async function(){
+        if (!b.classList.contains('sure')) { b.classList.add('sure'); b.textContent = '정말 취소할까요? 한 번 더 누르기'; setTimeout(function(){ if (b.isConnected && !b.disabled) { b.classList.remove('sure'); b.textContent = '주문 취소'; } }, 5000); return; }
+        b.disabled = true; b.textContent = '취소하는 중…';
+        try {
+          var r = await fetch(CFG.api, {method:'POST', body: JSON.stringify({action:'cancel', code: code, orderNo: b.getAttribute('data-cancel')})}).then(function(x){ return x.json(); });
+          if (!r.ok) throw new Error(r.error || '취소하지 못했습니다.');
+          renderLive(r);
+          var n = document.createElement('p'); n.className = 'st ok'; n.innerHTML = '<b>' + esc(r.cancelled) + ' 주문을 취소했습니다.</b>';
+          document.querySelector('main.wrap').prepend(n);
+        } catch (e) { b.disabled = false; b.classList.remove('sure'); b.textContent = '주문 취소'; alert(e.message); }
+      };
+    });
+  }
   var waiting = D.orders.some(function(o){ return o.st !== '완료'; });
   var h = '<header class="top"><div class="in"><small>맥스앤미아 1차 사전 예약 · 주문 내역</small>'
     + '<h1>' + esc(D.ac) + ' <b>' + esc(D.nm) + '</b> 원장님</h1>'

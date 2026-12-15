@@ -33,6 +33,7 @@ h2 i{font-style:normal;background:var(--navy);color:#fff;width:30px;height:30px;
 .sub{margin:0 0 14px;color:var(--mute);font-size:14px}
 .soont{font-size:12px;font-weight:800;color:#fff;background:#adb5bd;border-radius:6px;padding:2px 8px;margin-left:6px;vertical-align:middle}
 .save1{margin:0 0 14px;color:#d9480f;font-size:14px}
+.codebox{margin:0 0 16px;background:#f3f7ff;border:1.5px solid #c5d6f5;border-radius:14px;padding:14px 16px}.codebox .row{display:flex;gap:8px;margin-top:6px}.codebox input{flex:1}.codebox .row button{flex:none;border:0;border-radius:10px;background:#1f3a5f;color:#fff;font-weight:700;padding:0 16px;font-size:15px;cursor:pointer}.codebox .msg{margin-top:8px;font-size:14px;line-height:1.6}.codebox .msg b{color:#1f3a5f}.codebox .cr{margin-top:10px;background:#fff;border:1px dashed #9db6e3;border-radius:10px;padding:10px 12px;font-size:14.5px}.editing{margin:18px 0 0;background:#fff8e6;border:1.5px solid #ffd27a;color:#6b4300;border-radius:14px;padding:14px 16px;font-size:15px;line-height:1.6}.editing b{display:block;font-size:16.5px}
 .closed{margin:18px 0 0;background:#fff0f0;border:1.5px solid #ffa8a8;color:#8a1c1c;border-radius:14px;padding:14px 16px;font-size:15.5px;line-height:1.6}.closed b{font-size:17px;display:block;margin-bottom:2px}
 .note{background:#fff8dc;border:1px solid #f1df9a;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.6;margin:10px 0 0}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:18px 14px}
@@ -240,6 +241,12 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--navy);bo
 
 <section>
   <h2><i>7</i>학원 정보</h2>
+  <div class="codebox" id="codebox" hidden>
+    <label for="code">학원 코드 <span style="font-weight:400;color:#5d6b7a">(받으신 코드가 있으면 넣어 주세요)</span></label>
+    <div class="row"><input type="text" id="code" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="예: abc123xyz"><button type="button" id="code-go">불러오기</button></div>
+    <div class="msg" id="code-msg">코드를 넣으면 지난 주문 정보가 채워지고, 적립금을 쓸 수 있습니다.</div>
+    <div class="cr" id="code-cr" hidden><label class="chk" style="margin:0"><input type="checkbox" id="use-credit" checked> 적립금 <b id="cr-bal">0</b>원 중 이번 주문에 쓰기</label><div class="hint" style="margin-top:4px">책값의 50%까지 쓸 수 있어요 (택배비 제외 · 현금 환불은 안 됩니다 · 남은 적립금은 다음 주문에 이어서 쓸 수 있어요)</div></div>
+  </div>
   <div class="form">
     <div><label for="academy">학원 이름 <span class="r">*</span></label><input type="text" id="academy" name="academy" required autocomplete="organization"></div>
     <div><label for="director">원장님 성함 <span class="r">*</span></label><input type="text" id="director" name="director" required autocomplete="name"></div>
@@ -290,6 +297,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--navy);bo
     <span>수량 <b id="s-count">0</b>개</span>
     <span>상품 <b id="s-sub">0</b>원</span>
     <span>택배비 <b id="s-ship">0</b>원</span>
+    <span id="s-cr-w" hidden>적립금 <b id="s-cr">0</b>원</span>
     <span class="tot">결제할 금액 <b id="s-tot">0</b>원</span>
   </div>
   <button class="cta" id="submit" type="button">예약 신청하기</button>
@@ -316,6 +324,8 @@ const CONFIG = {
   endpoint: 'https://script.google.com/macros/s/AKfycbwtnzyHilgp4Der8RA48wdlLdDnzwCgSX3wEGZOPe9ZVVB6f9I0uyvQkCZbpbaUtF0B/exec',                 // 구글 Apps Script 웹 앱 주소 (https://script.google.com/macros/s/.../exec)
   round: 1,                     // 지금 받는 가격 차수 (Apps Script의 ROUND와 같게)
   closed: true,                 // true면 주문 접수 중단 (1차 마감: 2026-12-15)
+  codeOn: false,                // 2차 주문을 열 때 true: 학원 코드 · 적립금 · 주문 수정 사용
+  creditRate: 0.5,              // 적립금은 책값의 50%까지 (Apps Script와 같게)
   deadline: '2026-12-14T23:59:59+09:00',
   deadlineText: '12월 14일(월)',
   shipText: '12월 18일(금) 발송', // 발송 예정일
@@ -342,6 +352,7 @@ const PH_NAME={1:'Single Letters',2:'Short Vowels',3:'Long Vowels',4:'Digraphs &
 P.push({code:'AN10', kind:'an', name:'알파벳 노트 10권 묶음', desc:'MYSTEP Phonics 1 · A4 43쪽 · 10권 한 묶음 (1권당 2,000원)', img:'MM-AN10.jpg', p:[20000,20000,20000], list:null, min:1});
 
 const qty = {}; P.forEach(p => qty[p.code] = 0);
+const ACCT = {code:'', bal:0, editOf:'', editCredit:0};
 const won = n => n.toLocaleString('ko-KR');
 const price = p => p.p[CONFIG.round-1];
 const $ = id => document.getElementById(id);
@@ -397,9 +408,11 @@ function total(){
   let sub=0, cnt=0;
   P.forEach(p => { if (qty[p.code]) { sub += qty[p.code]*price(p); cnt += qty[p.code]; } });
   const ship = cnt ? CONFIG.shipping : 0;
+  const cr = creditFor(sub);
   $('s-count').textContent = won(cnt); $('s-sub').textContent = won(sub);
-  $('s-ship').textContent = won(ship); $('s-tot').textContent = won(sub+ship);
-  return {sub, cnt, ship, tot: sub+ship};
+  $('s-ship').textContent = won(ship); $('s-tot').textContent = won(sub+ship-cr);
+  $('s-cr-w').hidden = !cr; $('s-cr').textContent = '-' + won(cr);
+  return {sub, cnt, ship, cr, tot: sub+ship-cr};
 }
 const sp = (id, n) => Array.from({length:n}, (_,i) => `sample/${id}/p-${String(i+1).padStart(2,'0')}.jpg`);
 const SAMPLE = {
@@ -581,6 +594,52 @@ const terms = [
 ];
 $('terms').innerHTML = terms.map(t => `<li>${t}</li>`).join('');
 const CLOSED = CONFIG.closed || new Date() > new Date(CONFIG.deadline);
+
+/* ===== 학원 코드 · 적립금 · 주문 수정 ===== */
+function creditFor(sub){
+  if (!ACCT.code || !$('use-credit') || !$('use-credit').checked) return 0;
+  return Math.max(0, Math.min(ACCT.bal + ACCT.editCredit, Math.floor(sub * CONFIG.creditRate / 100) * 100));
+}
+const hashCode = (location.hash || '').replace(/^#/, '').trim().toLowerCase();
+const CODE_ON = CONFIG.codeOn || /^zztest/.test(hashCode);
+const editNo = new URLSearchParams(location.search).get('edit') || '';
+async function loadCode(code, quiet){
+  code = String(code || '').trim().toLowerCase(); const msg = $('code-msg');
+  if (!code) { msg.textContent = '학원 코드를 넣어 주세요.'; return; }
+  msg.textContent = '불러오는 중…';
+  try {
+    const r = await fetch(CONFIG.endpoint, {method:'POST', body: JSON.stringify({action:'lookup', code})}).then(x => x.json());
+    if (!r.ok) throw new Error(r.error || '코드를 확인하지 못했습니다.');
+    ACCT.code = code; ACCT.bal = r.creditOn ? (r.creditBalance || 0) : 0;
+    const f = r.prefill || {};
+    ['academy','director','phone','region','email','recipient','recipientPhone','payer'].forEach(id => { if (f[id] && !$(id).value) $(id).value = f[id]; });
+    if (f.address && !$('addr1').value) { const m = String(f.address).match(/^\((\d{5})\)\s*(.*)$/); if (m) { $('zip').value = m[1]; $('addr1').value = m[2]; } else $('addr1').value = f.address; }
+    msg.innerHTML = `<b>${esc(r.academy)} ${esc(r.director)} 원장님</b> 반갑습니다. 지난 주문 정보를 채워 두었어요. <a href="../my/#${encodeURIComponent(code)}">내 주문 보기</a>`;
+    if (editNo) {
+      const o = (r.orders || []).find(x => x.no === editNo);
+      if (!o || !o.editable) { $('edit-bar') && $('edit-bar').remove(); ACCT.editOf=''; flash(o ? '입금이 확인된 주문은 고칠 수 없습니다.' : '고칠 주문을 찾지 못했습니다.'); }
+      else {
+        ACCT.editOf = o.no; ACCT.editCredit = o.credit || 0;
+        P.forEach(p => { if (qty[p.code]) set(p, 0); });
+        o.items.forEach(i => { const p = P.find(x => x.code === i.code); if (p) set(p, i.qty); });
+        $('submit').textContent = '주문 고치기';
+      }
+    }
+    $('code-cr').hidden = !(ACCT.bal + ACCT.editCredit > 0); $('cr-bal').textContent = won(ACCT.bal + ACCT.editCredit);
+    total();
+  } catch (e) { ACCT.code=''; ACCT.bal=0; msg.textContent = e.message; total(); }
+}
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+if (CODE_ON) {
+  $('codebox').hidden = false;
+  $('code-go').onclick = () => loadCode($('code').value);
+  $('code').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); loadCode($('code').value); } });
+  $('use-credit').onchange = total;
+  if (editNo) { const eb = document.createElement('div'); eb.className = 'editing'; eb.id = 'edit-bar';
+    eb.innerHTML = `<b>주문 ${esc(editNo)}을(를) 고치는 중입니다.</b>수량을 바꾼 뒤 아래 [주문 고치기]를 누르면 새 주문으로 접수되고, 이전 주문은 자동으로 취소됩니다. (입금 전 주문만 고칠 수 있어요)`;
+    document.querySelector('main.wrap').prepend(eb); }
+  if (hashCode) { $('code').value = hashCode; loadCode(hashCode); }
+}
 if (CLOSED) {
   $('submit').disabled = true; $('submit').textContent = '1차 예약 마감';
   const cb = document.createElement('div'); cb.className = 'closed';
@@ -638,6 +697,7 @@ $('submit').onclick = async () => {
   ['academy','director','phone','region','email','recipient','recipientPhone','address','memo','payer','website']
     .forEach(id => data[id] = $(id).value.trim());
   data.payMethod = '계좌이체'; data.receipt = '계좌이체'; data.payDate = '';
+  if (ACCT.code) { data.code = ACCT.code; data.useCredit = !!t.cr; if (ACCT.editOf) data.editOf = ACCT.editOf; }
 
   const btn = $('submit'); btn.disabled = true; btn.textContent = '보내는 중…';
   try {
@@ -648,12 +708,12 @@ $('submit').onclick = async () => {
     $('d-no').textContent = r.orderNo;
     $('d-items').innerHTML = data.items.map(i => { const p = P.find(x=>x.code===i.code);
       return `<tr><td>${p.name}</td><td>${i.qty} × ${won(price(p))}원</td></tr>`; }).join('') +
-      `<tr><td>택배비</td><td>${won(r.shipping)}원</td></tr>`;
-    $('d-pay').innerHTML = `입금할 금액 <b>${won(r.total)}원</b><br>${CONFIG.accountText}<br>입금자명: ${String(data.payer).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')}`;
+      `<tr><td>택배비</td><td>${won(r.shipping)}원</td></tr>` + (r.credit ? `<tr><td>적립금 사용</td><td>-${won(r.credit)}원</td></tr>` : '');
+    $('d-pay').innerHTML = (r.replaced ? `이전 주문 ${r.replaced}은(는) 자동으로 취소되었습니다.<br>` : '') + `입금할 금액 <b>${won(r.payable || r.total)}원</b><br>${CONFIG.accountText}<br>입금자명: ${String(data.payer).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')}`;
     $('done').hidden = false; $('d-close').focus();
   } catch (e) {
     err.textContent = '신청이 저장되지 않았습니다. ' + e.message + '\n같은 문제가 계속되면 원장님께 연락 주세요.';
-  } finally { btn.disabled = false; btn.textContent = '예약 신청하기'; }
+  } finally { btn.disabled = false; btn.textContent = ACCT.editOf ? '주문 고치기' : '예약 신청하기'; }
 };
 total();
 </script>
