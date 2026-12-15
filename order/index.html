@@ -243,7 +243,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--navy);bo
   <h2><i>7</i>학원 정보</h2>
   <div class="codebox" id="codebox" hidden>
     <label for="code">학원 코드 <span style="font-weight:400;color:#5d6b7a">(받으신 코드가 있으면 넣어 주세요)</span></label>
-    <div class="row"><input type="text" id="code" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="예: abc123xyz"><button type="button" id="code-go">불러오기</button></div>
+    <div class="row"><input type="text" id="code" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="예: link1234"><button type="button" id="code-go">불러오기</button></div>
     <div class="msg" id="code-msg">코드를 넣으면 지난 주문 정보가 채워지고, 적립금을 쓸 수 있습니다.</div>
     <div class="cr" id="code-cr" hidden><label class="chk" style="margin:0"><input type="checkbox" id="use-credit" checked> 적립금 <b id="cr-bal">0</b>원 중 이번 주문에 쓰기</label><div class="hint" style="margin-top:4px">책값의 50%까지 쓸 수 있어요 (택배비 제외 · 현금 환불은 안 됩니다 · 남은 적립금은 다음 주문에 이어서 쓸 수 있어요)</div></div>
   </div>
@@ -600,11 +600,11 @@ function creditFor(sub){
   if (!ACCT.code || !$('use-credit') || !$('use-credit').checked) return 0;
   return Math.max(0, Math.min(ACCT.bal + ACCT.editCredit, Math.floor(sub * CONFIG.creditRate / 100) * 100));
 }
-const hashCode = (location.hash || '').replace(/^#/, '').trim().toLowerCase();
+const hashCode = decodeURIComponent((location.hash || '').replace(/^#/, '')).toLowerCase().replace(/[^a-z0-9]/g, '');
 const CODE_ON = CONFIG.codeOn || /^zztest/.test(hashCode);
 const editNo = new URLSearchParams(location.search).get('edit') || '';
 async function loadCode(code, quiet){
-  code = String(code || '').trim().toLowerCase(); const msg = $('code-msg');
+  code = String(code || '').toLowerCase().replace(/[^a-z0-9]/g, ''); const msg = $('code-msg');
   if (!code) { msg.textContent = '학원 코드를 넣어 주세요.'; return; }
   msg.textContent = '불러오는 중…';
   try {
