@@ -4,11 +4,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, noai, noimageai">
 <meta name="copyright" content="© 2026 마이스텝 MYSTEP. 맥스(Max)·미아(Mia) 캐릭터는 마이스텝이 출원한 상표입니다(제16류 출원공고). AI 학습·AI 이미지 생성에 사용 금지.">
-<title>맥스앤미아 1차 사전 예약 | MYSTEP</title>
-<meta name="description" content="맥스앤미아 그림책 100권 세트 · 세트 · 합본 1차 사전 예약 신청">
+<title>맥스앤미아 교재 주문 | MYSTEP</title>
+<meta name="description" content="맥스앤미아 겨울특강 Winter Story Club 세트 주문">
 <meta property="og:type" content="website"><meta property="og:site_name" content="MYSTEP 마이스텝">
-<meta property="og:title" content="맥스앤미아 1차 사전 예약 | MYSTEP">
-<meta property="og:description" content="원장님 교재 1차 사전 예약. 12월 14일 마감, 1차 특가">
+<meta property="og:title" content="맥스앤미아 교재 주문 | MYSTEP">
+<meta property="og:description" content="겨울특강 그림책 8권 합본 + 워크북 세트 12,000원">
 <meta property="og:image" content="https://maxandmia-en.github.io/maxmia-link/og-shop.png">
 <meta property="og:url" content="https://maxandmia-en.github.io/maxmia-link/order/">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -24,7 +24,7 @@ a{color:var(--navy)}
 .top h1{margin:10px 0 6px;font:600 clamp(28px,4.4vw,44px)/1.15 Fredoka,"Noto Sans KR";text-wrap:balance}
 .top h1 b{color:var(--yel);font-weight:600}
 .facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-.facts span{background:rgba(255,255,255,.12);border-radius:99px;padding:7px 14px;font-size:14px}
+.facts span[hidden]{display:none}.facts span{background:rgba(255,255,255,.12);border-radius:99px;padding:7px 14px;font-size:14px}
 .facts b{color:var(--yel)}
 .wrap{max-width:1080px;margin:0 auto;padding:10px max(4vw,16px) 40px}
 section{margin-top:34px}
@@ -206,7 +206,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--navy);bo
 
 <section>
   <h2><i>★</i>겨울특강 세트</h2>
-  <p class="sub">겨울방학 특강용 그림책 8권 합본 1권 + 워크북 1권 세트입니다. 지금은 출시 예정이며, 주문이 열리면 안내해 드리겠습니다.</p>
+  <p class="sub">겨울방학 특강용 그림책 8권 합본 1권 + 워크북 1권 세트입니다. 2세트부터 주문할 수 있습니다. 발송일은 인쇄 일정이 정해지면 따로 안내해 드립니다.</p>
   <div id="wss"></div>
 </section>
 
@@ -404,10 +404,13 @@ const maxOf = p => p.kind==='free' ? Math.max(0, Math.min(p.max, FREE_LEFT)) : p
 const SOON = {pb:1, set:1}; // 출시 예정: 주문 불가
 const PB_OPEN = new Set(['PB-L1-1','PB-L1-2','PB-L1-3','PB-L1-4','PB-L2-1','PB-L2-2','PB-L2-3','PB-L2-4','PB-L3-1','PB-L3-2','PB-L3-3','PB-L3-4','PB-L5-1','PB-L5-2']); // 파일 준비된 그림책 합본
 const SET_OPEN = new Set(['SET-L1-1','SET-L1-2','SET-L2-1','SET-L2-2','SET-L3-1','SET-L3-2','SET-L5-1']); // 그림책 합본이 준비된 세트
-const WS_OPEN = false; // 겨울특강 세트: 주문 접수 프로그램(Apps Script)에 SET-WS-1을 넣고 시험한 뒤 true
+const WS_OPEN = true; // 겨울특강 세트 주문 받기 (Apps Script의 OPEN_CODES와 같게)
+const CLOSED = !GROW && (CONFIG.closed || new Date() > new Date(CONFIG.deadline)); // 1차 상품 마감
+const WS_ONLY = CLOSED && WS_OPEN; // 1차는 마감, 겨울특강 세트만 주문 가능
 const isSoon = p => p.kind==='ws' ? !WS_OPEN : !GROW && SOON[p.kind] && !(p.kind==='pb' && PB_OPEN.has(p.code)) && !(p.kind==='set' && SET_OPEN.has(p.code));
 function stepper(p){
   if (isSoon(p)) { const d = document.createElement('div'); d.className='soonb'; d.textContent='출시 예정'; return d; }
+  if (CLOSED && p.kind!=='ws') { const d = document.createElement('div'); d.className='soonb'; d.textContent='1차 예약 마감'; return d; }
   const d = document.createElement('div'); d.className='step';
   d.innerHTML = `<button type="button" aria-label="${p.name} 빼기">−</button><input type="number" inputmode="numeric" min="0" max="500" step="1" value="0" aria-label="${p.name} 수량"><button type="button" aria-label="${p.name} 더하기">+</button>`;
   const [minus, inp, plus] = d.children;
@@ -465,6 +468,7 @@ const SAMPLE = {
   3: {title:'그림책 합본 L3-2', book:{srcs:sp('PB-L3-2',17), total:82, ratio:152/225}, wb:{srcs:sp('WB-L3-1',27), total:135, ratio:210/297, title:'워크북 합본 L3-1 (Books 1~10)'}},
   4: {title:'워크북 합본 L4-1', book:null, wb:{srcs:sp('WB-L4-1',31), total:155, ratio:210/297, title:'워크북 합본 L4-1 (Books 1~10)'}},
   5: {title:'', book:null, wb:null},
+  WS: {title:'겨울특강 그림책 합본', book:{srcs:sp('PB-WS-1',17), total:164, ratio:152/225}, wb:{srcs:sp('WB-WS-1',25), total:116, ratio:210/297, title:'겨울특강 워크북'}},
   GB: {title:'가이드북', book:null, wb:{srcs:sp('GUIDE',12), total:104, ratio:210/297, title:'MyStep 커리큘럼 가이드북'}},
   AN: {title:'알파벳 노트', book:null, wb:{srcs:sp('AN10',9), total:43, ratio:210/297, title:'알파벳 노트 (Phonics 1)'}}
 };
@@ -525,7 +529,7 @@ function turn(d){
 function openSample(L, kind, btn){
   const s = SAMPLE[L], x = s[kind];
   BV.srcs = pageSrcs(x); BV.spread = !!x.spread; BV.ratio = x.ratio || 637/904; BV.i = 0; BV.busy = false;
-  $('sv-title').textContent = (L==='AN'||L==='GB') ? `샘플 · ${x.title}` : `Level ${L} 샘플 · ${x.title || s.title} · ${kind==='book'?'그림책':'워크북'}`;
+  $('sv-title').textContent = L==='WS' ? `샘플 · ${x.title || s.title}` : (L==='AN'||L==='GB') ? `샘플 · ${x.title}` : `Level ${L} 샘플 · ${x.title || s.title} · ${kind==='book'?'그림책':'워크북'}`;
   $('sv-note').textContent = x.total ? `샘플 보기 · 전체 ${x.total}쪽 중 ${BV.srcs.length}쪽만 샘플로 볼 수 있습니다` : '';
   $('sv').hidden = false; document.body.style.overflow = 'hidden';
   buildViews(); sizeBook(); paint(BV.views[0]); status();
@@ -591,10 +595,10 @@ function openDetail(p, from){
   $('dt-body').innerHTML = detailHTML(p);
   const act = $('dt-act'); const st = stepper(p); act.appendChild(st);
   st.dataset.code = p.code; if (st.querySelector('input')) st.querySelector('input').value = qty[p.code];
-  const L = (p.kind==='an'||p.kind==='free') ? 'AN' : p.kind==='gb' ? 'GB' : (p.kind==='ph'||p.kind==='sw'||p.kind==='ws') ? 'X' : (p.L || 1), S = SAMPLE[L] || {};
+  const L = (p.kind==='an'||p.kind==='free') ? 'AN' : p.kind==='gb' ? 'GB' : p.kind==='ws' ? 'WS' : (p.kind==='ph'||p.kind==='sw') ? 'X' : (p.L || 1), S = SAMPLE[L] || {};
   const row = document.createElement('div'); row.className='srow';
   ['book','wb'].forEach(k => { if (!S[k]) return; const b=document.createElement('button'); b.type='button'; b.className='sbtn';
-    b.textContent = (L==='AN'||L==='GB') ? '샘플 보기' : `Level ${L} 샘플 ${k==='book'?'그림책':'워크북'} 보기`; b.onclick = () => openSample(L,k,b); row.appendChild(b); });
+    b.textContent = L==='WS' ? (k==='book' ? '메인북 샘플 보기' : '워크북 샘플 보기') : (L==='AN'||L==='GB') ? '샘플 보기' : `Level ${L} 샘플 ${k==='book'?'그림책':'워크북'} 보기`; b.onclick = () => openSample(L,k,b); row.appendChild(b); });
   act.after(row);
   $('dt').hidden = false; document.body.style.overflow='hidden'; dtLast = from; $('dt-x').focus();
 }
@@ -646,7 +650,19 @@ $('f-deadline').textContent = CONFIG.deadlineText;
 $('f-ship').textContent = CONFIG.shipText;
 $('f-shipfee').textContent = won(CONFIG.shipping)+'원';
 $('account-note').textContent = CONFIG.accountText + ' · 입금이 확인된 순서로 주문이 확정되며, 주문 내역과 계좌는 이메일로도 보내드립니다.';
-const terms = [
+if (WS_ONLY) {
+  document.querySelector('.top h1').innerHTML = '맥스앤미아 <b>겨울특강 세트 주문</b>';
+  document.querySelector('.top h1').nextElementSibling.innerHTML = '지금은 <b>겨울특강 Winter Story Club 세트</b>를 주문할 수 있습니다. 1차 사전 예약 상품은 마감되었습니다.';
+  $('f-deadline').parentElement.hidden = true;
+  $('f-ship').textContent = '인쇄 일정에 맞춰 따로 안내';
+}
+const terms = WS_ONLY ? [
+  `지금은 겨울특강 Winter Story Club 세트(12,000원)만 주문할 수 있습니다. 2세트부터 주문해 주세요.`,
+  `발송일은 인쇄 일정이 정해지면 따로 안내해 드립니다.`,
+  `택배비는 주문 1건마다 ${won(CONFIG.shipping)}원입니다.`,
+  `신청 후 안내 계좌(카카오뱅크 3333-23-2855761 최희진)로 입금해 주시면, 입금이 확인된 순서로 주문이 확정됩니다.`,
+  `발송이 늦어지면 바로 연락드리고, 원하시면 전액 환불해 드립니다.`
+] : [
   `1차 예약 마감은 ${CONFIG.deadlineText}입니다. 화면의 가격은 1차 예약 특가입니다.`,
   `발송 예정일: ${CONFIG.shipText}.`,
   `세트·합본은 상품마다 2개 이상, 그림책 100권 세트는 1세트부터, 알파벳 노트는 10권 묶음 단위로, 파닉스·사이트워드는 상품마다 2세트 이상 주문할 수 있습니다.`,
@@ -656,7 +672,6 @@ const terms = [
   `1차 예약으로 구매한 워크북도 파트너클럽·리더클럽 권수에 포함됩니다.`
 ];
 $('terms').innerHTML = terms.map(t => `<li>${t}</li>`).join('');
-const CLOSED = !GROW && (CONFIG.closed || new Date() > new Date(CONFIG.deadline));
 
 /* ===== 학원 코드 · 적립금 · 주문 수정 ===== */
 function creditFor(sub){
@@ -705,10 +720,16 @@ if (CODE_ON) {
     document.querySelector('main.wrap').prepend(eb); }
   if (hashCode) { $('code').value = hashCode; loadCode(hashCode); }
 }
+const SUBMIT_TEXT = WS_ONLY ? '겨울특강 세트 주문하기' : '예약 신청하기';
 if (CLOSED) {
-  $('submit').disabled = true; $('submit').textContent = '1차 예약 마감';
   const cb = document.createElement('div'); cb.className = 'closed';
-  cb.innerHTML = '<b>1차 사전 예약이 마감되었습니다.</b> 주문해 주신 원장님들께 감사드립니다. 지금은 주문을 받지 않으며, 다음 주문 안내는 따로 알려 드리겠습니다.';
+  if (WS_ONLY) {
+    $('submit').textContent = SUBMIT_TEXT;
+    cb.style.cssText = 'background:#eef8f1;border-color:#9fd3b1;color:#1b5e34'; cb.innerHTML = '<b>지금은 겨울특강 세트를 주문할 수 있습니다.</b> 1차 사전 예약 상품은 마감되었으며, 다음 주문은 따로 알려 드리겠습니다.';
+  } else {
+    $('submit').disabled = true; $('submit').textContent = '1차 예약 마감';
+    cb.innerHTML = '<b>1차 사전 예약이 마감되었습니다.</b> 주문해 주신 원장님들께 감사드립니다. 지금은 주문을 받지 않으며, 다음 주문 안내는 따로 알려 드리겠습니다.';
+  }
   document.querySelector('main.wrap').prepend(cb);
 }
 
@@ -738,7 +759,7 @@ $('d-close').onclick = () => { $('done').hidden = true; location.reload(); };
 
 /* 신청 */
 $('submit').onclick = async () => {
-  if (CLOSED) { flash('1차 사전 예약이 마감되었습니다.'); return; }
+  if (CLOSED && !WS_ONLY) { flash('1차 사전 예약이 마감되었습니다.'); return; }
   const err = $('err'); err.textContent = '';
   const t = total();
   $('address').value = $('addr1').value ? `(${$('zip').value}) ${$('addr1').value} ${$('addr2').value.trim()}`.trim() : '';
@@ -752,7 +773,7 @@ $('submit').onclick = async () => {
   if (!$('agree').checked) msgs.push('안내·개인정보 동의에 체크해 주세요.');
   if (msgs.length) {
     err.textContent = msgs.join('\n');
-    (miss.length ? $(miss[0]) : (!t.cnt ? $('wbs') : $('agree'))).scrollIntoView({behavior:'smooth', block:'center'});
+    (miss.length ? $(miss[0]) : (!t.cnt ? (WS_ONLY ? $('wss') : $('wbs')) : $('agree'))).scrollIntoView({behavior:'smooth', block:'center'});
     return;
   }
   if (!CONFIG.endpoint) { err.textContent = '아직 신청서가 시트와 연결되지 않았습니다. 잠시 후 다시 시도해 주세요.'; return; }
@@ -778,7 +799,7 @@ $('submit').onclick = async () => {
     $('done').hidden = false; $('d-close').focus();
   } catch (e) {
     err.textContent = '신청이 저장되지 않았습니다. ' + e.message + '\n같은 문제가 계속되면 원장님께 연락 주세요.';
-  } finally { btn.disabled = false; btn.textContent = ACCT.editOf ? '주문 고치기' : '예약 신청하기'; }
+  } finally { btn.disabled = false; btn.textContent = ACCT.editOf ? '주문 고치기' : SUBMIT_TEXT; }
 };
 total();
 </script>
