@@ -34,7 +34,7 @@ h2 i{font-style:normal;background:var(--navy);color:#fff;width:30px;height:30px;
 .soont{font-size:12px;font-weight:800;color:#fff;background:#adb5bd;border-radius:6px;padding:2px 8px;margin-left:6px;vertical-align:middle}
 .save1{margin:0 0 14px;color:#d9480f;font-size:14px}
 .gbfree{display:inline-block;margin-left:8px;font-size:13px;font-weight:800;color:#fff;background:#e76f5a;border-radius:20px;padding:3px 10px;vertical-align:middle}
-.kb.gb,.kind.gb{background:#e76f5a}
+.kb.gb,.kind.gb{background:#e76f5a}.kb.ws,.pc .kb.ws,.kind.ws,.dt .kind.ws{background:#c0202f}
 .codebox{margin:0 0 16px;background:#f3f7ff;border:1.5px solid #c5d6f5;border-radius:14px;padding:14px 16px}.codebox .row{display:flex;gap:8px;margin-top:6px}.codebox input{flex:1}.codebox .row button{flex:none;border:0;border-radius:10px;background:#1f3a5f;color:#fff;font-weight:700;padding:0 16px;font-size:15px;cursor:pointer}.codebox .msg{margin-top:8px;font-size:14px;line-height:1.6}.codebox .msg b{color:#1f3a5f}.codebox .cr{margin-top:10px;background:#fff;border:1px dashed #9db6e3;border-radius:10px;padding:10px 12px;font-size:14.5px}.editing{margin:18px 0 0;background:#fff8e6;border:1.5px solid #ffd27a;color:#6b4300;border-radius:14px;padding:14px 16px;font-size:15px;line-height:1.6}.editing b{display:block;font-size:16.5px}
 .closed{margin:18px 0 0;background:#fff0f0;border:1.5px solid #ffa8a8;color:#8a1c1c;border-radius:14px;padding:14px 16px;font-size:15.5px;line-height:1.6}.closed b{font-size:17px;display:block;margin-bottom:2px}
 .note{background:#fff8dc;border:1px solid #f1df9a;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.6;margin:10px 0 0}
@@ -50,7 +50,7 @@ h2 i{font-style:normal;background:var(--navy);color:#fff;width:30px;height:30px;
 .pc .kb{position:absolute;left:8px;top:8px;font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:6px;color:#fff;background:var(--navy)}
 .pc .kb.pb{background:#2f8f5b}.pc .kb.wb{background:#d9822b}.pc .kb.an{background:#c0392b}.kb.ph,.kind.ph{background:#6a4bbf}.kb.sw,.kind.sw{background:#16857a}
 .top .gift{margin-top:10px;display:inline-block;background:#fff4d6;color:#7a4b00;border:1.5px solid #f0c24b;border-radius:10px;padding:8px 12px;font-size:15px}
-#ans .grid,#frees .grid{grid-template-columns:repeat(auto-fill,minmax(220px,280px))}
+#ans .grid,#frees .grid,#wss .grid{grid-template-columns:repeat(auto-fill,minmax(220px,280px))}
 .pc h3{font-size:14.5px;line-height:1.35;margin:4px 0 0;font-weight:700}
 .pc .ds{font-size:12.5px;color:var(--mute);line-height:1.45}
 .prs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:4px 0 2px}
@@ -205,6 +205,12 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--navy);bo
 <form id="f" novalidate>
 
 <section>
+  <h2><i>★</i>겨울특강 세트</h2>
+  <p class="sub">겨울방학 특강용 그림책 8권 합본 1권 + 워크북 1권 세트입니다. 지금은 출시 예정이며, 주문이 열리면 안내해 드리겠습니다.</p>
+  <div id="wss"></div>
+</section>
+
+<section>
   <h2><i>1</i>워크북 합본 (1권씩)</h2>
   <p class="sub">워크북 10권을 1권으로 묶은 합본입니다. 상품마다 2권 이상 주문해 주세요.</p>
   <div id="wbs"></div>
@@ -351,6 +357,7 @@ const CONFIG = {
 const IMG = '../shop/m/';
 const P = [];
 P.push({code:'ONE100', kind:'one', name:'그림책 낱권 100권 세트', desc:'Level 1 20권 · Level 2 20권 · Level 3 20권 · Level 4 20권 · Level 5 20권, 총 100권의 원서', img:'MM-ONE100.jpg', p:[219000,249000,299000], list:345000, min:1});
+P.push({code:'SET-WS-1', kind:'ws', name:'겨울특강 Winter Story Club 세트', desc:'그림책 8권 합본 1권 + 워크북 1권', img:'MM-SET-WS-1.jpg', p:[12000,12000,12000], list:12000, min:2});
 for (let L=1; L<=5; L++) for (const s of [1,2]) {
   const a = s===1 ? [1,2] : [3,4];
   P.push({code:`SET-L${L}-${s}`, kind:'set', L, name:`L${L} 세트 ${s}`, desc:`그림책 합본 L${L}-${a[0]}·L${L}-${a[1]} + 워크북 합본 L${L}-${s}`, img:`MM-SET-L${L}-${s}.jpg`, p:[15000,16000,17000], list:30000, min:2});
@@ -390,14 +397,15 @@ const price = p => p.p[CONFIG.round-1];
 const $ = id => document.getElementById(id);
 
 let toastT; function flash(msg){ let t = document.querySelector('.toast'); if (!t){ t = document.createElement('div'); t.className='toast'; t.setAttribute('role','status'); document.body.appendChild(t); } t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 3200); }
-const UNIT = p => (p.kind==='set'||p.kind==='ph'||p.kind==='sw') ? '세트' : p.kind==='an' ? '묶음' : '권';
+const UNIT = p => (p.kind==='set'||p.kind==='ws'||p.kind==='ph'||p.kind==='sw') ? '세트' : p.kind==='an' ? '묶음' : '권';
 let FREE_LEFT = 10;
 let GB_OK = true; // 첫 주문이면 가이드북 1권 무료 (학원 코드로 지난 주문이 확인되면 false)
 const maxOf = p => p.kind==='free' ? Math.max(0, Math.min(p.max, FREE_LEFT)) : p.kind==='gb' ? (GB_OK ? 1 : 0) : 500;
 const SOON = {pb:1, set:1}; // 출시 예정: 주문 불가
 const PB_OPEN = new Set(['PB-L1-1','PB-L1-2','PB-L1-3','PB-L1-4','PB-L2-1','PB-L2-2','PB-L2-3','PB-L2-4','PB-L3-1','PB-L3-2','PB-L3-3','PB-L3-4','PB-L5-1','PB-L5-2']); // 파일 준비된 그림책 합본
 const SET_OPEN = new Set(['SET-L1-1','SET-L1-2','SET-L2-1','SET-L2-2','SET-L3-1','SET-L3-2','SET-L5-1']); // 그림책 합본이 준비된 세트
-const isSoon = p => !GROW && SOON[p.kind] && !(p.kind==='pb' && PB_OPEN.has(p.code)) && !(p.kind==='set' && SET_OPEN.has(p.code));
+const WS_OPEN = false; // 겨울특강 세트: 주문 접수 프로그램(Apps Script)에 SET-WS-1을 넣고 시험한 뒤 true
+const isSoon = p => p.kind==='ws' ? !WS_OPEN : !GROW && SOON[p.kind] && !(p.kind==='pb' && PB_OPEN.has(p.code)) && !(p.kind==='set' && SET_OPEN.has(p.code));
 function stepper(p){
   if (isSoon(p)) { const d = document.createElement('div'); d.className='soonb'; d.textContent='출시 예정'; return d; }
   const d = document.createElement('div'); d.className='step';
@@ -415,10 +423,11 @@ function prs(p){
   if (p.kind==='free') return `<div class="prs"><div class="p1"><small>무료</small><b>0원</b></div></div><div class="list">남은 수량 <b class="free-left">${FREE_LEFT}</b>권</div>`;
   if (p.kind==='gb') return `<div class="prs"><div class="p1"><small>첫 주문</small><b>무료</b></div></div><div class="list">학원당 1권</div>`;
   if (p.kind==='ph'||p.kind==='sw') return `<div class="prs"><div class="p1"><small>${p.kind==='ph'?'2권 세트':'2권 세트'}</small><b>${won(p.p[0])}원</b></div></div><div class="list">${p.kind==='ph'?'스튜던트북 + 워크북':'리더 + 워크북'}</div>`;
+  if (p.kind==='ws') return `<div class="prs"><div class="p1"><small>2권 세트</small><b>${won(p.p[0])}원</b></div></div><div class="list">그림책 합본 + 워크북</div>`;
   if (p.kind==='an') return `<div class="prs"><div class="p1"><small>10권</small><b>${won(p.p[0])}원</b></div></div><div class="list">1권당 ${won(p.p[0]/10)}원</div>`;
   return `<div class="prs"><div class="p1"><small>1차</small><b>${won(p.p[0])}원</b></div><div class="p2"><small>2차</small><b>${won(p.p[1])}원</b></div><div class="p3"><small>3차</small>${p.p[2]?`<b>${won(p.p[2])}원</b>`:'<em>추후 안내</em>'}</div></div><div class="list">정가 ${won(p.list)}원</div>`;
 }
-const KB = {gb:'원장님용', grow:'더그로우 전용', set:'세트', pb:'그림책 합본 · 5권', wb:'워크북 합본 · 10권', an:'', ph:'파닉스 · 2권', sw:'사이트워드 · 2권'};
+const KB = {ws:'겨울특강 · 2권', gb:'원장님용', grow:'더그로우 전용', set:'세트', pb:'그림책 합본 · 5권', wb:'워크북 합본 · 10권', an:'', ph:'파닉스 · 2권', sw:'사이트워드 · 2권'};
 function card(p){
   const el = document.createElement('article');
   el.className = 'pc' + (isSoon(p) ? ' soon' : ''); el.dataset.code = p.code; if (p.L) el.dataset.lv = p.L;
@@ -542,7 +551,7 @@ function samples(L){
 const TITLES = {"L1-01": "Max Likes Red", "L1-02": "One, Two, Max!", "L1-03": "Peekaboo, Max!", "L1-04": "Max Can Try!", "L1-05": "Max, Look! A Bug", "L1-06": "Max, Yes! Snack Time", "L1-07": "Max, No! Bath Time", "L1-08": "Max, Hop! Animal Moves", "L1-09": "Max, Love! My Best Friend", "L1-10": "Max, Shh! Baby Is Sleeping", "L1-11": "Max, No! In the Garden", "L1-12": "Let's Do It Together!", "L1-13": "Max, Yes! Can I Play?", "L1-14": "Max, Stop! On the Road", "L1-15": "Max, Bye-Bye! School Day", "L1-16": "Max, Love! A Card for Mom", "L1-17": "Max, Hello! New Neighbor", "L1-18": "Max and the Christmas Star", "L1-19": "Max, Wait! At the Vet", "L1-20": "Max, No! Clean-Up Time", "L2-01": "Max, Surprise! Snow Day", "L2-02": "Max, Help! Up the Tree", "L2-03": "Max, No! At the Zoo", "L2-04": "Max, No! At the Library", "L2-05": "Max, Thank You! The Lost Key", "L2-06": "Max, Sorry! The Torn Book", "L2-07": "Max, Love! Get Well Soon", "L2-08": "Max, You Can Do It!", "L2-09": "Max, Wow! Bubbles and Kites", "L2-10": "Max, Surprise! The Big Box", "L2-11": "Max, Yes! Beach Day", "L2-12": "Max, Surprise! A New Friend", "L2-13": "Max, Please! Share the Toys", "L2-14": "Max, Surprise! Picnic Day", "L2-15": "Mia's Costume Party", "L2-16": "Merry Christmas, Max!", "L2-17": "Max, Please! At the Park", "L2-18": "Max, Thank You! Lost Teddy", "L2-19": "Max, Please! Bedtime", "L2-20": "Max, No!", "L3-01": "Max, Yes! Helping Day", "L3-02": "Max, Sorry! The Missing Cake", "L3-03": "Max and the Slow Snail", "L3-04": "The Broken Bike", "L3-05": "Max, No! Cooking Day", "L3-06": "Max, No! At the Doctor", "L3-07": "Max, Thank You! Grandpa's Garden", "L3-08": "Max, No! At School", "L3-09": "Hana Comes to Play", "L3-10": "Our Class Garden", "L3-11": "Max Helps a Bird", "L3-12": "Max's Christmas Wish", "L3-13": "Max, Please! Dinner Time", "L3-14": "Max, Thank You! Rainy Day", "L3-15": "Max, Thank You! Grandma's Glasses", "L3-16": "Max, Sorry! The Broken Vase", "L3-17": "Max, Sorry! Muddy Paws", "L3-18": "Max, Sorry! Mia Is Sorry Too", "L3-19": "Max, Surprise! Birthday Party", "L3-20": "Max, No! Good Morning", "L4-01": "The Lost Kite", "L4-02": "Grandma's Birthday Cake", "L4-03": "Max and the Big Storm", "L4-04": "Mia Makes a Friend at School", "L4-05": "Max Keeps Running", "L4-06": "Mia and Max Go Camping", "L4-07": "The New Puppy Next Door", "L4-08": "Max Is Brave in the Water", "L4-09": "Max and the Treasure Map", "L4-10": "Max at the Dog Show", "L4-11": "Mia's Lemonade Team", "L4-12": "The Day Max Got Lost", "L4-13": "Happy New Year, Max!", "L4-14": "Max's Bad Day", "L4-15": "Max's Christmas Surprise", "L4-16": "Mia's Lost Tooth", "L4-17": "Mia and Baby Sam", "L4-18": "Max, No! At the Store", "L4-19": "In a Dark, Dark Night", "L4-20": "Trick or Treat! Who Is It?", "L5-01": "Farmer Max and the Enormous Turnip", "L5-02": "Mia and the Magic Cooking Pot", "L5-03": "Mia's First Line", "L5-04": "I Will Be a Good Big Sister", "L5-05": "The Empty Pot", "L5-06": "The Lion's Whisker", "L5-07": "I Will Try Tomorrow", "L5-08": "The Mitten", "L5-09": "The North Wind and the Sun", "L5-10": "Taller Than Leo", "L5-11": "", "L5-12": "", "L5-13": "", "L5-14": "", "L5-15": "", "L5-16": "", "L5-17": "", "L5-18": "", "L5-19": "", "L5-20": ""};
 const bk = (L, a, b) => { if (![...Array(b-a+1)].some((_,k)=>TITLES[`L${L}-${String(a+k).padStart(2,'0')}`])) return `<ul><li>Level ${L} ${a}~${b}권</li></ul>`; const out=[]; for (let i=a; i<=b; i++){ const c=`L${L}-${String(i).padStart(2,'0')}`; out.push(`<li><span>${c}</span>${TITLES[c]||''}</li>`);} return `<ol start="${a}">${out.join('')}</ol>`; };
 function detailHTML(p){
-  const kindName = {gb:'원장님 가이드북', one:'그림책 낱권 세트', set:'세트', pb:'그림책 합본', wb:'워크북 합본', an:'알파벳 노트', free:'무료 신청', ph:'파닉스 세트', sw:'사이트워드'}[p.kind];
+  const kindName = {ws:'겨울특강 세트', gb:'원장님 가이드북', one:'그림책 낱권 세트', set:'세트', pb:'그림책 합본', wb:'워크북 합본', an:'알파벳 노트', free:'무료 신청', ph:'파닉스 세트', sw:'사이트워드'}[p.kind];
   let lead='', body='';
   if (p.kind==='pb'){ const s=+p.code.slice(-1), a=(s-1)*5+1;
     lead = `Level ${p.L} 그림책 ${a}~${a+4}권, 5권을 한 권으로 묶은 합본입니다. 책마다 표지와 본문이 그대로 이어지고, 맨 앞에 목차가 있습니다.`;
@@ -559,6 +568,9 @@ function detailHTML(p){
   else if (p.kind==='sw'){
     lead = `MYSTEP Sight Words ${p.n} 리더와 워크북 2권 세트입니다. 리더의 Part마다 QR이 있어 수업 영상과 계단식 읽기 영상을 바로 볼 수 있습니다.`;
     body = `<h4>구성 (2권)</h4><ul><li>리더 36쪽 (152×225mm, QR 영상)</li><li>워크북 25쪽 (A4)</li></ul><p><a href="../w/?sw${p.n}-1" target="_blank" rel="noopener">영상 미리 보기 ↗</a></p>`; }
+  else if (p.kind==='ws'){
+    lead = '겨울방학 특강용 Winter Story Club 8권을 한 권으로 묶은 그림책 합본과, 8권 전체를 다루는 워크북 한 권입니다. Level 3 수준이며, 마지막에는 아이가 나만의 겨울 이야기를 씁니다.';
+    body = `<h4>들어 있는 그림책 (8권)</h4><ol><li>Hello, Snow Day!</li><li>The Secret Snow Hill</li><li>Max and the Missing Hat</li><li>One, Two, Three Snowmen</li><li>Leo’s Big Snow Fort</li><li>Crunch! Swoosh! Brr!</li><li>Hana Feels Blue</li><li>My Winter with Max</li></ol><h4>규격</h4><ul><li>그림책 합본 152×225mm, 164쪽</li><li>워크북 200×280mm, 116쪽</li></ul>`; }
   else if (p.kind==='gb'){
     lead = '다른 학원 원장님을 위한 마이스텝 커리큘럼 안내서입니다. 전체 로드맵과 3가지 코스, 단계마다 책 소개 1쪽과 그 단계의 실제 워크북을 한 장에 4쪽씩 담았습니다. 처음 주문하시는 학원은 1권을 무료로 함께 받으실 수 있습니다.';
     body = `<h4>구성 (104쪽)</h4><ul><li>마이스텝 소개 · 전체 로드맵 · 단계별 한눈에 · 3가지 코스와 문법 흐름</li><li>PART 1 맥스앤미아 Level 1~7 (레벨별 문법 · 함께 읽을 원서 · 워크북 1권)</li><li>PART 2 Phonics 1~4 · PART 3 Sight Words 1~3</li><li>PART 4 원서 (정독 · 다독 · Book Club 워크북)</li><li>PART 5 특강 라인 (매직 스티커 · Winter Story Club)</li></ul><h4>규격</h4><ul><li>A4 (210×297mm), 엠보 코팅 표지, 컬러</li><li>첫 주문에 학원당 1권 무료</li></ul>`; }
@@ -579,7 +591,7 @@ function openDetail(p, from){
   $('dt-body').innerHTML = detailHTML(p);
   const act = $('dt-act'); const st = stepper(p); act.appendChild(st);
   st.dataset.code = p.code; if (st.querySelector('input')) st.querySelector('input').value = qty[p.code];
-  const L = (p.kind==='an'||p.kind==='free') ? 'AN' : p.kind==='gb' ? 'GB' : (p.kind==='ph'||p.kind==='sw') ? 'X' : (p.L || 1), S = SAMPLE[L] || {};
+  const L = (p.kind==='an'||p.kind==='free') ? 'AN' : p.kind==='gb' ? 'GB' : (p.kind==='ph'||p.kind==='sw'||p.kind==='ws') ? 'X' : (p.L || 1), S = SAMPLE[L] || {};
   const row = document.createElement('div'); row.className='srow';
   ['book','wb'].forEach(k => { if (!S[k]) return; const b=document.createElement('button'); b.type='button'; b.className='sbtn';
     b.textContent = (L==='AN'||L==='GB') ? '샘플 보기' : `Level ${L} 샘플 ${k==='book'?'그림책':'워크북'} 보기`; b.onclick = () => openSample(L,k,b); row.appendChild(b); });
@@ -607,6 +619,9 @@ $('one100').appendChild(big);
   const box = document.createElement('div'); box.className='samples'; box.innerHTML = '<b class="lvn">가이드북</b><span>샘플</span>';
   const b = document.createElement('button'); b.type='button'; b.textContent='가이드북 보기'; b.onclick = () => openSample('GB','wb',b); box.appendChild(b);
   $('gbs').appendChild(box); $('gbs').appendChild(g); }
+{ const g = document.createElement('div'); g.className = 'grid';
+  P.filter(p => p.kind==='ws').forEach(p => g.appendChild(card(p)));
+  $('wss').appendChild(g); }
 { const g = document.createElement('div'); g.className = 'grid';
   P.filter(p => p.kind==='ph' || p.kind==='sw').forEach(p => g.appendChild(card(p)));
   $('phs').appendChild(g); }
