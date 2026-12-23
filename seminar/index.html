@@ -80,6 +80,68 @@ label{font-weight:700;font-size:15px;display:block;margin:14px 0 6px}
 <h2>받으시는 자료</h2>
 <div class="items" id="items"></div>
 </section>
+<section id="next" style="text-align:center">
+<div class="card"><b>세미나 이후 자료 안내</b><p class="note" style="margin:6px 0 14px">10만원 스타터와 리딩튜터 · 수능딥독 강의 안내를 보실 수 있습니다.</p>
+<button type="button" class="btn" id="moreBtn" aria-expanded="false" aria-controls="more">이후 자료 안내 받기</button></div>
+</section>
+<div id="more" hidden>
+
+<style>
+.st-top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;background:var(--navy);color:#fff;border-radius:22px 22px 0 0;padding:24px}
+.st-top p{margin:6px 0 0;color:#d3daea}
+.price{font-family:Fredoka;font-size:54px;line-height:1;color:var(--sun)}
+.price small{font-family:"Noto Sans KR";font-size:20px;color:#fff;font-weight:700}
+.st-body{border:1px solid var(--line);border-top:0;border-radius:0 0 22px 22px;background:var(--card);padding:6px 24px 24px}
+.part{border-top:1px solid var(--line);padding-top:18px;margin-top:18px}
+.part:first-child{border-top:0}
+.part>p{margin:0;color:var(--mut);font-size:15px}
+.num{display:inline-flex;width:30px;height:30px;border-radius:50%;background:var(--coral);color:#fff;font-weight:800;align-items:center;justify-content:center;margin-right:8px;font-size:15px}
+.grid9{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.line{background:var(--soft);border-radius:14px;padding:12px}
+.line h4{margin:0 0 8px;font-size:15px}
+.bks{display:flex;gap:8px}
+.bk{border:0;padding:0;background:none;min-height:0;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--ink);font-size:12px;font-weight:700}
+.bk span:first-child{width:58px;height:80px;border-radius:4px;background-size:100% auto;background-position:top;background-color:#fff;box-shadow:0 6px 12px rgba(0,0,0,.18);display:block}
+.series{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:12px}
+.se{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px}
+.se .bk span:first-child{width:84px;height:116px}
+.se h4{margin:0;font-size:13px;line-height:1.35}
+.vid{display:inline-flex;align-items:center;gap:10px;margin-top:12px;background:var(--navy);color:#fff;border-radius:999px;padding:8px 16px 8px 8px;text-decoration:none;font-weight:700;font-size:14px}
+.vid i{width:30px;height:30px;border-radius:50%;background:var(--coral);font-style:normal;display:flex;align-items:center;justify-content:center;font-size:13px}
+@media(max-width:760px){.grid9{grid-template-columns:minmax(0,1fr)}.series{grid-template-columns:repeat(3,minmax(0,1fr))}.st-top{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="starter">
+<h2>10만원 스타터</h2>
+<div class="st-top"><div><b style="font-size:22px">① + ② + ③ 을 10만원에</b><p>강의 영상과 영어 도서관은 원아워로 열어 드립니다.</p></div><div class="price">10<small>만원</small></div></div>
+<div class="st-body">
+<div class="part"><h3><span class="num">1</span>맥스앤미아 콘텐츠</h3><p><b style="color:var(--ink)">맥스앤미아 전체 이용</b> · 파닉스부터 앞으로 업데이트되는 모든 책까지</p></div>
+<div class="part"><h3><span class="num">2</span>독해서 1권 선택</h3><p>강의 영상(원아워) · 강의노트 · 확인 문제 워크북 · 정답지 · 교재는 별도 구매</p>
+<a class="vid" href="https://drive.google.com/file/d/1KPzUqfx_Iwf0aUW07z4UwAX8FbcYFmsn/view" target="_blank" rel="noopener"><i aria-hidden="true">▶</i>독해 워크북 3종 안내 영상 (4분)</a>
+<div class="grid9" id="rd"></div></div>
+<div class="part"><h3><span class="num">3</span>원서 워크북 세트 1개 선택</h3><p>세트 하나의 워크북 전체 · 원서는 별도 구매</p>
+<div class="series" id="ow"></div></div>
+<div class="part"><div class="card" style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;background:var(--soft)"><div><b>신청서 → 입금 → 자료 전달</b><br><span class="note">국민은행 90451330075 (예금주 최희진)</span></div><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSccopZ-Z3ijjZwK4NMuBX9Bs-x4E7IeZCYE-L9bvqvsVn82WQ/viewform" target="_blank" rel="noopener">스타터 신청서 ↗</a></div></div>
+</div>
+</section>
+
+<style>
+.rt-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.pr{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 14px;font-size:15px;border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
+.pr .h{font-size:12px;color:var(--mut);text-align:right}.pr strong{text-align:right;white-space:nowrap}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.flow div{background:var(--soft);border-radius:14px;padding:12px;font-weight:700}
+.flow em{font-style:normal;font-family:Fredoka;font-size:20px;color:var(--coral);margin-right:6px}
+@media(max-width:760px){.rt-grid{grid-template-columns:minmax(0,1fr)}.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section id="rt">
+<h2>리딩튜터 · 수능딥독 강의</h2>
+<p class="sub">아이들은 강의를 보며 스스로 독해, 선생님은 평가와 피드백</p>
+<div class="rt-grid" id="rtp"></div>
+<div class="flow"><div><em>1</em>핵심 어휘</div><div><em>2</em>끊어 읽기 · 해석</div><div><em>3</em>내용 정리</div><div><em>4</em>오늘의 표현</div></div>
+<p class="note" style="margin:12px 0 0">권마다 강의 영상(원아워) · 강의노트 · 확인 문제 워크북 · 정답지 · 교재는 학생마다 별도 구매</p>
+<div class="card" style="margin-top:16px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between"><div><b>신청서 → 입금 → 자료 전달</b><br><span class="note">국민은행 90451330075 (예금주 최희진)</span></div><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLScX0PrIjVwqpChzlKaEOvcBUyN36S6jOeXTbVu7OuTByOfCFw/viewform" target="_blank" rel="noopener">강의 신청서 ↗</a></div>
+</section>
+</div>
 </main>
 
 <style>
@@ -132,6 +194,27 @@ const ITEMS=[
  li:["강의 영상을 보며 강의노트 채우기","확인 문제 워크북으로 마무리","교재는 학생마다 따로 구매"],ex:"한 단원 약 20분: 어휘 → 강의 보며 해석 → 강의노트 → 워크북 → 선생님 확인",fl:[["XRT1","리딩튜터 1"],["XDD1","수능딥독 1"]]}];
 $("items").innerHTML=ITEMS.map(x=>`<div class="it">${x.site?`<a class="cv" href="${SITE}" target="_blank" rel="noopener" aria-label="맥스앤미아 샘플 도서관" style="background:#fff url(img/mm.jpg) center/cover"></a>`:`<button type="button" class="cv" data-fl="${x.c}" aria-label="${x.t} 넘겨 보기" style="${cvStyle(x.c)}"></button>`}<div><b>${x.t}</b><small>${x.tag}</small><p>${x.d}</p><div class="go">${x.site?`<a href="${SITE}" target="_blank" rel="noopener">샘플 도서관에서 보기 ↗</a>`:(x.fl||[]).map(([c,n])=>`<a href="#" data-fl="${c}">${n} 넘겨 보기</a>`).join("")}</div></div></div>`).join("");
 
+/* 독해서 9권 */
+const RD=[["리딩튜터 스타터","초등 고학년",[["XRS1","1"],["XRS2","2"],["XRS3","3"]]],
+["리딩튜터","중등",[["XRT1","1"],["XRT2","2"],["XRT3","3"]]],
+["수능딥독","중3~고등",[["XDD1","1"],["XDD2","2"],["XDD3","3"]]]];
+$("rd").innerHTML=RD.map(([t,s,b])=>`<div class="line"><h4>${t} 1~3 <span class="note" style="font-weight:400">· ${s}</span></h4><div class="bks">${b.map(([c,n])=>`<button type="button" class="bk" data-fl="${c}" aria-label="${t} ${n} 넘겨 보기"><span style="${cvStyle(c)}"></span><span>${n}권</span></button>`).join("")}</div></div>`).join("");
+
+/* 원서 워크북 시리즈 */
+const OW=[["ORT11","ORT 리더 워크북","리더스 입문 · Stage 1-1 ~ 6-1, 13권",["Stage 1-1 ~ 6-1"]],
+["CREP","Elephant & Piggie (코꿀이) · Core Reading","리더스 입문 · Level A Starter, 84쪽",["어휘","내용 이해","이야기 구조"]],
+["CRPETE","Pete the Cat · Core Reading","리더스 · Level A Starter, 109쪽",["어휘","내용 이해","이야기 구조"]],
+["CRFG","Fly Guy · Core Reading","리더스 · Level B Explore",["Hi! Fly Guy","There Was an Old Lady Who Swallowed Fly Guy","Super Fly Guy 등"]],
+["NATEBC","Nate the Great Book Club (1~2권)","",[]],
+["AAR","All Aboard Reading","리더스 · Level A 워크북, 4권 합본 104쪽",["4권 합본"]],
+["XW1","라이팅 워크북 1~4","쓰기 · 단계별 4권",["1권","2권","3권","4권"]],
+["XMW","Mercy Watson Book Club (1~2권)","얼리 챕터북 · Unit별 + 중간·최종 북 리포트",["1~2권 워크북"]],
+["XBG","The Bad Guys (1~2권)","챕터북 · 두 챕터씩 Unit, 권별 Unit 1~4",["1권","2권"]],
+["XRD","Roald Dahl Book Club","챕터북 · 파트별 어휘·내용·문법·북 리포트",["The Magic Finger","Fantastic Mr. Fox"]]];
+$("ow").innerHTML=OW.map(([c,t])=>`<div class="se"><button type="button" class="bk" data-fl="${c}" aria-label="${t} 넘겨 보기"><span style="${cvStyle(c)}"></span></button><h4>${t}</h4></div>`).join("");
+
+/* 리딩튜터 가격 */
+$("rtp").innerHTML=["리딩튜터 스타터","리딩튜터","수능딥독"].map(t=>`<div class="card rt-c"><h3>${t}</h3><div class="pr"><span></span><span class="h">권별</span><span class="h">시리즈 전체</span><span>가격</span><strong>6만원</strong><strong>12만원</strong></div></div>`).join("");
 
 /* 넘겨 보기 */
 const RDI="강의 영상(원아워) · 강의노트 · 확인 문제 워크북 · 정답지 (교재는 별도 구매)";
@@ -165,6 +248,7 @@ function openFlip(code){const [n,title]=S[code];const one=innerWidth<820;FB={cod
  let x0=null;$("fbStage").addEventListener("touchstart",e=>x0=e.touches[0].clientX,{passive:true});$("fbStage").addEventListener("touchend",e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)flipGo(dx<0?1:-1);x0=null});
  $("fbBook").onclick=e=>{const r=$("fbBook").getBoundingClientRect();flipGo(e.clientX>r.left+r.width/2?1:-1)};
  drawFlip();$("fbX").focus()}
+document.getElementById("moreBtn").onclick=e=>{const m=document.getElementById("more");m.hidden=false;e.currentTarget.closest("#next").hidden=true;m.scrollIntoView({behavior:"smooth"})};
 function closeFlip(){$("flip").hidden=true;FB=null;document.body.style.overflow=""}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-fl]");if(b){e.preventDefault();openFlip(b.dataset.fl);return}
  const s=e.target.closest("[data-site]");if(s){const a=document.createElement("a");a.href=SITE;a.target="_blank";a.rel="noopener";a.click()}});
