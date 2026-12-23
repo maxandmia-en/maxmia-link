@@ -73,7 +73,7 @@ label{font-weight:700;font-size:15px;display:block;margin:14px 0 6px}
 </section>
 
 <style>
-.items{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.items{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
 .it{text-align:center}
 .it .cv{display:block;width:100%;aspect-ratio:.705;border-radius:6px;background-size:100% auto;background-position:top;background-color:#fff;box-shadow:0 8px 18px rgba(0,0,0,.18);border:0;padding:0;cursor:pointer;min-height:0}
 .it b{display:block;margin-top:10px;font-size:15px}.it small{color:var(--mut);font-size:13px}
@@ -173,7 +173,7 @@ XRT1:[8,"리딩튜터 1 · Section 01 수업용 워크북"],XRT2:[8,"리딩튜�
 XDD1:[8,"수능딥독 1 · Unit 1 수업용 워크북"],XDD2:[8,"수능딥독 2 · Unit 1 수업용 워크북"],XDD3:[8,"수능딥독 3 · Unit 1 수업용 워크북"],
 CREP:[8,"Elephant & Piggie (코꿀이) · Core Reading 워크북 (앞 8쪽)"],CRPETE:[8,"Pete the Cat · Core Reading 워크북 (앞 8쪽)"],NATEBC:[8,"Nate the Great Book Club · Book 1 워크북 (앞 8쪽)"],CRFG:[1,"Fly Guy · Core Reading 워크북 (표지)"],AAR:[8,"All Aboard Reading · Level A 워크북 (앞 8쪽)"],XW1:[16,"라이팅 워크북 1 (앞 16쪽)"],XW2:[16,"라이팅 워크북 2 (앞 16쪽)"],XW3:[16,"라이팅 워크북 3 (앞 16쪽)"],XW4:[16,"라이팅 워크북 4 (앞 16쪽)"],
 XEP:[3,"Elephant & Piggie · Can I Play Too? 워크북 (맛보기)"],XFG:[3,"Fly Guy · Super Fly Guy 워크북 (맛보기)"],XPETE:[8,"Pete the Cat · Bad Banana 워크북 (앞 8쪽)"],
-XMW:[6,"Mercy Watson Book Club 워크북 (앞 6쪽)"],XBG:[6,"The Bad Guys 워크북 (앞 6쪽)"],XRD:[6,"Roald Dahl Book Club 워크북 (앞 6쪽)"]};
+XMW:[6,"Mercy Watson Book Club 워크북 (앞 6쪽)"],PM1:[8,"파닉스 몬스터 1 워크북 (앞 8쪽)"],XSS:[8,"잉글리시 싱싱 Theme 1 워크북 (앞 8쪽)"],PIGOUT:[8,"All Aboard Reading · Pig Out! 워크북 (앞 8쪽)"],XBG:[6,"The Bad Guys 워크북 (앞 6쪽)"],XRD:[6,"Roald Dahl Book Club 워크북 (앞 6쪽)"]};
 const cvStyle=c=>{const k=Math.min(scOf(c),S[c][0]);return `background-image:url(strips/${c}_0.jpg);background-size:100% ${k*100}%;background-position:0 0`};
 const SITE="https://maxandmia-en.github.io/maxmia-link/library/?v=2";
 
@@ -191,9 +191,11 @@ const ITEMS=[
  li:["영상 보고 따라 말하기","짝과 묻고 답하기","표현을 문장으로 쓰기"],ex:"수업 끝 10분, 영상으로 오늘의 표현을 따라 말하고 → 짝과 묻고 답한 뒤 → 워크북에 써서 마무리",fl:[["XLT","1~3과 보기"]]},
 {c:"MM",t:"맥스앤미아 책 1~5권",tag:"샘플 도서관에서 미리보기",d:"레벨마다 그림책 1권과 워크북 1권을 드립니다. 책마다 정해진 문법을 워크북으로 연습하고, 배운 문법은 다음 레벨에서 다시 만납니다.",
  li:["L1 Max Likes Red · L2 Snow Day · L3 Helping Day","L4 The Lost Kite · L5 Magic Cooking Pot","L6 Max Goes to the Vet · L7 Lost Under the Stars"],ex:"L3 『Helping Day』를 읽고 워크북으로 3인칭 단수 · Does ~? 연습",site:1},
+{c:"PM1",t:"파닉스 · 소리영어 · 원서 워크북",tag:"1권씩 · 정답지 포함",d:"파닉스 몬스터 1 워크북, 잉글리시 싱싱 Theme 1 워크북, 원서 워크북 4종(All Aboard Reading Pig Out!, 코꿀이 Can I Play Too?, Hi! Fly Guy, Mercy Watson Book Club 1권)을 1권씩 드립니다.",
+ li:["파닉스: 글자와 소리 규칙","소리영어: 듣고 따라 말하기","원서: 읽고 단어 · 내용 · 쓰기"],ex:"원서 한 권을 함께 읽고 → 워크북으로 단어와 내용 확인 → 문장 쓰기로 마무리",fl:[["PM1","파닉스 몬스터"],["XSS","잉글리시 싱싱"],["PIGOUT","Pig Out!"],["XMW","Mercy Watson"]]},
 {c:"XRT1",t:"리딩튜터 · 수능딥독 워크북 샘플",tag:"독해 · 초등 고학년~중등",d:"리딩튜터 1 Section 01과 수능딥독 1 Unit 01의 수업용 워크북, 워크북 3종 수업 안내 PDF, 4분 안내 영상입니다. 실제 수업 한 단원을 그대로 돌려 볼 수 있습니다.",
  li:["강의 영상을 보며 강의노트 채우기","확인 문제 워크북으로 마무리","교재는 학생마다 따로 구매"],ex:"한 단원 약 20분: 어휘 → 강의 보며 해석 → 강의노트 → 워크북 → 선생님 확인",fl:[["XRT1","리딩튜터 1"],["XDD1","수능딥독 1"]]}];
-$("items").innerHTML=ITEMS.map(x=>`<div class="it">${x.site?`<a class="cv" href="${SITE}" target="_blank" rel="noopener" aria-label="맥스앤미아 샘플 도서관" style="background:#fff url(img/mm.jpg) center/cover"></a>`:`<button type="button" class="cv" data-fl="${x.c}" aria-label="${x.t} 넘겨 보기" style="${cvStyle(x.c)}"></button>`}<b>${x.t}</b><small>${x.tag}</small></div>`).join("");
+$("items").innerHTML=ITEMS.map(x=>`<div class="it">${x.site?`<a class="cv" href="${SITE}" target="_blank" rel="noopener" aria-label="맥스앤미아 샘플 도서관" style="background:#fff url(img/mm.jpg) center/cover"></a>`:`<button type="button" class="cv" data-fl="${x.c}" aria-label="${x.t} 넘겨 보기" style="${cvStyle(x.c)}"></button>`}<b>${x.t}</b><small>${x.tag}</small>${x.fl&&x.fl.length>2?`<small>${x.fl.map(([c,n])=>`<a href="#" data-fl="${c}" style="color:inherit">${n}</a>`).join(" · ")}</small>`:""}</div>`).join("");
 
 /* 독해서 9권 */
 const RD=[["리딩튜터 스타터","초등 고학년",[["XRS1","1"],["XRS2","2"],["XRS3","3"]]],
