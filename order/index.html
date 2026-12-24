@@ -343,12 +343,12 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--navy);bo
 const CONFIG = {
   endpoint: 'https://script.google.com/macros/s/AKfycbwtnzyHilgp4Der8RA48wdlLdDnzwCgSX3wEGZOPe9ZVVB6f9I0uyvQkCZbpbaUtF0B/exec',                 // 구글 Apps Script 웹 앱 주소 (https://script.google.com/macros/s/.../exec)
   round: 1,                     // 지금 받는 가격 차수 (Apps Script의 ROUND와 같게)
-  closed: true,                 // true면 주문 접수 중단 (1차 마감: 2026-12-15)
-  codeOn: false,                // 2차 주문을 열 때 true: 학원 코드 · 적립금 · 주문 수정 사용
+  closed: false,                // true면 주문 접수 중단 (12-25 1차 가격으로 다시 엶 · 12-28 마감)
+  codeOn: true,                 // true: 학원 코드 · 적립금 · 주문 수정 사용
   creditRate: 0.5,              // 적립금은 책값의 50%까지 (Apps Script와 같게)
-  deadline: '2026-12-14T23:59:59+09:00',
-  deadlineText: '12월 14일(월)',
-  shipText: '12월 18일(금) 발송', // 발송 예정일
+  deadline: '2026-12-28T23:59:59+09:00',
+  deadlineText: '12월 28일(월)',
+  shipText: '입금 확인 후 순차 발송', // 발송 예정일
   shipping: 3000,
   accountText: '입금 계좌: 카카오뱅크 3333-23-2855761 (예금주 최희진)' // 예: '○○은행 000-0000-0000 (예금주 ○○○)'
 };
