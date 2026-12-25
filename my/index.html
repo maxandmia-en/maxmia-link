@@ -127,7 +127,7 @@ window.addEventListener('hashchange', function(){ location.reload(); });
       h += '<section class="od"><h2>주문번호 ' + esc(o.no) + (paid ? ' <em>입금 완료</em>' : ' <em class="w">입금 대기</em>') + '</h2>'
         + '<p class="sub">' + esc(o.date) + ' 접수' + (o.ship ? ' · ' + esc(o.ship) : '') + '</p><div class="grid">';
       o.items.forEach(function(i){
-        h += '<div class="pc"><div class="im"><img loading="lazy" alt="' + esc(i.name) + ' 표지" src="../shop/m/MM-' + esc(i.code) + '.jpg" onerror="this.style.visibility=\'hidden\'">'
+        h += '<div class="pc"><div class="im"><img loading="lazy" alt="' + esc(i.name) + ' 표지" src="../shop/m/MM-' + esc(String(i.code).replace(/^WB-(L\d+-\d+)$/, 'WB10-$1')) + '.jpg" onerror="this.style.visibility=\'hidden\'">'
           + '<span class="qty">× ' + i.qty + '</span></div><h3>' + esc(i.name) + '</h3>'
           + '<div class="n"><span>' + i.qty + '개</span><b>' + won(i.amount) + '</b></div></div>';
       });
