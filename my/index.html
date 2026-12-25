@@ -63,7 +63,7 @@ body{margin:0;background:#fff;color:var(--ink);font:16px/1.55 "Noto Sans KR",sys
 <script src="data.js"></script>
 <script>
 /* 2차 주문을 열 때 live: true → 시트에서 바로 불러오고, 입금 전 주문은 수정·취소 버튼이 보입니다 */
-var CFG = { live: false, api: 'https://script.google.com/macros/s/AKfycbwtnzyHilgp4Der8RA48wdlLdDnzwCgSX3wEGZOPe9ZVVB6f9I0uyvQkCZbpbaUtF0B/exec' };
+var CFG = { live: true, api: 'https://script.google.com/macros/s/AKfycbwtnzyHilgp4Der8RA48wdlLdDnzwCgSX3wEGZOPe9ZVVB6f9I0uyvQkCZbpbaUtF0B/exec' };
 window.addEventListener('hashchange', function(){ location.reload(); });
 (async function(){
   var app = document.getElementById('app');
