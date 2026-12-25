@@ -99,7 +99,7 @@ window.addEventListener('hashchange', function(){ location.reload(); });
       + '<div class="facts"><div><span>주문</span><b>' + live.length + '건</b></div>'
       + '<div><span>입금할 금액</span><b>' + (due ? due.toLocaleString('ko-KR') + '원' : '없음') + '</b></div>'
       + '<div><span>남은 적립금</span><b>' + (L.creditBalance || 0).toLocaleString('ko-KR') + '원</b></div></div></div></header><main class="wrap">';
-    if (L.credit) h += '<p class="st cr"><b>적립금 ' + L.creditBalance.toLocaleString('ko-KR') + '원</b>이 남아 있습니다. 주문할 때 학원 코드를 넣으면 책값의 50%까지 쓸 수 있어요. (택배비 제외 · 현금 환불은 안 됩니다)</p>';
+    if (L.credit) h += '<p class="st cr"><b>적립금 ' + L.creditBalance.toLocaleString('ko-KR') + '원</b>이 남아 있습니다. 주문할 때 학원 코드를 넣으면 책값의 50%와 택배비까지 쓸 수 있어요. (현금 환불은 안 됩니다)</p>';
     if (due) h += '<p class="st wait"><b>입금 대기 중입니다.</b> 입금하실 금액 <b>' + due.toLocaleString('ko-KR') + '원</b> · 카카오뱅크 3333-23-2855761 (예금주 최희진). 입금 전까지는 아래에서 직접 고치거나 취소할 수 있습니다.</p>';
     if (!live.length) h += '<p class="st ok">지금 진행 중인 주문이 없습니다.</p>';
     live.forEach(function(o){

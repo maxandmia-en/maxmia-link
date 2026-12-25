@@ -265,7 +265,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--navy);bo
     <label for="code">학원 코드 <span style="font-weight:400;color:#5d6b7a">(받으신 코드가 있으면 넣어 주세요)</span></label>
     <div class="row"><input type="text" id="code" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="예: link1234"><button type="button" id="code-go">불러오기</button></div>
     <div class="msg" id="code-msg">코드를 넣으면 지난 주문 정보가 채워지고, 적립금을 쓸 수 있습니다.</div>
-    <div class="cr" id="code-cr" hidden><label class="chk" style="margin:0"><input type="checkbox" id="use-credit" checked> 적립금 <b id="cr-bal">0</b>원 중 이번 주문에 쓰기</label><div class="hint" style="margin-top:4px">책값의 50%까지 쓸 수 있어요 (택배비 제외 · 현금 환불은 안 됩니다 · 남은 적립금은 다음 주문에 이어서 쓸 수 있어요)</div></div>
+    <div class="cr" id="code-cr" hidden><label class="chk" style="margin:0"><input type="checkbox" id="use-credit" checked> 적립금 <b id="cr-bal">0</b>원 중 이번 주문에 쓰기</label><div class="hint" style="margin-top:4px">책값의 50%와 택배비까지 쓸 수 있어요 (현금 환불은 안 됩니다 · 남은 적립금은 다음 주문에 이어서 쓸 수 있어요)</div></div>
   </div>
   <div class="form">
     <div><label for="academy">학원 이름 <span class="r">*</span></label><input type="text" id="academy" name="academy" required autocomplete="organization"></div>
@@ -345,7 +345,7 @@ const CONFIG = {
   round: 1,                     // 지금 받는 가격 차수 (Apps Script의 ROUND와 같게)
   closed: false,                // true면 주문 접수 중단 (12-25 1차 가격으로 다시 엶 · 12-28 마감)
   codeOn: true,                 // true: 학원 코드 · 적립금 · 주문 수정 사용
-  creditRate: 0.5,              // 적립금은 책값의 50%까지 (Apps Script와 같게)
+  creditRate: 0.5,              // 적립금은 책값의 50% + 택배비까지 (Apps Script와 같게)
   deadline: '2026-12-28T23:59:59+09:00',
   deadlineText: '12월 28일(월)',
   shipText: '입금 확인 후 순차 발송', // 발송 예정일
@@ -455,7 +455,7 @@ function total(){
   let sub=0, cnt=0;
   P.forEach(p => { if (qty[p.code]) { sub += qty[p.code]*price(p); cnt += qty[p.code]; } });
   const ship = cnt && !GROW ? CONFIG.shipping : 0;
-  const cr = creditFor(sub);
+  const cr = creditFor(sub, ship);
   $('s-count').textContent = won(cnt); $('s-sub').textContent = won(sub);
   $('s-ship').textContent = won(ship); $('s-tot').textContent = won(sub+ship-cr);
   $('s-cr-w').hidden = !cr; $('s-cr').textContent = '-' + won(cr);
@@ -674,9 +674,9 @@ const terms = WS_ONLY ? [
 $('terms').innerHTML = terms.map(t => `<li>${t}</li>`).join('');
 
 /* ===== 학원 코드 · 적립금 · 주문 수정 ===== */
-function creditFor(sub){
+function creditFor(sub, ship){ // 책값의 50% + 택배비 전액까지
   if (!ACCT.code || !$('use-credit') || !$('use-credit').checked) return 0;
-  return Math.max(0, Math.min(ACCT.bal + ACCT.editCredit, Math.floor(sub * CONFIG.creditRate / 100) * 100));
+  return Math.max(0, Math.min(ACCT.bal + ACCT.editCredit, Math.floor(sub * CONFIG.creditRate / 100) * 100 + (ship || 0)));
 }
 const hashCode = decodeURIComponent((location.hash || '').replace(/^#/, '')).toLowerCase().replace(/[^a-z0-9]/g, '');
 const CODE_ON = CONFIG.codeOn || GROW || /^zztest/.test(hashCode);
