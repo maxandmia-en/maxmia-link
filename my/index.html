@@ -54,6 +54,8 @@ body{margin:0;background:#fff;color:var(--ink);font:16px/1.55 "Noto Sans KR",sys
 .note{margin-top:10px;background:#fff8dc;border:1px solid #f1df9a;border-radius:12px;padding:10px 14px;font-size:14px}
 .foot{margin-top:30px;color:var(--mute);font-size:13px;line-height:1.7;border-top:1px solid var(--line);padding-top:14px}
 .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.acts a,.acts button{flex:1 1 140px;text-align:center;border-radius:12px;padding:11px 12px;font:700 15px "Noto Sans KR",sans-serif;cursor:pointer;text-decoration:none;border:1.5px solid var(--navy)}.acts a{background:var(--navy);color:#fff}.acts button{background:#fff;color:#c0392b;border-color:#e8a29a}.acts button.sure{background:#c0392b;color:#fff;border-color:#c0392b}.acts .h{flex-basis:100%;font-size:12.5px;color:var(--mute);margin:0}.st.cr{background:#eef4ff;border:1px solid #c5d6f5;color:#1f3a5f}.new{display:block;text-align:center;margin-top:22px;border-radius:12px;padding:12px;background:var(--yel);color:var(--ink);font-weight:800;text-decoration:none}
+.login{max-width:420px;margin:48px auto;padding:0 16px;text-align:center}.login h1{font:600 26px Fredoka,"Noto Sans KR",sans-serif;margin:0 0 6px;color:var(--navy)}.login p{color:var(--mute);font-size:14.5px;margin:0 0 18px}.login form{display:flex;flex-direction:column;gap:10px}.login input{font:600 18px "Noto Sans KR",sans-serif;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;text-align:center}.login input:focus{outline:none;border-color:var(--navy)}.login button{font:700 16px "Noto Sans KR",sans-serif;padding:13px;border:0;border-radius:12px;background:var(--navy);color:#fff;cursor:pointer}.login .e{color:#c0392b;font-size:14px;min-height:20px;margin:0}.login .h{font-size:13px;margin-top:14px}
+.info{margin-top:16px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14.5px;line-height:1.7}.info b{display:inline-block;min-width:74px;color:var(--mute);font-weight:700}.ship{margin-top:10px;background:var(--card);border-radius:12px;padding:9px 14px;font-size:14px;line-height:1.6}.ship b{color:var(--mute);font-weight:700;margin-right:6px}.out{background:none;border:0;color:#c9d6e6;font:500 13px "Noto Sans KR",sans-serif;text-decoration:underline;cursor:pointer;padding:0;float:right}
 .err{margin:40px auto;max-width:460px;text-align:center;color:var(--mute);padding:0 16px}
 .err b{display:block;color:var(--ink);font-size:18px;margin-bottom:6px}
 </style>
@@ -67,9 +69,23 @@ var CFG = { live: true, api: 'https://script.google.com/macros/s/AKfycbwtnzyHilg
 window.addEventListener('hashchange', function(){ location.reload(); });
 (async function(){
   var app = document.getElementById('app');
-  var fail = function(){ app.innerHTML = '<div class="err"><b>주문 내역을 찾을 수 없습니다</b>받으신 문자의 링크를 다시 눌러 주세요. 계속 안 열리면 문자로 답장 주시면 바로 확인해 드리겠습니다.</div>'; };
-  var code = decodeURIComponent((location.hash || '').replace(/^#/, '')).toLowerCase().replace(/[^a-z0-9]/g, '');
-  if (!code) return fail();
+  var norm = function(c){ return String(c || '').toLowerCase().replace(/[^a-z0-9]/g, ''); };
+  var store = { get: function(){ try { return localStorage.getItem('mm-code') || ''; } catch (e) { return ''; } },
+    set: function(c){ try { c ? localStorage.setItem('mm-code', c) : localStorage.removeItem('mm-code'); } catch (e) {} } };
+  var login = function(err){ /* 들어오면 바로 학원 코드로 로그인 */
+    store.set('');
+    app.innerHTML = '<div class="login"><h1>내 주문 보기</h1><p>받으신 <b>학원 코드</b>를 넣으면 주문 내역과 배송지를 볼 수 있어요.<br>입금 전 주문은 여기서 직접 고치거나 취소할 수 있습니다.</p>'
+      + '<form id="lf"><input id="lc" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="예: mystep1234" aria-label="학원 코드"><p class="e" id="le">' + (err || '') + '</p><button type="submit">로그인</button></form>'
+      + '<p class="h">학원 코드를 모르시면 mystepedu77@gmail.com 으로 학원 이름과 연락처를 보내 주세요.</p></div>';
+    document.title = '내 주문 보기 | 맥스앤미아';
+    var lc = document.getElementById('lc'); lc.focus();
+    document.getElementById('lf').onsubmit = function(e){ e.preventDefault(); var c = norm(lc.value); if (!c) { document.getElementById('le').textContent = '학원 코드를 넣어 주세요.'; return; } location.hash = c; };
+  };
+  var fail = function(){ login('학원 코드가 맞지 않습니다. 받으신 코드를 다시 확인해 주세요.'); };
+  var code = norm(decodeURIComponent((location.hash || '').replace(/^#/, '')));
+  if (!code && store.get()) { location.replace('#' + store.get()); return; }
+  if (!code) return login();
+  window.mmLogout = function(){ store.set(''); location.replace(location.pathname + location.search); };
   var LIVE = CFG.live || /^zztest/.test(code), D = null;
   var enc = new TextEncoder();
   var hex = function(buf){ return Array.from(new Uint8Array(buf)).map(function(x){ return x.toString(16).padStart(2,'0'); }).join(''); };
@@ -87,18 +103,22 @@ window.addEventListener('hashchange', function(){ location.reload(); });
   if (LIVE) {
     try {
       var L = await fetch(CFG.api, {method:'POST', body: JSON.stringify({action:'lookup', code: code})}).then(function(r){ return r.json(); });
-      if (L.ok) return renderLive(L);
+      if (L.ok) { store.set(code); return renderLive(L); }
     } catch (e) {}
   }
   if (!D) return fail();
   function renderLive(L){
     var live = L.orders || [];
     var due = live.reduce(function(a,o){ return a + (o.status === '대기' ? o.payable : 0); }, 0);
-    var h = '<header class="top"><div class="in"><small>맥스앤미아 · 내 주문</small>'
+    var f = L.prefill || {};
+    var h = '<header class="top"><div class="in"><small>맥스앤미아 · 내 주문</small><button type="button" class="out" onclick="mmLogout()">로그아웃</button>'
       + '<h1>' + esc(L.academy) + ' <b>' + esc(L.director) + '</b> 원장님</h1>'
       + '<div class="facts"><div><span>주문</span><b>' + live.length + '건</b></div>'
       + '<div><span>입금할 금액</span><b>' + (due ? due.toLocaleString('ko-KR') + '원' : '없음') + '</b></div>'
       + '<div><span>남은 적립금</span><b>' + (L.creditBalance || 0).toLocaleString('ko-KR') + '원</b></div></div></div></header><main class="wrap">';
+    h += '<div class="info"><div><b>연락처</b>' + esc(f.phone || '-') + '</div>'
+      + '<div><b>받는 분</b>' + esc(f.recipient || f.director || '-') + (f.recipientPhone ? ' · ' + esc(f.recipientPhone) : '') + '</div>'
+      + '<div><b>배송지</b>' + esc(f.address || '아직 주문이 없습니다') + '</div></div>';
     if (L.credit) h += '<p class="st cr"><b>적립금 ' + L.creditBalance.toLocaleString('ko-KR') + '원</b>이 남아 있습니다. 주문할 때 학원 코드를 넣으면 책값의 50%와 택배비까지 쓸 수 있어요. (현금 환불은 안 됩니다)</p>';
     if (due) h += '<p class="st wait"><b>입금 대기 중입니다.</b> 입금하실 금액 <b>' + due.toLocaleString('ko-KR') + '원</b> · 카카오뱅크 3333-23-2855761 (예금주 최희진). 입금 전까지는 아래에서 직접 고치거나 취소할 수 있습니다.</p>';
     if (!live.length) h += '<p class="st ok">지금 진행 중인 주문이 없습니다.</p>';
@@ -114,7 +134,8 @@ window.addEventListener('hashchange', function(){ location.reload(); });
       h += '</div><div class="sum"><div><span>상품 금액</span><span>' + won(o.subtotal) + '</span></div>'
         + '<div><span>배송비</span><span>' + won(o.shipping) + '</span></div>'
         + (o.credit ? '<div><span>적립금 사용</span><span>-' + o.credit.toLocaleString('ko-KR') + '원</span></div>' : '')
-        + '<div class="t"><span>' + (paid ? '결제 금액' : '입금할 금액') + '</span><span>' + won(o.payable) + '</span></div></div>';
+        + '<div class="t"><span>' + (paid ? '결제 금액' : '입금할 금액') + '</span><span>' + won(o.payable) + '</span></div></div>'
+        + (o.address ? '<div class="ship"><b>배송</b>' + esc(o.recipient) + (o.recipientPhone ? ' · ' + esc(o.recipientPhone) : '') + '<br>' + esc(o.address) + '</div>' : '');
       if (o.cancelable) h += '<div class="acts">' + (o.editable ? '<a href="../order/?edit=' + encodeURIComponent(o.no) + '#' + encodeURIComponent(code) + '">주문 고치기</a>' : '')
         + '<button type="button" data-cancel="' + esc(o.no) + '">주문 취소</button><p class="h">입금 전에만 고치거나 취소할 수 있어요.' + (o.credit ? ' 취소하면 쓴 적립금은 다시 돌아옵니다.' : '') + '</p></div>';
       h += '</section>';

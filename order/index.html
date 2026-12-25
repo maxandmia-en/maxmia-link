@@ -185,12 +185,14 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--navy);bo
 .done .pay{background:#fff8dc;border-radius:12px;padding:12px 14px;font-size:14.5px;line-height:1.7}
 .done .pay b{font-size:20px;color:var(--red)}
 .done button{margin-top:16px;width:100%}
+.mylink{float:right;color:#fff;background:rgba(255,255,255,.16);border-radius:999px;padding:6px 12px;font-size:13.5px;font-weight:700;text-decoration:none;margin:2px 0 6px 10px}
 @media(prefers-reduced-motion:no-preference){.pc,.big{transition:box-shadow .15s,border-color .15s}}
 </style>
 </head>
 <body>
 <div id="msnav-slot"></div><script src="../nav.js"></script>
 <header class="top"><div class="in">
+  <a class="mylink" href="../my/">내 주문 보기 · 학원 코드 로그인</a>
   <h1>맥스앤미아 <b>1차 사전 예약</b></h1>
   <div>지금은 <b>워크북 합본</b>, <b>그림책 10권 합본 (Level 1~5)</b>, <b>세트 (Level 1~5)</b>, <b>그림책 낱권 100권 세트</b>, <b>알파벳 노트</b>, <b>파닉스·사이트워드</b>를 주문할 수 있습니다. 나머지는 출시 예정입니다.</div>
   <div class="facts">
@@ -678,7 +680,8 @@ function creditFor(sub, ship){ // 책값의 50% + 택배비 전액까지
   if (!ACCT.code || !$('use-credit') || !$('use-credit').checked) return 0;
   return Math.max(0, Math.min(ACCT.bal + ACCT.editCredit, Math.floor(sub * CONFIG.creditRate / 100) * 100 + (ship || 0)));
 }
-const hashCode = decodeURIComponent((location.hash || '').replace(/^#/, '')).toLowerCase().replace(/[^a-z0-9]/g, '');
+const savedCode = (() => { try { return localStorage.getItem('mm-code') || ''; } catch (e) { return ''; } })(); // 내 주문에서 로그인한 코드
+const hashCode = decodeURIComponent((location.hash || '').replace(/^#/, '')).toLowerCase().replace(/[^a-z0-9]/g, '') || savedCode;
 const CODE_ON = CONFIG.codeOn || GROW || /^zztest/.test(hashCode);
 const editNo = new URLSearchParams(location.search).get('edit') || '';
 async function loadCode(code, quiet){
@@ -688,7 +691,7 @@ async function loadCode(code, quiet){
   try {
     const r = await fetch(CONFIG.endpoint, {method:'POST', body: JSON.stringify({action:'lookup', code})}).then(x => x.json());
     if (!r.ok) throw new Error(r.error || '코드를 확인하지 못했습니다.');
-    ACCT.code = code; ACCT.bal = r.creditOn ? (r.creditBalance || 0) : 0;
+    ACCT.code = code; ACCT.bal = r.creditOn ? (r.creditBalance || 0) : 0; try { localStorage.setItem('mm-code', code); } catch (e) {}
     GB_OK = !(r.orders || []).some(o => o.no !== editNo); // 지난 주문이 있으면 가이드북은 이미 받으신 것
     { const g = P.find(p => p.kind==='gb'); if (g && qty[g.code] > maxOf(g)) { set(g, maxOf(g)); flash('가이드북은 첫 주문에 함께 보내 드려서 이번 주문에는 넣지 않았어요.'); } document.querySelectorAll('[data-code="GUIDE"] .list').forEach(el => el.textContent = GB_OK ? '학원당 1권' : '지난 주문에 함께 보내 드렸어요'); }
     const f = r.prefill || {};
