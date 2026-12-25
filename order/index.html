@@ -192,7 +192,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--navy);bo
 <div id="msnav-slot"></div><script src="../nav.js"></script>
 <header class="top"><div class="in">
   <h1>맥스앤미아 <b>1차 사전 예약</b></h1>
-  <div>지금은 <b>워크북 합본</b>, <b>그림책 합본 (Level 1~3, Level 5 1~10권)</b>, <b>세트 (Level 1~3, L5 세트 1)</b>, <b>그림책 낱권 100권 세트</b>, <b>알파벳 노트</b>, <b>파닉스·사이트워드</b>를 주문할 수 있습니다. 나머지는 출시 예정입니다.</div>
+  <div>지금은 <b>워크북 합본</b>, <b>그림책 10권 합본 (Level 1~5)</b>, <b>세트 (Level 1~5)</b>, <b>그림책 낱권 100권 세트</b>, <b>알파벳 노트</b>, <b>파닉스·사이트워드</b>를 주문할 수 있습니다. 나머지는 출시 예정입니다.</div>
   <div class="facts">
     <span>예약 마감 <b id="f-deadline"></b></span>
     <span>발송 예정 <b id="f-ship"></b></span>
@@ -224,14 +224,14 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--navy);bo
 
 <section>
   <h2><i>3</i>그림책 합본 (1권씩)</h2>
-  <p class="sub">그림책 5권을 1권으로 묶은 합본입니다. Level 1~3과 Level 5 합본 1·2(1~10권)는 지금 주문할 수 있고, 나머지는 출시 예정입니다. 상품마다 2권 이상 주문해 주세요.</p>
+  <p class="sub">그림책 10권을 1권으로 묶은 합본입니다 (1~10권, 11~20권). 워크북 합본과 같은 10권 단위이고, Level 1~5 모두 주문할 수 있습니다. 상품마다 2권 이상 주문해 주세요.</p>
   <div id="pbs"></div>
 </section>
 
 <section>
   <h2><i>4</i>세트 구성</h2>
-  <p class="sub">그림책 합본 2권 + 워크북 합본 1권 묶음입니다. Level 1~3과 L5 세트 1은 지금 주문할 수 있고, 나머지는 출시 예정입니다. 세트마다 2세트 이상 주문해 주세요.</p>
-  <p class="save1">그림책·워크북을 따로 사는 것보다 <b>세트가 더 저렴합니다</b> (1차 기준 3권에 6,000원 절약).</p>
+  <p class="sub">그림책 10권 합본 1권 + 워크북 10권 합본 1권 묶음입니다 (1~10권, 11~20권). Level 1~5 모두 주문할 수 있습니다. 세트마다 2세트 이상 주문해 주세요.</p>
+  <p class="save1">그림책·워크북을 따로 사는 것보다 <b>세트가 더 저렴합니다</b> (1차 기준 2권에 2,000원 절약).</p>
   <div id="sets"></div>
 </section>
 
@@ -255,7 +255,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--navy);bo
 
 <section id="grow-sec" hidden>
   <h2><i>★</i>더그로우 전용</h2>
-  <p class="sub">더그로우 코드로 들어왔을 때만 보입니다. 스티커맵·챕터북·그림책 10권 합본을 주문할 수 있고, 위의 출시 예정 상품도 모두 주문할 수 있습니다. (택배비·입금 없음, 원장님 확인 후 인쇄소로 넘어갑니다)</p>
+  <p class="sub">더그로우 코드로 들어왔을 때만 보입니다. 스티커맵·챕터북을 주문할 수 있고, 위의 출시 예정 상품도 모두 주문할 수 있습니다. (택배비·입금 없음, 원장님 확인 후 인쇄소로 넘어갑니다)</p>
   <div id="grows"></div>
 </section>
 
@@ -360,10 +360,10 @@ P.push({code:'ONE100', kind:'one', name:'그림책 낱권 100권 세트', desc:'
 P.push({code:'SET-WS-1', kind:'ws', name:'겨울특강 Winter Story Club 세트', desc:'그림책 8권 합본 1권 + 워크북 1권', img:'MM-SET-WS-1.jpg', p:[12000,12000,12000], list:12000, min:2});
 for (let L=1; L<=5; L++) for (const s of [1,2]) {
   const a = s===1 ? [1,2] : [3,4];
-  P.push({code:`SET-L${L}-${s}`, kind:'set', L, name:`L${L} 세트 ${s}`, desc:`그림책 합본 L${L}-${a[0]}·L${L}-${a[1]} + 워크북 합본 L${L}-${s}`, img:`MM-SET-L${L}-${s}.jpg`, p:[15000,16000,17000], list:30000, min:2});
+  P.push({code:`SET-L${L}-${s}`, kind:'set', L, name:`L${L} 세트 ${s}`, desc:`그림책 10권 합본 L${L} ${s===1?'1~10':'11~20'}권 + 워크북 합본 L${L}-${s}`, img:`MM-SET-L${L}-${s}.jpg`, p:[15000,16000,17000], list:30000, min:2});
 }
-for (let L=1; L<=5; L++) for (let s=1; s<=4; s++)
-  P.push({code:`PB-L${L}-${s}`, kind:'pb', L, name:`그림책 합본 L${L}-${s}`, desc:`L${L} ${(s-1)*5+1}~${s*5}권 (5권 합본)`, img:`MM-PB-L${L}-${s}.jpg`, p:[7000,7500,null], list:12000, min:2});
+for (let L=1; L<=5; L++) for (const s of [1,2])
+  P.push({code:`PB10-L${L}-${s}`, kind:'pb', L, name:`그림책 합본 L${L}-${s}`, desc:`L${L} ${(s-1)*10+1}~${s*10}권 (10권 합본)`, img:`MM-PB10-L${L}-${s}.jpg`, p:[10000,10000,null], list:null, min:2});
 for (let L=1; L<=5; L++) for (const s of [1,2])
   P.push({code:`WB-L${L}-${s}`, kind:'wb', L, name:`워크북 합본 L${L}-${s}`, desc:`L${L} ${(s-1)*10+1}~${s*10}권 (10권 합본)`, img:`MM-WB10-L${L}-${s}.jpg`, p:[7000,7500,null], list:10000, min:2});
 
@@ -383,7 +383,7 @@ if (GROW) {
   GP.push({code:'CH-L6-1', g:'챕터북', name:'챕터북 L6 1-4권 합본', desc:'신국판'});
   GP.push({code:'CH-L7-1', g:'챕터북', name:'챕터북 L7 1-4권 합본', desc:'신국판'});
   GP.push({code:'CHWB-L7-1', g:'챕터북', name:'챕터북 L7 워크북 1-4권 합본', desc:'200×280'});
-  for (let L=1; L<=5; L++) for (const s of [1,2]) GP.push({code:`PB10-L${L}-${s}`, g:'그림책 10권 합본', name:`그림책 L${L} 10권 합본 (${s===1?'1-10':'11-20'})`, desc: L===1 ? '신국판 · 10권 합본 파일 준비됨' : (L===2||L===3||(L===5&&s===1)) ? '신국판 · 5권 합본 2권으로 인쇄' + (L===5?' (170쪽 넘음)':'') : '신국판 · 파일 준비 중'});
+  if (0) for (let L=1; L<=5; L++) for (const s of [1,2]) GP.push({code:`PB10-L${L}-${s}`, g:'그림책 10권 합본', name:`그림책 L${L} 10권 합본 (${s===1?'1-10':'11-20'})`, desc: L===1 ? '신국판 · 10권 합본 파일 준비됨' : (L===2||L===3||(L===5&&s===1)) ? '신국판 · 5권 합본 2권으로 인쇄' + (L===5?' (170쪽 넘음)':'') : '신국판 · 파일 준비 중'});
   GP.forEach(x => P.push({code:x.code, kind:'grow', g:x.g, name:x.name, desc:x.desc, img:`MM-${x.code}.jpg`, p:[0,0,0], list:null, min:1}));
 }
 P.push({code:'GUIDE', kind:'gb', name:'MyStep 커리큘럼 가이드북', desc:'원장님용 · A4 104쪽 · 단계별 책 소개 + 실제 워크북', img:'MM-GUIDE.jpg', p:[0,0,0], list:null, min:1});
@@ -401,7 +401,7 @@ const UNIT = p => (p.kind==='set'||p.kind==='ws'||p.kind==='ph'||p.kind==='sw') 
 let FREE_LEFT = 10;
 let GB_OK = true; // 첫 주문이면 가이드북 1권 무료 (학원 코드로 지난 주문이 확인되면 false)
 const maxOf = p => p.kind==='free' ? Math.max(0, Math.min(p.max, FREE_LEFT)) : p.kind==='gb' ? (GB_OK ? 1 : 0) : 500;
-const SOON = {pb:1, set:1}; // 출시 예정: 주문 불가
+const SOON = {}; // 출시 예정: 주문 불가 (12-25 L1~L5 그림책·세트 모두 엶)
 const PB_OPEN = new Set(['PB-L1-1','PB-L1-2','PB-L1-3','PB-L1-4','PB-L2-1','PB-L2-2','PB-L2-3','PB-L2-4','PB-L3-1','PB-L3-2','PB-L3-3','PB-L3-4','PB-L5-1','PB-L5-2']); // 파일 준비된 그림책 합본
 const SET_OPEN = new Set(['SET-L1-1','SET-L1-2','SET-L2-1','SET-L2-2','SET-L3-1','SET-L3-2','SET-L5-1']); // 그림책 합본이 준비된 세트
 const WS_OPEN = true; // 겨울특강 세트 주문 받기 (Apps Script의 OPEN_CODES와 같게)
@@ -428,9 +428,9 @@ function prs(p){
   if (p.kind==='ph'||p.kind==='sw') return `<div class="prs"><div class="p1"><small>${p.kind==='ph'?'2권 세트':'2권 세트'}</small><b>${won(p.p[0])}원</b></div></div><div class="list">${p.kind==='ph'?'스튜던트북 + 워크북':'리더 + 워크북'}</div>`;
   if (p.kind==='ws') return `<div class="prs"><div class="p1"><small>2권 세트</small><b>${won(p.p[0])}원</b></div></div><div class="list">그림책 합본 + 워크북</div>`;
   if (p.kind==='an') return `<div class="prs"><div class="p1"><small>10권</small><b>${won(p.p[0])}원</b></div></div><div class="list">1권당 ${won(p.p[0]/10)}원</div>`;
-  return `<div class="prs"><div class="p1"><small>1차</small><b>${won(p.p[0])}원</b></div><div class="p2"><small>2차</small><b>${won(p.p[1])}원</b></div><div class="p3"><small>3차</small>${p.p[2]?`<b>${won(p.p[2])}원</b>`:'<em>추후 안내</em>'}</div></div><div class="list">정가 ${won(p.list)}원</div>`;
+  return `<div class="prs"><div class="p1"><small>1차</small><b>${won(p.p[0])}원</b></div><div class="p2"><small>2차</small><b>${won(p.p[1])}원</b></div><div class="p3"><small>3차</small>${p.p[2]?`<b>${won(p.p[2])}원</b>`:'<em>추후 안내</em>'}</div></div>${p.list?`<div class="list">정가 ${won(p.list)}원</div>`:''}`;
 }
-const KB = {ws:'겨울특강 · 2권', gb:'원장님용', grow:'더그로우 전용', set:'세트', pb:'그림책 합본 · 5권', wb:'워크북 합본 · 10권', an:'', ph:'파닉스 · 2권', sw:'사이트워드 · 2권'};
+const KB = {ws:'겨울특강 · 2권', gb:'원장님용', grow:'더그로우 전용', set:'세트', pb:'그림책 합본 · 10권', wb:'워크북 합본 · 10권', an:'', ph:'파닉스 · 2권', sw:'사이트워드 · 2권'};
 function card(p){
   const el = document.createElement('article');
   el.className = 'pc' + (isSoon(p) ? ' soon' : ''); el.dataset.code = p.code; if (p.L) el.dataset.lv = p.L;
@@ -557,15 +557,15 @@ const bk = (L, a, b) => { if (![...Array(b-a+1)].some((_,k)=>TITLES[`L${L}-${Str
 function detailHTML(p){
   const kindName = {ws:'겨울특강 세트', gb:'원장님 가이드북', one:'그림책 낱권 세트', set:'세트', pb:'그림책 합본', wb:'워크북 합본', an:'알파벳 노트', free:'무료 신청', ph:'파닉스 세트', sw:'사이트워드'}[p.kind];
   let lead='', body='';
-  if (p.kind==='pb'){ const s=+p.code.slice(-1), a=(s-1)*5+1;
-    lead = `Level ${p.L} 그림책 ${a}~${a+4}권, 5권을 한 권으로 묶은 합본입니다. 책마다 표지와 본문이 그대로 이어지고, 맨 앞에 목차가 있습니다.`;
-    body = `<h4>들어 있는 그림책 (5권)</h4>${bk(p.L,a,a+4)}<h4>규격</h4><ul><li>152×225mm</li></ul>`; }
+  if (p.kind==='pb'){ const s=+p.code.slice(-1), a=(s-1)*10+1;
+    lead = `Level ${p.L} 그림책 ${a}~${a+9}권, 10권을 한 권으로 묶은 합본입니다. 워크북 합본과 같은 10권 단위이고, 책마다 표지와 본문이 그대로 이어집니다.`;
+    body = `<h4>들어 있는 그림책 (10권)</h4>${bk(p.L,a,a+9)}<h4>규격</h4><ul><li>152×225mm</li></ul>`; }
   else if (p.kind==='wb'){ const s=+p.code.slice(-1), a=(s-1)*10+1;
     lead = `Level ${p.L} 워크북 ${a}~${a+9}권, 10권을 한 권으로 묶은 합본입니다. 그림책 합본과 같은 순서로 이어져 수업에 바로 씁니다.`;
     body = `<h4>들어 있는 워크북 (10권)</h4>${bk(p.L,a,a+9)}<h4>규격</h4><ul><li>200×280mm</li></ul>`; }
   else if (p.kind==='set'){ const s=+p.code.slice(-1), a=(s-1)*10+1;
-    lead = `Level ${p.L} ${a}~${a+9}권을 그림책 합본 2권 + 워크북 합본 1권으로 한 번에 받는 묶음입니다.`;
-    body = `<h4>구성 (3권)</h4><div class="grp">그림책 합본 L${p.L}-${s*2-1}</div>${bk(p.L,a,a+4)}<div class="grp">그림책 합본 L${p.L}-${s*2}</div>${bk(p.L,a+5,a+9)}<div class="grp">워크북 합본 L${p.L}-${s} (위 10권의 워크북)</div>`; }
+    lead = `Level ${p.L} ${a}~${a+9}권을 그림책 10권 합본 1권 + 워크북 10권 합본 1권으로 한 번에 받는 묶음입니다.`;
+    body = `<h4>구성 (2권)</h4><div class="grp">그림책 합본 L${p.L}-${s} (10권 합본)</div>${bk(p.L,a,a+9)}<div class="grp">워크북 합본 L${p.L}-${s} (위 10권의 워크북)</div>`; }
   else if (p.kind==='ph'){
     lead = `MYSTEP Phonics ${p.n} (${PH_NAME[p.n]}) 스튜던트북과 워크북 2권 세트입니다. 스튜던트북 유닛마다 QR이 있어, 휴대폰으로 찍으면 그 유닛의 수업 영상${p.n===1?'과 챈트':''}이 바로 열립니다.`;
     body = `<h4>구성 (2권)</h4><ul><li>스튜던트북 ${PH_PG[p.n][0]}쪽 (QR 수업 영상)</li><li>워크북 ${PH_PG[p.n][1]}쪽</li></ul><h4>규격</h4><ul><li>A4 (210×297mm)</li></ul><p><a href="../w/?p${p.n}-1" target="_blank" rel="noopener">수업 영상 미리 보기 ↗</a></p>`; }
@@ -630,7 +630,7 @@ $('one100').appendChild(big);
   P.filter(p => p.kind==='ph' || p.kind==='sw').forEach(p => g.appendChild(card(p)));
   $('phs').appendChild(g); }
 if (GROW) { $('grow-sec').hidden = false;
-  ['스티커맵','챕터북','그림책 10권 합본'].forEach(gn => { const h = document.createElement('h3'); h.className = 'lvn'; h.textContent = gn; h.style.margin = '18px 0 8px';
+  ['스티커맵','챕터북'].forEach(gn => { const h = document.createElement('h3'); h.className = 'lvn'; h.textContent = gn; h.style.margin = '18px 0 8px';
     const g = document.createElement('div'); g.className = 'grid'; P.filter(p => p.kind==='grow' && p.g===gn).forEach(p => g.appendChild(card(p)));
     $('grows').appendChild(h); $('grows').appendChild(g); }); }
 function showFree(){ document.querySelectorAll('.free-left').forEach(el => el.textContent = FREE_LEFT);
