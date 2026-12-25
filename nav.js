@@ -28,6 +28,8 @@
     '#msnav ul a:hover,#msnav ul a.on{background:#FFF0D6;color:#1F3A5F}' +
     '#msnav .mn-cta{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;background:#E8603C;color:#fff;text-decoration:none;font-weight:700;font-size:15px;white-space:nowrap}' +
     '#msnav .mn-cta.on{background:#1F3A5F}' +
+    '#msnav .mn-login{display:inline-flex;align-items:center;gap:5px;min-height:40px;padding:0 14px;border-radius:999px;border:2px solid #1F3A5F;background:#fff;color:#1F3A5F;text-decoration:none;font-weight:800;font-size:15px;white-space:nowrap}' +
+    '#msnav .mn-login:hover,#msnav .mn-login.on{background:#1F3A5F;color:#fff}' +
     '#msnav .mn-btn{display:none;margin-left:6px;width:44px;height:44px;border:0;border-radius:12px;background:transparent;cursor:pointer;align-items:center;justify-content:center}' +
     '#msnav .mn-btn span,#msnav .mn-btn span:before,#msnav .mn-btn span:after{display:block;width:22px;height:2.5px;border-radius:2px;background:#1F3A5F;position:relative;transition:.2s}' +
     '#msnav .mn-btn span:before,#msnav .mn-btn span:after{content:"";position:absolute;left:0}' +
@@ -38,12 +40,14 @@
       '#msnav.open ul{display:flex}' +
       '#msnav ul a{padding:14px 12px;border-radius:12px;font-size:17px}' +
       '#msnav ul li+li a{border-top:1px solid #F1E8DA;border-radius:0}' +
-      '#msnav .mn-cta{margin-left:auto;min-height:38px;padding:0 14px;font-size:14px}' +
+      '#msnav .mn-cta{min-height:38px;padding:0 12px;font-size:14px}' +
+      '#msnav .mn-login{margin-left:auto;min-height:38px;padding:0 11px;font-size:14px}' +
       '#msnav .mn-btn{display:inline-flex}' +
       '#msnav .mn-logo small{display:none}' +
     '}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
+  var logged = false; try { logged = !!localStorage.getItem('mm-code'); } catch (e) {} // 학원 코드로 로그인했는지
   var nav = document.createElement('nav'); nav.id = 'msnav'; nav.setAttribute('aria-label', 'MYSTEP 메뉴');
   var lis = items.map(function (i) {
     return '<li><a href="' + url(i.h) + '"' + (cur(i) ? ' class="on" aria-current="page"' : '') + '>' + i.t + '</a></li>';
@@ -51,6 +55,7 @@
   nav.innerHTML = '<div class="mn-in">' +
     '<a class="mn-logo" href="' + base + '">MYSTEP <small>마이스텝</small></a>' +
     '<ul id="mn-list">' + lis + '</ul>' +
+    '<a class="mn-login' + (here.indexOf(new URL(base + 'my/').pathname) === 0 ? ' on' : '') + '" href="' + base + 'my/">' + (logged ? '내 주문' : '로그인') + '</a>' +
     '<a class="mn-cta' + (cur(cta) ? ' on' : '') + '" href="' + url(cta.h) + '">' + cta.t + '</a>' +
     '<button class="mn-btn" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mn-list"><span></span></button>' +
     '</div>';
