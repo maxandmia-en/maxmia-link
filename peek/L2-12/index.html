@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Max, Surprise! A New Friend 그림책 맛보기 · 맥스앤미아 Level 2</title><meta name="description" content="책장을 넘기며 읽어 보세요"><meta name="robots" content="noindex">
+<meta property="og:type" content="website"><meta property="og:title" content="Max, Surprise! A New Friend 그림책 맛보기 · 맥스앤미아 Level 2"><meta property="og:description" content="책장을 넘기며 읽어 보세요"><meta property="og:url" content="https://maxandmia-en.github.io/maxmia-link/peek/L2-12/"><meta property="og:image" content="https://maxandmia-en.github.io/maxmia-link/peek/L2-12/og.jpg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap">
+<style>
+*{box-sizing:border-box;margin:0}html,body{height:100%}
+body{background:#EAF3F8;color:#1F2A55;font-family:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;display:flex;flex-direction:column;height:100dvh;overflow:hidden;-webkit-tap-highlight-color:transparent}
+button,a{font:inherit;color:inherit}
+header{display:flex;gap:10px 16px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:10px 16px}
+h1{font:600 18px/1.25 Fredoka,"IBM Plex Sans KR",sans-serif}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+.seg{display:flex;background:#fff;border-radius:10px;padding:3px}
+.seg a{padding:7px 12px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:600;white-space:nowrap}
+.seg a[aria-current]{background:#1F2A55;color:#fff}
+#stage{flex:1;min-height:0;position:relative;display:flex;align-items:center;justify-content:center;perspective:2400px;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}
+#book{position:relative;transform-style:preserve-3d;transition:transform .7s ease;cursor:pointer}
+.pg{position:absolute;top:0;height:100%;background:#fff center/100% 100% no-repeat;overflow:hidden}
+.pg.r{border-radius:0 6px 6px 0;box-shadow:6px 10px 24px -10px rgba(31,42,85,.45)}
+.pg.l{border-radius:6px 0 0 6px;box-shadow:-6px 10px 24px -10px rgba(31,42,85,.45)}
+.pg.r::after,.pg.l::after{content:"";position:absolute;top:0;bottom:0;width:7%}
+.pg.r::after{left:0;background:linear-gradient(90deg,rgba(31,42,85,.20),transparent)}
+.pg.l::after{right:0;background:linear-gradient(270deg,rgba(31,42,85,.16),transparent)}
+.pg.none{background:none;box-shadow:none}.pg.none::after{display:none}
+.pg.paper{background:#fdfcf8}
+.leaf{position:absolute;top:0;height:100%;transform-style:preserve-3d;z-index:5;will-change:transform}
+.leaf .pg{width:100%;left:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.leaf .back{transform:rotateY(180deg)}
+.leaf .sh{position:absolute;inset:0;background:#1F2A55;opacity:0;pointer-events:none}
+footer{padding:8px 16px calc(10px + env(safe-area-inset-bottom));text-align:center}
+.ctl{display:flex;align-items:center;justify-content:center;gap:14px}
+.ctl button{width:52px;height:46px;border:0;border-radius:12px;background:#1F2A55;color:#fff;cursor:pointer;display:grid;place-items:center}
+.ctl button:disabled{opacity:.25;cursor:default}
+button:focus-visible,a:focus-visible{outline:3px solid #2C88B8;outline-offset:2px}
+#pn{min-width:92px;font-weight:600;font-variant-numeric:tabular-nums}
+.c{font-size:12px;color:#55607F;margin-top:8px}
+@media(max-width:600px){header{padding:8px 12px;gap:7px}h1{font-size:16px;width:100%}.seg a{padding:6px 11px;font-size:13px}nav{width:100%;justify-content:space-between}}
+@media(max-height:480px){h1{width:auto}.c{display:none}header{padding:4px 12px}footer{padding:3px}.ctl button{height:34px}}
+@media(prefers-reduced-motion:reduce){#book{transition:none}}
+</style></head><body>
+<header><h1 id="ti"></h1><nav><div class="seg" id="lv" aria-label="레벨"></div><div class="seg" id="kd" aria-label="종류"></div></nav></header>
+<main id="stage"><div id="book" role="img"></div></main>
+<footer><div class="ctl"><button id="pv" aria-label="앞 장"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><span id="pn" aria-live="polite"></span><button id="nx" aria-label="다음 장"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
+<p class="c">© MYSTEP. 맛보기용이에요. 내려받기·재배포는 하지 말아 주세요.</p></footer>
+<script>
+const D={"L1-01": {"t": "Max Likes Red", "n": 13, "first": 1, "w": 1000, "h": 1462}, "L1-01-wb": {"t": "Max Likes Red", "n": 15, "first": 0, "w": 1240, "h": 1751}, "L2-12": {"t": "Max, Surprise! A New Friend", "n": 17, "first": 1, "w": 1000, "h": 1462}, "L2-12-wb": {"t": "Max, Surprise! A New Friend", "n": 17, "first": 0, "w": 1240, "h": 1751}, "L3-08": {"t": "Max, No! At School", "n": 18, "first": 1, "w": 1000, "h": 1462}, "L3-08-wb": {"t": "Max, No! At School", "n": 14, "first": 0, "w": 1240, "h": 1751}},K="L2-12",b=D[K],$=s=>document.getElementById(s),code=K.slice(0,5),wb=K.length>5;
+$('ti').textContent=b.t;
+const lk=(k,t,on)=>`<a href="../${k}/"${on?' aria-current="page"':''}>${t}</a>`;
+$('lv').innerHTML=['L1-01','L2-12','L3-08'].map(c=>lk(c+(wb?'-wb':''),'Level '+c[1],c===code)).join('');
+$('kd').innerHTML=lk(code,'그림책',!wb)+lk(code+'-wb','워크북',wb);
+const src=n=>String(n).padStart(2,'0')+'.webp',cache={};
+const load=n=>{if(n<1||n>b.n)return Promise.resolve();return cache[n]||(cache[n]=new Promise(r=>{const i=new Image;i.onload=i.onerror=()=>(i.decode?i.decode().catch(()=>{}):Promise.resolve()).then(r);i.src=src(n);cache['i'+n]=i}))};
+// 0 = 빈 자리, -1 = 표지 안쪽 종이
+const V=[[0,1]];{let p=2;if(b.first)V.push([-1,p++]);while(p<b.n){V.push([p,p+1<b.n?p+1:-1]);p+=2}V.push([b.n,0])}
+let mode,v=0,p=1,busy=false,w,h;
+const face=(n,s)=>`<div class="pg ${s}${n===0?' none':n<0?' paper':''}"${n>0?` style="background-image:url(${src(n)})"`:''}></div>`;
+function size(){const s=$('stage'),W=s.clientWidth-28,H=s.clientHeight-20,r=b.w/b.h;const m=W/H>1.05?2:1;
+ if(m!==mode&&mode){if(m===2)v=V.findIndex(x=>x.includes(p));else p=Math.max(1,...[V[v].find(x=>x>0)])}
+ mode=m;h=Math.min(H,W/m/r);w=h*r;const k=$('book');k.style.height=h+'px';k.style.width=w*m+'px';draw()}
+function shift(i){return i===0?-w/2:i===V.length-1?w/2:0}
+function put(l,r){const k=$('book');k.innerHTML=mode===2?face(l,'l')+face(r,'r'):face(r,'r');if(mode===2){k.children[0].style.cssText+=`;left:0;width:${w}px`;k.children[1].style.cssText+=`;left:${w}px;width:${w}px`}else k.children[0].style.cssText+=`;left:0;width:${w}px`}
+function draw(){if(mode===2){put(...V[v]);$('book').style.transform=`translateX(${shift(v)}px)`}else{put(0,p);$('book').style.transform='none'}ui()}
+function ui(){const a=mode===2?V[v].filter(x=>x>0):[p];$('pn').textContent=a.join('–')+' / '+b.n;$('pv').disabled=a[0]===1;$('nx').disabled=a[a.length-1]===b.n;$('book').setAttribute('aria-label',b.t+' '+a.join(', ')+'쪽');const e=a[a.length-1];for(let i=e-2;i<=e+4;i++)load(i)}
+async function go(d){if(busy)return;const nv=v+d,np=p+d;if(mode===2?nv<0||nv>=V.length:np<1||np>b.n)return;busy=true;
+ const need=mode===2?V[nv]:[np];await Promise.all(need.map(load));
+ const L=document.createElement('div');L.className='leaf';let from,to;
+ if(mode===2){const A=V[v],B=V[nv];
+  if(d>0){put(A[0],B[1]);L.innerHTML=face(A[1],'r')+face(B[0],'l back');from=0;to=-180}
+  else{put(B[0],A[1]);L.innerHTML=face(B[1],'r')+face(A[0],'l back');from=-180;to=0}
+  L.style.left=w+'px';$('book').style.transform=`translateX(${shift(nv)}px)`;v=nv;p=V[nv].find(x=>x>0)}
+ else{put(0,d>0?np:p);L.innerHTML=face(d>0?p:np,'r')+face(-1,'l back');L.style.left=0;from=d>0?0:-180;to=d>0?-180:0;p=np}
+ L.style.width=w+'px';L.style.transformOrigin='0 50%';$('book').append(L);
+ const sh=document.createElement('div');sh.className='sh';L.children[0].append(sh);ui();
+ const o={duration:matchMedia('(prefers-reduced-motion:reduce)').matches?1:mode===2?750:600,easing:'cubic-bezier(.45,.05,.3,1)',fill:'forwards'};
+ sh.animate({opacity:from===0?[0,.28]:[.28,0]},o);
+ if(mode===1)L.animate({opacity:from===0?[1,1,0]:[0,1,1]},o);
+ await L.animate([{transform:`rotateY(${from}deg)`},{transform:`rotateY(${to}deg)`}],o).finished.catch(()=>{});
+ busy=false;draw()}
+$('nx').onclick=()=>go(1);$('pv').onclick=()=>go(-1);
+let sx=null,sy,mv;const st=$('stage');
+st.addEventListener('pointerdown',e=>{if(!e.isPrimary){sx=null;return}sx=e.clientX;sy=e.clientY});
+st.addEventListener('pointerup',e=>{if(sx===null)return;const dx=e.clientX-sx,dy=e.clientY-sy;sx=null;if(window.visualViewport&&visualViewport.scale>1.05)return;
+ if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy))go(dx<0?1:-1);else if(Math.abs(dx)<10&&Math.abs(dy)<10){const r=st.getBoundingClientRect();go(e.clientX>r.left+r.width*(mode===2?.5:.35)?1:-1)}});
+st.addEventListener('pointercancel',()=>sx=null);
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
+addEventListener('resize',()=>{if(!busy)size()});load(1).then(()=>{});size();
+</script></body></html>
