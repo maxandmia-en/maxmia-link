@@ -365,7 +365,7 @@ for (let L=1; L<=5; L++) for (const s of [1,2]) {
   P.push({code:`SET-L${L}-${s}`, kind:'set', L, name:`L${L} 세트 ${s}`, desc:`그림책 10권 합본 L${L} ${s===1?'1~10':'11~20'}권 + 워크북 합본 L${L}-${s}`, img:`MM-SET-L${L}-${s}.jpg`, p:[15000,16000,17000], list:30000, min:2});
 }
 for (let L=1; L<=5; L++) for (const s of [1,2])
-  P.push({code:`PB10-L${L}-${s}`, kind:'pb', L, name:`그림책 합본 L${L}-${s}`, desc:`L${L} ${(s-1)*10+1}~${s*10}권 (10권 합본)`, img:`MM-PB10-L${L}-${s}.jpg`, p:[10000,10000,null], list:null, min:2});
+  P.push({code:`PB10-L${L}-${s}`, kind:'pb', L, name:`그림책 합본 L${L}-${s}`, desc:`L${L} ${(s-1)*10+1}~${s*10}권 (10권 합본)`, img:`MM-PB10-L${L}-${s}.jpg`, p:[10000,12000,null], list:null, min:2});
 for (let L=1; L<=5; L++) for (const s of [1,2])
   P.push({code:`WB-L${L}-${s}`, kind:'wb', L, name:`워크북 합본 L${L}-${s}`, desc:`L${L} ${(s-1)*10+1}~${s*10}권 (10권 합본)`, img:`MM-WB10-L${L}-${s}.jpg`, p:[7000,7500,null], list:10000, min:2});
 
