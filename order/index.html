@@ -332,6 +332,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--navy);bo
 </main>
 
 <div class="bar"><div class="in">
+  <div class="err" id="err-bar" role="alert" hidden style="flex-basis:100%;margin:0 0 6px"></div>
   <div class="sum">
     <span>수량 <b id="s-count">0</b>개</span>
     <span>상품 <b id="s-sub">0</b>원</span>
@@ -789,9 +790,14 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('sv').h
 $('d-close').onclick = () => { $('done').hidden = true; location.reload(); };
 
 /* 신청 */
+/* 주문서 아래 오류 문구는 아래 고정 막대에 가려질 수 있어, 막대 안에도 같은 문구를 보여 줌 */
+function showBarErr(t){ let el = $('err-bar'); if (!el) return; el.textContent = t; el.hidden = !t; fitBar(); }
+function fitBar(){ const b = document.querySelector('.bar'); if (b) document.body.style.paddingBottom = (b.offsetHeight + 16) + 'px'; }
+window.addEventListener('resize', fitBar); setTimeout(fitBar, 300);
 $('submit').onclick = async () => {
   if (CLOSED && !WS_ONLY) { flash('1차 사전 예약이 마감되었습니다.'); return; }
   const err = $('err'); err.textContent = '';
+  showBarErr('');
   const t = total();
   $('address').value = $('addr1').value ? `(${$('zip').value}) ${$('addr1').value} ${$('addr2').value.trim()}`.trim() : '';
   const need = ['academy','director','phone','region','email','recipient','recipientPhone','addr1','payer'];
@@ -804,6 +810,7 @@ $('submit').onclick = async () => {
   if (!$('agree').checked) msgs.push('안내·개인정보 동의에 체크해 주세요.');
   if (msgs.length) {
     err.textContent = msgs.join('\n');
+    showBarErr(msgs.join('\n'));
     (miss.length ? $(miss[0]) : (!t.cnt ? (WS_ONLY ? $('wss') : $('wbs')) : $('agree'))).scrollIntoView({behavior:'smooth', block:'center'});
     return;
   }
@@ -832,6 +839,7 @@ $('submit').onclick = async () => {
     $('done').hidden = false; $('d-close').focus();
   } catch (e) {
     err.textContent = '신청이 저장되지 않았습니다. ' + e.message + '\n같은 문제가 계속되면 원장님께 연락 주세요.';
+    showBarErr(err.textContent); err.scrollIntoView({behavior:'smooth', block:'center'});
   } finally { btn.disabled = false; btn.textContent = ACCT.editOf ? '주문 고치기' : SUBMIT_TEXT; }
 };
 
