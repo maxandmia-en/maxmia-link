@@ -725,7 +725,7 @@ async function loadCode(code, quiet){
     const f = r.prefill || {};
     ['academy','director','phone','region','email','recipient','recipientPhone','payer'].forEach(id => { if (f[id] && !$(id).value) $(id).value = f[id]; });
     if (f.address && !$('addr1').value) { const m = String(f.address).match(/^\((\d{5})\)\s*(.*)$/); if (m) { $('zip').value = m[1]; $('addr1').value = m[2]; } else $('addr1').value = f.address; }
-    msg.innerHTML = `<b>${esc(r.academy)} ${esc(r.director)} 원장님</b> 반갑습니다. 지난 주문 정보를 채워 두었어요. <a href="../my/#${encodeURIComponent(code)}">내 주문 보기</a>`;
+    msg.innerHTML = `<b>${esc(r.academy)} ${esc(r.director)} 원장님</b> 반갑습니다. 지난 주문 정보를 채워 두었어요. <a href="../my/#${encodeURIComponent(code)}">내 주문 보기</a> · <a href="#" onclick="mmLogout();return false">로그아웃 (다른 학원 코드로)</a>`;
     if (editNo) {
       const o = (r.orders || []).find(x => x.no === editNo);
       if (!o || !o.editable) { $('edit-bar') && $('edit-bar').remove(); ACCT.editOf=''; flash(o ? '입금이 확인된 주문은 고칠 수 없습니다.' : '고칠 주문을 찾지 못했습니다.'); }
@@ -741,6 +741,8 @@ async function loadCode(code, quiet){
     if (CART_READY) applyServerCart(r.cart); else { const sc = r.cart; setTimeout(() => applyServerCart(sc), 0); }
   } catch (e) { ACCT.code=''; ACCT.bal=0; msg.textContent = e.message; total(); }
 }
+/* 로그아웃: 이 기기에 저장된 학원 코드와 장바구니·주문서 칸을 지우고 빈 주문서로 다시 열기 (서버 장바구니는 그대로) */
+window.mmLogout = function(){ window.removeEventListener('pagehide', saveCart); try { localStorage.removeItem('mm-code'); localStorage.removeItem(CART_KEY); } catch (e) {} location.replace(location.pathname + location.search); };
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 if (CODE_ON) {
   $('codebox').hidden = false;
