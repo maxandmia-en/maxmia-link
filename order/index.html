@@ -167,6 +167,23 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--navy);bo
 .terms{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--card);font-size:14px;line-height:1.7}
 .terms ul{margin:4px 0 0;padding-left:18px}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.bar .cartb{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:10px 14px;font:600 15px "Noto Sans KR";cursor:pointer;white-space:nowrap;margin-right:8px}
+.bar .cartb b{color:var(--red);font-family:Fredoka,"Noto Sans KR"}
+.cart{position:fixed;inset:0;background:rgba(10,20,35,.45);z-index:60;display:flex;align-items:flex-end;justify-content:center}
+.cart[hidden]{display:none}
+.cart .bx{background:#fff;width:min(560px,100%);max-height:86vh;overflow:auto;border-radius:18px 18px 0 0;padding:20px 18px 16px}
+@media(min-width:700px){.cart{align-items:center}.cart .bx{border-radius:18px}}
+.cart h3{margin:0 0 4px;font-size:19px}.cart .hint{font-size:13px;color:var(--mute);margin:0 0 12px}
+.cart .row{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.cart .row img{width:42px;height:56px;object-fit:cover;border-radius:6px;border:1px solid var(--line)}
+.cart .row .nm{flex:1;font-size:14px;line-height:1.35}.cart .row .nm small{display:block;color:var(--mute)}
+.cart .q{display:flex;align-items:center;gap:4px}.cart .q button{width:30px;height:30px;border:1px solid var(--line);background:#fff;border-radius:8px;font-size:17px;cursor:pointer}
+.cart .q span{min-width:30px;text-align:center;font-weight:600}
+.cart .del{border:0;background:none;color:var(--mute);font-size:13px;cursor:pointer;text-decoration:underline}
+.cart .empty{padding:24px 0;text-align:center;color:var(--mute)}
+.cart .ft{display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:12px;margin-top:4px}
+.cart .ft .sum2{font-size:15px}.cart .ft .sum2 b{color:var(--red);font:600 20px Fredoka,"Noto Sans KR"}
+.cart .ft .btns{display:flex;gap:8px}.cart .ft .ghost{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 12px;cursor:pointer;font-size:14px}
 .bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);box-shadow:0 -10px 30px -18px rgba(10,20,35,.4);z-index:20}
 .bar .in{max-width:1080px;margin:0 auto;padding:12px max(4vw,16px);display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .bar .sum{flex:1;display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
@@ -322,7 +339,15 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--navy);bo
     <span id="s-cr-w" hidden>적립금 <b id="s-cr">0</b>원</span>
     <span class="tot">결제할 금액 <b id="s-tot">0</b>원</span>
   </div>
+  <button class="cartb" id="cart-open" type="button">장바구니 <b id="cart-n">0</b></button>
   <button class="cta" id="submit" type="button">예약 신청하기</button>
+</div></div>
+
+<div class="cart" id="cart" hidden role="dialog" aria-modal="true" aria-labelledby="cart-t"><div class="bx">
+  <h3 id="cart-t">장바구니</h3>
+  <p class="hint">고른 상품은 이 기기에 저장돼요. 페이지를 닫거나 새로고침해도 그대로 남아 있습니다.</p>
+  <div id="cart-list"></div>
+  <div class="ft"><div class="sum2">결제할 금액 <b id="cart-tot">0</b>원</div><div class="btns"><button type="button" class="ghost" id="cart-clear">모두 비우기</button><button type="button" class="ghost" id="cart-x">계속 고르기</button><button type="button" class="cta" id="cart-go">주문서 쓰기</button></div></div>
 </div></div>
 
 <div class="dt" id="dt" hidden role="dialog" aria-modal="true" aria-labelledby="dt-name"><div class="bx"><button class="x" type="button" id="dt-x" aria-label="닫기">×</button><div class="ph"><img id="dt-img" alt=""></div><div id="dt-body"></div></div></div>
@@ -446,7 +471,7 @@ function card(p){
   return el;
 }
 function set(p, n){
-  qty[p.code] = n;
+  qty[p.code] = n; saveCart();
   document.querySelectorAll(`[data-code="${p.code}"]`).forEach(el => {
     el.classList.toggle('has', n>0);
     const i = el.querySelector('input[type=number]'); if (i && document.activeElement !== i) i.value = n; else if (i) i.value = n;
@@ -709,7 +734,7 @@ async function loadCode(code, quiet){
       }
     }
     $('code-cr').hidden = !(ACCT.bal + ACCT.editCredit > 0); $('cr-bal').textContent = won(ACCT.bal + ACCT.editCredit);
-    total();
+    total(); saveCart();
   } catch (e) { ACCT.code=''; ACCT.bal=0; msg.textContent = e.message; total(); }
 }
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
@@ -747,7 +772,7 @@ function openAddr(){ loadPostcode(() => {
   new daum.Postcode({ width:'100%', height:'100%', oncomplete: d => {
     $('zip').value = d.zonecode; $('addr1').value = d.roadAddress || d.jibunAddress;
     if (d.buildingName && d.apartment === 'Y') $('addr1').value += ` (${d.buildingName})`;
-    $('addr-layer').hidden = true; $('addr1').classList.remove('bad'); $('addr2').focus(); } }).embed($('addr-wrap'));
+    $('addr-layer').hidden = true; $('addr1').classList.remove('bad'); $('addr2').focus(); saveCart(); } }).embed($('addr-wrap'));
 }); }
 $('find-addr').onclick = openAddr; $('addr1').onclick = () => { if (!$('addr1').value) openAddr(); };
 $('addr-x').onclick = () => { $('addr-layer').hidden = true; };
@@ -799,11 +824,63 @@ $('submit').onclick = async () => {
       return `<tr><td>${p.name}</td><td>${i.qty} × ${won(price(p))}원</td></tr>`; }).join('') +
       `<tr><td>택배비</td><td>${won(r.shipping)}원</td></tr>` + (r.credit ? `<tr><td>적립금 사용</td><td>-${won(r.credit)}원</td></tr>` : '');
     $('d-pay').innerHTML = r.grow ? '더그로우 직접 주문으로 접수했습니다. 입금·택배비 없이, 원장님이 주문 시트에서 확인(완료)하면 인쇄소 시트에 인쇄할 책으로 표시됩니다.' : (r.replaced ? `이전 주문 ${r.replaced}은(는) 자동으로 취소되었습니다.<br>` : '') + `입금할 금액 <b>${won(r.payable || r.total)}원</b><br>${CONFIG.accountText}<br>입금자명: ${String(data.payer).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')}`;
+    clearCart(); CART_READY = false;
     $('done').hidden = false; $('d-close').focus();
   } catch (e) {
     err.textContent = '신청이 저장되지 않았습니다. ' + e.message + '\n같은 문제가 계속되면 원장님께 연락 주세요.';
   } finally { btn.disabled = false; btn.textContent = ACCT.editOf ? '주문 고치기' : SUBMIT_TEXT; }
 };
+
+/* 장바구니: 고른 수량과 주문서 칸을 이 기기(localStorage)에 저장 → 새로고침·뒤로가기·다른 앱 다녀와도 그대로 */
+const CART_KEY = 'mm-cart-v1' + (GROW ? '-grow' : '');
+const CART_FIELDS = ['academy','director','phone','region','email','recipient','recipientPhone','zip','addr1','addr2','memo','payer'];
+var CART_READY = false;
+function saveCart(){
+  if (!CART_READY) return;
+  try {
+    const q = {}; P.forEach(p => { if (qty[p.code]) q[p.code] = qty[p.code]; });
+    const f = {}; CART_FIELDS.forEach(id => { const el = $(id); if (el && el.value) f[id] = el.value; });
+    localStorage.setItem(CART_KEY, JSON.stringify({t: Date.now(), q, f}));
+  } catch (e) {}
+  const n = Object.values(qty).reduce((a,b)=>a+b,0); if ($('cart-n')) $('cart-n').textContent = n;
+  if ($('cart') && !$('cart').hidden) drawCart();
+}
+function clearCart(){ try { localStorage.removeItem(CART_KEY); } catch (e) {} }
+const canOrder = p => !isSoon(p) && !(CLOSED && p.kind!=='ws');
+function restoreCart(){
+  let d = null; try { d = JSON.parse(localStorage.getItem(CART_KEY) || 'null'); } catch (e) {}
+  if (d && Date.now() - (d.t||0) < 30*24*3600*1000) {
+    let n = 0;
+    if (!editNo) Object.entries(d.q || {}).forEach(([code, v]) => { const p = P.find(x => x.code === code); if (p && canOrder(p)) { set(p, Math.min(maxOf(p), Math.max(0, v|0))); n += qty[code] ? 1 : 0; } });
+    Object.entries(d.f || {}).forEach(([id, v]) => { const el = $(id); if (el && !el.value) el.value = v; });
+    if (n) flash(`장바구니에 담아 둔 상품 ${n}가지를 불러왔어요.`);
+  }
+  CART_READY = true; saveCart();
+}
+function drawCart(){
+  const t = total(); const items = P.filter(p => qty[p.code]);
+  $('cart-tot').textContent = won(t.tot);
+  if (!items.length) { $('cart-list').innerHTML = '<div class="empty">아직 담은 상품이 없어요.</div>'; return; }
+  $('cart-list').innerHTML = items.map(p => `<div class="row" data-c="${p.code}"><img src="${IMG+p.img}" alt=""><div class="nm">${esc(p.name)}<small>${p.kind==='grow'?'더그로우 직접 주문':won(price(p))+'원 × '+qty[p.code]+' = '+won(price(p)*qty[p.code])+'원'}</small></div><div class="q"><button type="button" data-a="-" aria-label="빼기">−</button><span>${qty[p.code]}</span><button type="button" data-a="+" aria-label="더하기">+</button></div><button type="button" class="del" data-a="x">삭제</button></div>`).join('');
+}
+$('cart-list').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return; const p = P.find(x => x.code === b.closest('.row').dataset.c); if (!p) return;
+  const a = b.dataset.a, q = qty[p.code];
+  if (a === 'x') set(p, 0);
+  else if (a === '-') set(p, q <= p.min ? 0 : q - 1);
+  else if (a === '+') { if (q >= maxOf(p)) { flash('더 담을 수 없는 상품입니다.'); return; } set(p, q + 1); }
+});
+$('cart-open').onclick = () => { drawCart(); $('cart').hidden = false; document.body.style.overflow = 'hidden'; $('cart-x').focus(); };
+const closeCart = () => { $('cart').hidden = true; document.body.style.overflow = ''; };
+$('cart-x').onclick = closeCart;
+$('cart').addEventListener('click', e => { if (e.target === $('cart')) closeCart(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('cart').hidden) closeCart(); });
+$('cart-clear').onclick = () => { if (!confirm('장바구니를 모두 비울까요?')) return; P.forEach(p => { if (qty[p.code]) set(p, 0); }); };
+$('cart-go').onclick = () => { closeCart(); const f = document.querySelector('form') || $('academy'); f.scrollIntoView({behavior:'smooth', block:'start'}); };
+document.addEventListener('input', e => { if (CART_FIELDS.includes(e.target.id)) saveCart(); });
+document.addEventListener('change', e => { if (CART_FIELDS.includes(e.target.id)) saveCart(); });
+window.addEventListener('pagehide', saveCart);
+restoreCart();
 total();
 </script>
 </body></html>
