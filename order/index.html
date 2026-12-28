@@ -432,7 +432,7 @@ function prs(p){
   if (p.kind==='an') return `<div class="prs"><div class="p1"><small>10권</small><b>${won(p.p[0])}원</b></div></div><div class="list">1권당 ${won(p.p[0]/10)}원</div>`;
   return `<div class="prs"><div class="p1"><small>1차</small><b>${won(p.p[0])}원</b></div><div class="p2"><small>2차</small><b>${won(p.p[1])}원</b></div><div class="p3"><small>3차</small>${p.p[2]?`<b>${won(p.p[2])}원</b>`:'<em>추후 안내</em>'}</div></div>${p.list?`<div class="list">정가 ${won(p.list)}원</div>`:''}`;
 }
-const KB = {ws:'겨울특강 · 2권', gb:'원장님용', grow:'더그로우 전용', set:'세트', pb:'그림책 합본 · 10권', wb:'워크북 합본 · 10권', an:'', ph:'파닉스 · 2권', sw:'사이트워드 · 2권'};
+const KB = {ws:'겨울특강 · 2권', gb:'원장님용', grow:'더그로우 전용', set:'그림책 1권 + 워크북 1권', pb:'1권 · 그림책 10권 합본', wb:'워크북 합본 · 10권', an:'', ph:'파닉스 · 2권', sw:'사이트워드 · 2권'};
 function card(p){
   const el = document.createElement('article');
   el.className = 'pc' + (isSoon(p) ? ' soon' : ''); el.dataset.code = p.code; if (p.L) el.dataset.lv = p.L;
