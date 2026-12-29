@@ -146,7 +146,7 @@ P.push({id:'SET-WS-1',c:'set',name:'겨울특강 Winter Story Club 세트',sub:'
  pts:['<b>겨울 이야기 8편</b> 방학 동안 한 권씩 읽기','<b>워크북으로 마무리</b> 이야기마다 활동'],pv:smp(['PB-WS-1',17],8).concat(smp(['WB-WS-1',25],6))});
 const byId=Object.fromEntries(P.map(x=>[x.id,x]));
 const lv=x=>x.L?`<span class="lv l${x.L}" style="background:var(--l${x.L})">Level ${x.L}</span>`:'';
-const item=x=>`<a class="it" href="#item=${x.id}"><div class="im"><img loading="lazy" src="${M+x.img}" alt="">${lv(x)}</div><div class="ct">${CAT[x.c]}</div><h3>${x.name}</h3><div class="pr"><small>정가</small>${won(x.p)}</div></a>`;
+const item=x=>`<a class="it" href="#item=${x.id}"><div class="im"><img loading="lazy" src="${M+x.img}" alt="">${lv(x)}</div><div class="ct">${CAT[x.c]}</div><h3>${x.name}</h3><div class="pr">${won(x.p)}</div></a>`;
 function list(c){
  const groups=c?[c]:['book','reader','wb','set'];
  const lead={book:['그림책','맥스와 미아의 하루를 담은 영어 그림책'],reader:['리더스','파닉스 · 사이트워드, QR 영상과 함께'],wb:['워크북','이야기가 그대로 들어 있는 읽기 워크북'],set:['세트','그림책 + 워크북을 함께, 5,000원 절약']};
@@ -160,7 +160,7 @@ function detail(x){
  $('#app').innerHTML=`<div class="crumb"><a href="#">MYSTEP 책방</a> › <a href="#c=${x.c}">${CAT[x.c]}</a></div>
  <div class="det"><div class="gal"><div class="main"><img id="mainimg" src="${gal[0]}" alt=""></div><div class="thumbs">${gal.map((g,i)=>`<img src="${g}" data-i="${i}" class="${i?'':'on'}" alt="">`).join('')}</div></div>
  <div class="info"><div class="ct">${CAT[x.c]}${x.L?` · Level ${x.L}`:''}</div><h1>${x.name}</h1><p class="sub">${x.sub}</p>
- <div class="pp"><small>정가</small><b>${won(x.p)}</b>${x.save?`<span class="sv">따로 사는 것보다 ${won(x.save)} 절약</span>`:''}</div>
+ <div class="pp"><b>${won(x.p)}</b>${x.save?`<span class="sv">따로 사는 것보다 ${won(x.save)} 절약</span>`:''}</div>
  <table class="spec">${x.spec.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join('')}<tr><th>펴낸 곳</th><td>마이스텝 MYSTEP</td></tr></table>
  <ul class="pts">${x.pts.map(p=>`<li>${p}</li>`).join('')}</ul>
  <a class="ask" href="../#contact">구매 문의<small>가까운 마이스텝 학원 또는 마이스텝으로 문의해 주세요</small></a></div></div>
