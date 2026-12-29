@@ -90,6 +90,9 @@ img{display:block;max-width:100%}a{color:inherit}
 .rel{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:20px 14px}
 .foot{border-top:1px solid var(--line);margin-top:40px;padding:26px 0 50px;font-size:13px;color:var(--mute);text-align:center}
 .hide{display:none}
+/* 학부모님용: 위쪽 메뉴의 로그인·내 주문·교재 주문 버튼 숨김 */
+#msnav .mn-login,#msnav .mn-cta{display:none!important}
+@media(max-width:900px){#msnav .mn-btn{margin-left:auto!important}}
 </style></head><body>
 <div id="msnav-slot"></div><script src="../nav.js"></script>
 <div class="store"><div class="wrap">
