@@ -266,7 +266,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--navy);bo
   <div id="phs"></div>
 </section>
 
-<section>
+<section hidden><!-- 12/29 가이드북 판매 중단 -->
   <h2><i>7</i>원장님 가이드북 <span class="gbfree">첫 주문 1권 무료</span></h2>
   <p class="sub">마이스텝 전체 과정(파닉스 · 사이트워드 · 맥스앤미아 L1~L7 · 원서 · 특강 라인)과 단계마다 실제 워크북을 담은 원장님용 안내서입니다. 처음 주문하시는 학원은 1권을 무료로 함께 받으실 수 있습니다.</p>
   <div id="gbs"></div>
@@ -279,7 +279,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--navy);bo
 </section>
 
 <section>
-  <h2><i>8</i>학원 정보</h2>
+  <h2><i>7</i>학원 정보</h2>
   <div class="codebox" id="codebox" hidden>
     <label for="code">학원 코드 <span style="font-weight:400;color:#5d6b7a">(받으신 코드가 있으면 넣어 주세요)</span></label>
     <div class="row"><input type="text" id="code" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="예: link1234"><button type="button" id="code-go">불러오기</button></div>
@@ -296,7 +296,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--navy);bo
 </section>
 
 <section>
-  <h2><i>9</i>배송</h2>
+  <h2><i>8</i>배송</h2>
   <label class="chk"><input type="checkbox" id="same"> 학원 정보와 받는 분이 같아요</label>
   <div class="form">
     <div><label for="recipient">받는 분 <span class="r">*</span></label><input type="text" id="recipient" name="recipient" required></div>
@@ -311,7 +311,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--navy);bo
 </section>
 
 <section>
-  <h2><i>10</i>결제</h2>
+  <h2><i>9</i>결제</h2>
   <div class="form">
     <div><label for="payer" id="payer-l">입금자명 <span class="r">*</span></label><input type="text" id="payer" name="payer" required><div class="hint" id="payer-h">통장에 찍힐 입금자 이름을 적어 주세요. (학원 이름도 좋습니다)</div></div>
   </div>
@@ -319,7 +319,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--navy);bo
 </section>
 
 <section>
-  <h2><i>11</i>안내 · 동의</h2>
+  <h2><i>10</i>안내 · 동의</h2>
   <div class="terms">
     <ul id="terms"></ul>
   </div>
@@ -414,7 +414,8 @@ if (GROW) {
   if (0) for (let L=1; L<=5; L++) for (const s of [1,2]) GP.push({code:`PB10-L${L}-${s}`, g:'그림책 10권 합본', name:`그림책 L${L} 10권 합본 (${s===1?'1-10':'11-20'})`, desc: L===1 ? '신국판 · 10권 합본 파일 준비됨' : (L===2||L===3||(L===5&&s===1)) ? '신국판 · 5권 합본 2권으로 인쇄' + (L===5?' (170쪽 넘음)':'') : '신국판 · 파일 준비 중'});
   GP.forEach(x => P.push({code:x.code, kind:'grow', g:x.g, name:x.name, desc:x.desc, img:`MM-${x.code}.jpg`, p:[0,0,0], list:null, min:1}));
 }
-P.push({code:'GUIDE', kind:'gb', name:'MyStep 커리큘럼 가이드북', desc:'원장님용 · A4 104쪽 · 단계별 책 소개 + 실제 워크북', img:'MM-GUIDE.jpg', p:[0,0,0], list:null, min:1});
+// 12/29 가이드북 판매 중단 (다시 팔려면 아래 줄 앞의 // 지우기)
+// P.push({code:'GUIDE', kind:'gb', name:'MyStep 커리큘럼 가이드북', desc:'원장님용 · A4 104쪽 · 단계별 책 소개 + 실제 워크북', img:'MM-GUIDE.jpg', p:[0,0,0], list:null, min:1});
 P.push({code:'AN10', kind:'an', name:'알파벳 노트 10권 묶음', desc:'MYSTEP Phonics 1 · A4 43쪽 · 10권 한 묶음 (1권당 2,000원)', img:'MM-AN10.jpg', p:[20000,20000,20000], list:null, min:1});
 
 if (GROW) P.forEach(p => { p.min = 1; });
