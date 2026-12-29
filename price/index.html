@@ -90,11 +90,8 @@ img{display:block;max-width:100%}a{color:inherit}
 .rel{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:20px 14px}
 .foot{border-top:1px solid var(--line);margin-top:40px;padding:26px 0 50px;font-size:13px;color:var(--mute);text-align:center}
 .hide{display:none}
-/* 학부모님용: 위쪽 메뉴의 로그인·내 주문·교재 주문 버튼 숨김 */
-#msnav .mn-login,#msnav .mn-cta{display:none!important}
-@media(max-width:900px){#msnav .mn-btn{margin-left:auto!important}}
+.askbox{margin-top:10px;background:#fff8e6;border:1.5px solid #ffd27a;border-radius:12px;padding:12px 14px;font-size:14.5px;color:#6b4300}
 </style></head><body>
-<div id="msnav-slot"></div><script src="../nav.js"></script>
 <div class="store"><div class="wrap">
   <a class="logo" href="#">MYSTEP 서점 <span>Max &amp; Mia</span></a>
   <nav class="cats" id="cats"><a href="#" data-c="">전체</a><a href="#c=book" data-c="book">그림책</a><a href="#c=reader" data-c="reader">리더스</a><a href="#c=wb" data-c="wb">워크북</a><a href="#c=set" data-c="set">세트</a></nav>
@@ -102,6 +99,8 @@ img{display:block;max-width:100%}a{color:inherit}
 <main class="wrap" id="app"></main>
 <div class="foot">© 2026 마이스텝 MYSTEP · 맥스(Max)·미아(Mia)는 마이스텝의 캐릭터입니다.</div>
 <script>
+/* 학부모님 페이지: 사이트 공통 메뉴(로그인·주문 버튼)를 넣지 않음. 카카오톡 채널 주소가 생기면 아래에 넣기 */
+const KAKAO='';
 const T={"L1-01": "Max Likes Red", "L1-02": "One, Two, Max!", "L1-03": "Peekaboo, Max!", "L1-04": "Max Can Try!", "L1-05": "Max, Look! A Bug", "L1-06": "Max, Yes! Snack Time", "L1-07": "Max, No! Bath Time", "L1-08": "Max, Hop! Animal Moves", "L1-09": "Max, Love! My Best Friend", "L1-10": "Max, Shh! Baby Is Sleeping", "L1-11": "Max, No! In the Garden", "L1-12": "Let's Do It Together!", "L1-13": "Max, Yes! Can I Play?", "L1-14": "Max, Stop! On the Road", "L1-15": "Max, Bye-Bye! School Day", "L1-16": "Max, Love! A Card for Mom", "L1-17": "Max, Hello! New Neighbor", "L1-18": "Max and the Christmas Star", "L1-19": "Max, Wait! At the Vet", "L1-20": "Max, No! Clean-Up Time", "L2-01": "Max, Surprise! Snow Day", "L2-02": "Max, Help! Up the Tree", "L2-03": "Max, No! At the Zoo", "L2-04": "Max, No! At the Library", "L2-05": "Max, Thank You! The Lost Key", "L2-06": "Max, Sorry! The Torn Book", "L2-07": "Max, Love! Get Well Soon", "L2-08": "Max, You Can Do It!", "L2-09": "Max, Wow! Bubbles and Kites", "L2-10": "Max, Surprise! The Big Box", "L2-11": "Max, Yes! Beach Day", "L2-12": "Max, Surprise! A New Friend", "L2-13": "Max, Please! Share the Toys", "L2-14": "Max, Surprise! Picnic Day", "L2-15": "Mia's Costume Party", "L2-16": "Merry Christmas, Max!", "L2-17": "Max, Please! At the Park", "L2-18": "Max, Thank You! Lost Teddy", "L2-19": "Max, Please! Bedtime", "L2-20": "Max, No!", "L3-01": "Max, Yes! Helping Day", "L3-02": "Max, Sorry! The Missing Cake", "L3-03": "Max and the Slow Snail", "L3-04": "The Broken Bike", "L3-05": "Max, No! Cooking Day", "L3-06": "Max, No! At the Doctor", "L3-07": "Max, Thank You! Grandpa's Garden", "L3-08": "Max, No! At School", "L3-09": "Hana Comes to Play", "L3-10": "Our Class Garden", "L3-11": "Max Helps a Bird", "L3-12": "Max's Christmas Wish", "L3-13": "Max, Please! Dinner Time", "L3-14": "Max, Thank You! Rainy Day", "L3-15": "Max, Thank You! Grandma's Glasses", "L3-16": "Max, Sorry! The Broken Vase", "L3-17": "Max, Sorry! Muddy Paws", "L3-18": "Max, Sorry! Mia Is Sorry Too", "L3-19": "Max, Surprise! Birthday Party", "L3-20": "Max, No! Good Morning", "L4-01": "The Lost Kite", "L4-02": "Grandma's Birthday Cake", "L4-03": "Max and the Big Storm", "L4-04": "Mia Makes a Friend at School", "L4-05": "Max Keeps Running", "L4-06": "Mia and Max Go Camping", "L4-07": "The New Puppy Next Door", "L4-08": "Max Is Brave in the Water", "L4-09": "Max and the Treasure Map", "L4-10": "Max at the Dog Show", "L4-11": "Mia's Lemonade Team", "L4-12": "The Day Max Got Lost", "L4-13": "Happy New Year, Max!", "L4-14": "Max's Bad Day", "L4-15": "Max's Christmas Surprise", "L4-16": "Mia's Lost Tooth", "L4-17": "Mia and Baby Sam", "L4-18": "Max, No! At the Store", "L4-19": "In a Dark, Dark Night", "L4-20": "Trick or Treat! Who Is It?", "L5-01": "Farmer Max and the Enormous Turnip", "L5-02": "Mia and the Magic Cooking Pot", "L5-03": "Mia's First Line", "L5-04": "I Will Be a Good Big Sister", "L5-05": "The Empty Pot", "L5-06": "The Lion's Whisker", "L5-07": "I Will Try Tomorrow", "L5-08": "The Mitten", "L5-09": "The North Wind and the Sun", "L5-10": "Taller Than Leo", "L5-11": "The Slower Way", "L5-12": "The Mouse's Wedding", "L5-13": "The Best Gift", "L5-14": "The Smelliest Treasure", "L5-15": "The Most Beautiful Song", "L5-16": "The Squeaky Door", "L5-17": "Stone Soup", "L5-18": "The Secret Cake", "L5-19": "The Twelve Months", "L5-20": "When I Grow Up"};
 const M='../shop/m/', C='../shop/c/', S='../order/sample/';
 const won=n=>n.toLocaleString('ko-KR')+'원', $=s=>document.querySelector(s);
@@ -163,12 +162,13 @@ function detail(x){
  <div class="pp"><b>${won(x.p)}</b>${x.save?`<span class="sv">따로 사는 것보다 ${won(x.save)} 절약</span>`:''}</div>
  <table class="spec">${x.spec.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join('')}<tr><th>펴낸 곳</th><td>마이스텝 MYSTEP</td></tr></table>
  <ul class="pts">${x.pts.map(p=>`<li>${p}</li>`).join('')}</ul>
- <a class="ask" href="../#contact">구매 문의<small>가까운 마이스텝 학원 또는 마이스텝으로 문의해 주세요</small></a></div></div>
+ <a class="ask" href="#" id="askbtn">구매 문의<small>다니는 마이스텝 학원 또는 마이스텝 카카오톡 채널로 문의해 주세요</small></a><div class="askbox hide" id="askbox">책 구매는 <b>다니는 마이스텝 학원</b>에 말씀해 주세요. 학원이 없으시면 마이스텝 카카오톡 채널로 문의해 주세요.</div></div></div>
  <nav class="dt">${tabs.map((t,i)=>`<a href="#b-${t[0]}" class="${i?'':'on'}">${t[1]}</a>`).join('')}</nav>
  <div class="blk" id="b-intro"><h3>책 소개</h3><p>${x.sub}</p>${x.pts.map(p=>`<p>· ${p.replace(/<\/?b>/g,'')}</p>`).join('')}</div>
  ${x.books?`<div class="blk" id="b-books"><h3>들어 있는 책 <small style="font:500 14px 'Noto Sans KR';color:var(--mute)">${x.books.length}권</small></h3><div class="books">${x.books.map(b=>`<div><img loading="lazy" src="${C}pb-${b}.jpg" alt=""><span><em>${b.replace('-',' · Book ')}</em><br>${T[b]||''}</span></div>`).join('')}</div></div>`:''}
  ${x.pv&&x.pv.length?`<div class="blk" id="b-pv"><h3>미리보기</h3><div class="pv">${x.pv.map(s=>`<img loading="lazy" src="${s}" alt="">`).join('')}</div></div>`:''}
  <div class="blk"><h3>함께 보면 좋은 책</h3><div class="rel">${rel.map(item).join('')}</div></div>`;
+ $('#askbtn').onclick=e=>{if(KAKAO){$('#askbtn').href=KAKAO;$('#askbtn').target='_blank';return}e.preventDefault();$('#askbox').classList.remove('hide')};
  document.querySelectorAll('.thumbs img').forEach(t=>t.onclick=()=>{$('#mainimg').src=t.src;document.querySelectorAll('.thumbs img').forEach(u=>u.classList.toggle('on',u===t))});
  document.querySelectorAll('.dt a').forEach(a=>a.onclick=e=>{e.preventDefault();document.querySelector(a.getAttribute('href')).scrollIntoView({behavior:'smooth'});document.querySelectorAll('.dt a').forEach(b=>b.classList.toggle('on',b===a))});
 }
