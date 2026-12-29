@@ -4,10 +4,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, noai, noimageai">
 <meta name="copyright" content="© 2026 마이스텝 MYSTEP. 맥스(Max)·미아(Mia) 캐릭터는 마이스텝이 출원한 상표입니다(제16류 출원공고). AI 학습·AI 이미지 생성에 사용 금지.">
-<title>마이스텝 책방 | 그림책 · 리더스 · 워크북</title>
+<title>마이스텝 서점 | 그림책 · 리더스 · 워크북</title>
 <meta name="description" content="맥스앤미아 그림책, 파닉스·사이트워드 리더스, 워크북">
 <meta property="og:type" content="website"><meta property="og:site_name" content="MYSTEP 마이스텝">
-<meta property="og:title" content="마이스텝 책방 | 그림책 · 리더스 · 워크북">
+<meta property="og:title" content="마이스텝 서점 | 그림책 · 리더스 · 워크북">
 <meta property="og:description" content="맥스와 미아의 하루로 시작하는 영어 읽기">
 <meta property="og:image" content="https://maxandmia-en.github.io/maxmia-link/og-shop.png">
 <meta property="og:url" content="https://maxandmia-en.github.io/maxmia-link/price/">
@@ -19,7 +19,7 @@
 body{margin:0;background:#fff;color:var(--ink);font:15.5px/1.6 "Noto Sans KR",system-ui,sans-serif;word-break:keep-all}
 img{display:block;max-width:100%}a{color:inherit}
 .wrap{max-width:1160px;margin:0 auto;padding:0 max(4vw,16px)}
-/* 책방 머리 */
+/* 서점 머리 */
 .store{border-bottom:1px solid var(--line);background:#fff}
 .store .wrap{display:flex;align-items:center;gap:18px;padding-top:18px;padding-bottom:14px;flex-wrap:wrap}
 .logo{font:700 24px Fredoka,"Noto Sans KR";color:var(--navy);text-decoration:none;display:flex;align-items:center;gap:8px}
@@ -96,7 +96,7 @@ img{display:block;max-width:100%}a{color:inherit}
 </style></head><body>
 <div id="msnav-slot"></div><script src="../nav.js"></script>
 <div class="store"><div class="wrap">
-  <a class="logo" href="#">MYSTEP 책방 <span>Max &amp; Mia</span></a>
+  <a class="logo" href="#">MYSTEP 서점 <span>Max &amp; Mia</span></a>
   <nav class="cats" id="cats"><a href="#" data-c="">전체</a><a href="#c=book" data-c="book">그림책</a><a href="#c=reader" data-c="reader">리더스</a><a href="#c=wb" data-c="wb">워크북</a><a href="#c=set" data-c="set">세트</a></nav>
 </div></div>
 <main class="wrap" id="app"></main>
@@ -157,7 +157,7 @@ function detail(x){
  const gal=[M+x.img].concat((x.books||[]).slice(0,6).map(b=>`${C}pb-${b}.jpg`)).concat((x.pv||[]).slice(0,4));
  const tabs=[['intro','책 소개'],x.books?['books','들어 있는 책']:null,x.pv&&x.pv.length?['pv','미리보기']:null].filter(Boolean);
  const rel=P.filter(y=>y.id!==x.id&&(y.id===x.pair||(x.L&&y.L===x.L)||y.c===x.c)).slice(0,5);
- $('#app').innerHTML=`<div class="crumb"><a href="#">MYSTEP 책방</a> › <a href="#c=${x.c}">${CAT[x.c]}</a></div>
+ $('#app').innerHTML=`<div class="crumb"><a href="#">MYSTEP 서점</a> › <a href="#c=${x.c}">${CAT[x.c]}</a></div>
  <div class="det"><div class="gal"><div class="main"><img id="mainimg" src="${gal[0]}" alt=""></div><div class="thumbs">${gal.map((g,i)=>`<img src="${g}" data-i="${i}" class="${i?'':'on'}" alt="">`).join('')}</div></div>
  <div class="info"><div class="ct">${CAT[x.c]}${x.L?` · Level ${x.L}`:''}</div><h1>${x.name}</h1><p class="sub">${x.sub}</p>
  <div class="pp"><b>${won(x.p)}</b>${x.save?`<span class="sv">따로 사는 것보다 ${won(x.save)} 절약</span>`:''}</div>
