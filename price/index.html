@@ -4,154 +4,175 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, noai, noimageai">
 <meta name="copyright" content="© 2026 마이스텝 MYSTEP. 맥스(Max)·미아(Mia) 캐릭터는 마이스텝이 출원한 상표입니다(제16류 출원공고). AI 학습·AI 이미지 생성에 사용 금지.">
-<title>그림책 · 리더스 · 워크북 | MYSTEP</title>
-<meta name="description" content="맥스앤미아 그림책, 파닉스·사이트워드 리더스, 워크북을 한곳에서">
+<title>마이스텝 책방 | 그림책 · 리더스 · 워크북</title>
+<meta name="description" content="맥스앤미아 그림책, 파닉스·사이트워드 리더스, 워크북">
 <meta property="og:type" content="website"><meta property="og:site_name" content="MYSTEP 마이스텝">
-<meta property="og:title" content="그림책 · 리더스 · 워크북 | MYSTEP">
-<meta property="og:description" content="맥스와 미아의 하루로 시작하는 영어 읽기. 그림책 · 리더스 · 워크북을 한곳에서">
+<meta property="og:title" content="마이스텝 책방 | 그림책 · 리더스 · 워크북">
+<meta property="og:description" content="맥스와 미아의 하루로 시작하는 영어 읽기">
 <meta property="og:image" content="https://maxandmia-en.github.io/maxmia-link/og-shop.png">
 <meta property="og:url" content="https://maxandmia-en.github.io/maxmia-link/price/">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--ink:#18222e;--mute:#5d6b7a;--line:#e3e8ee;--navy:#1f3a5f;--red:#e5482f;--yel:#ffd23f;--cream:#fffaf0;
+:root{color-scheme:light;--ink:#1b2430;--mute:#69788a;--line:#e6eaef;--bg2:#f7f8fa;--navy:#1f3a5f;--red:#e5482f;--yel:#ffd23f;
 --l1:#FED001;--l2:#3FA24D;--l3:#2E7ED0;--l4:#7D57C2;--l5:#2E6E8E}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:120px}
-body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;word-break:keep-all}
-img{display:block}
-/* 첫 화면 */
-.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:28px;align-items:center;padding:48px max(5vw,20px) 56px;background:linear-gradient(180deg,#bfe3fb,#eaf6ff 72%,#fff);overflow:hidden}
-.hero .k{font:600 13px Fredoka;letter-spacing:3px;color:var(--red)}
-.hero h1{margin:12px 0 0;font:700 clamp(38px,5.6vw,68px)/1.08 Fredoka,"Noto Sans KR";color:var(--navy)}
-.hero h1 em{font-style:normal;color:var(--red)}
-.hero p{font-size:18px;color:#24405f;margin:18px 0 24px;max-width:30em}
-.chips{display:flex;flex-wrap:wrap;gap:10px}
-.chips a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--navy);background:#fff;border:2px solid #fff;box-shadow:0 8px 20px -12px rgba(20,50,90,.5);border-radius:99px;padding:10px 18px;font-weight:800;font-size:15.5px}
-.chips a i{font-style:normal;font-size:20px}
-.chips a:hover{border-color:var(--navy)}
-.hero .pic{position:relative;aspect-ratio:1;border-radius:32px;overflow:hidden;border:8px solid #fff;box-shadow:0 30px 60px -30px rgba(20,50,90,.6)}
-.hero .pic img{width:100%;height:100%;object-fit:cover}
-.hero .badge{position:absolute;right:16px;bottom:16px;background:var(--yel);color:var(--navy);font:700 15px Fredoka,"Noto Sans KR";border-radius:16px;padding:10px 14px;line-height:1.25;box-shadow:0 8px 18px -8px rgba(0,0,0,.4)}
-@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:30px}.hero .pic{max-width:420px}}
-/* 위쪽 고정 탭 */
-.tabs{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);display:flex;justify-content:center;gap:6px;padding:10px 12px;overflow-x:auto}
-.tabs a{flex:none;text-decoration:none;color:var(--mute);font-weight:800;font-size:15px;padding:8px 16px;border-radius:99px}
-.tabs a.on,.tabs a:hover{background:var(--navy);color:#fff}
-/* 구역 */
-.zone{padding:56px max(5vw,20px) 40px}
-.zone:nth-of-type(even){background:var(--cream)}
-.in{max-width:1120px;margin:0 auto}
-.zh{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:6px}
-.zh .en{font:600 14px Fredoka;letter-spacing:3px;color:var(--red)}
-.zh h2{margin:4px 0 0;font:700 clamp(30px,4vw,42px)/1.15 Fredoka,"Noto Sans KR";color:var(--navy)}
-.lead{color:var(--mute);margin:8px 0 22px;font-size:16.5px;max-width:42em}
-.shelf{display:flex;gap:10px;overflow-x:auto;padding:6px 2px 18px;margin:0 0 18px;scrollbar-width:thin}
-.shelf img{height:168px;width:auto;border-radius:5px;box-shadow:0 8px 16px -8px rgba(0,0,0,.45);flex:none;background:#eee;transition:transform .2s}
-.shelf img:hover{transform:translateY(-6px) rotate(-1deg)}
-.sub{font:700 20px "Noto Sans KR";margin:26px 0 12px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
-.sub .pr{font:700 22px Fredoka,"Noto Sans KR";color:var(--red)}
-.sub small{font-weight:500;font-size:14px;color:var(--mute)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px 12px}
-.grid.wide{grid-template-columns:repeat(auto-fill,minmax(230px,300px))}
-@media(max-width:560px){.grid,.grid.wide{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px}}
-.pc{border:1px solid var(--line);border-radius:16px;padding:10px;background:#fff;display:flex;flex-direction:column;gap:6px;transition:transform .2s,box-shadow .2s}
-.pc:hover{transform:translateY(-4px);box-shadow:0 18px 30px -20px rgba(20,50,90,.5)}
-.im{aspect-ratio:1;border-radius:12px;overflow:hidden;background:#efefef;position:relative}
-.im img{width:100%;height:100%;object-fit:cover}
-.lv{position:absolute;right:8px;top:8px;font:600 12px Fredoka;color:#fff;border-radius:6px;padding:2px 8px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:15.5px/1.6 "Noto Sans KR",system-ui,sans-serif;word-break:keep-all}
+img{display:block;max-width:100%}a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 max(4vw,16px)}
+/* 책방 머리 */
+.store{border-bottom:1px solid var(--line);background:#fff}
+.store .wrap{display:flex;align-items:center;gap:18px;padding-top:18px;padding-bottom:14px;flex-wrap:wrap}
+.logo{font:700 24px Fredoka,"Noto Sans KR";color:var(--navy);text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo span{font:800 13px "Noto Sans KR";color:#fff;background:var(--red);border-radius:6px;padding:2px 8px}
+.cats{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+.cats a{text-decoration:none;font-weight:800;font-size:15px;color:var(--mute);padding:8px 14px;border-radius:99px}
+.cats a.on,.cats a:hover{background:var(--navy);color:#fff}
+/* 목록 */
+.banner{margin:22px 0 8px;border-radius:22px;overflow:hidden;display:grid;grid-template-columns:1.2fr 1fr;background:linear-gradient(120deg,#cfeafd,#eef8ff);min-height:230px}
+.banner .t{padding:34px 36px;align-self:center}
+.banner .k{font:600 13px Fredoka;letter-spacing:3px;color:var(--red)}
+.banner h1{margin:8px 0 8px;font:700 clamp(28px,4vw,40px)/1.2 Fredoka,"Noto Sans KR";color:var(--navy)}
+.banner p{margin:0;color:#34506e}
+.banner .pic{background:url(../shop/h/hero.jpg) center 40%/cover}
+@media(max-width:700px){.banner{grid-template-columns:1fr}.banner .pic{height:200px}.banner .t{padding:24px}}
+.sec{padding:26px 0 8px}
+.sec h2{font:700 22px "Noto Sans KR";margin:0 0 4px;display:flex;align-items:baseline;gap:10px}
+.sec h2 small{font:500 14px "Noto Sans KR";color:var(--mute)}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:26px 18px;margin-top:14px}
+@media(max-width:560px){.list{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}}
+.it{text-decoration:none;display:flex;flex-direction:column;gap:6px;cursor:pointer}
+.it .im{aspect-ratio:1;border-radius:14px;overflow:hidden;background:var(--bg2);position:relative}
+.it .im img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.it:hover .im img{transform:scale(1.04)}
+.lv{position:absolute;right:8px;top:8px;font:600 12px Fredoka;border-radius:6px;padding:2px 8px;color:#fff}
 .lv.l1{color:#3a2f00}
-.pc h3{font-size:15px;line-height:1.35;margin:4px 0 0;font-weight:800}
-.pc .ds{font-size:12.5px;color:var(--mute);line-height:1.45}
-.pc .won{margin-top:auto;font:700 20px Fredoka,"Noto Sans KR"}
-.save{display:inline-block;font-size:13.5px;font-weight:800;color:#c2410c;background:#ffedd5;border-radius:99px;padding:4px 12px}
-.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 6px}
-.feat div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:14.5px;color:var(--mute)}
-.feat b{display:block;color:var(--navy);font-size:16px;margin-bottom:2px}
-@media(max-width:760px){.feat{grid-template-columns:1fr}}
-.foot{text-align:center;padding:30px 16px 50px;font-size:13px;color:var(--mute)}
+.it .ct{font-size:12.5px;color:var(--mute);font-weight:700}
+.it h3{margin:0;font-size:15.5px;line-height:1.4;font-weight:800}
+.it .pr{font:700 18px Fredoka,"Noto Sans KR"}
+.it .pr small,.pp small{font:700 12px "Noto Sans KR";color:var(--mute);margin-right:4px}
+/* 상세 */
+.crumb{font-size:13.5px;color:var(--mute);padding:18px 0 4px}
+.crumb a{text-decoration:none}.crumb a:hover{text-decoration:underline}
+.det>*{min-width:0}
+.det{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;padding:10px 0 30px}
+@media(max-width:820px){.det{grid-template-columns:1fr;gap:20px}}
+.gal .main{aspect-ratio:1;border-radius:18px;overflow:hidden;background:var(--bg2);display:grid;place-items:center}
+.gal .main img{width:100%;height:100%;object-fit:contain}
+.thumbs{display:flex;gap:8px;margin-top:10px;overflow-x:auto;padding-bottom:4px}
+.thumbs img{width:66px;height:66px;object-fit:cover;border-radius:10px;border:2px solid transparent;cursor:pointer;flex:none;background:var(--bg2)}
+.thumbs img.on{border-color:var(--navy)}
+.info .ct{font-weight:800;color:var(--red);font-size:14px}
+.info h1{margin:6px 0 4px;font:800 clamp(24px,3vw,32px)/1.3 "Noto Sans KR"}
+.info .sub{color:var(--mute);margin:0 0 16px}
+.pp{display:flex;align-items:baseline;gap:6px;padding:16px 0;border-top:2px solid var(--ink);border-bottom:1px solid var(--line)}
+.pp b{font:700 32px Fredoka,"Noto Sans KR"}
+.pp .sv{margin-left:10px;font-size:13.5px;font-weight:800;color:#c2410c;background:#ffedd5;border-radius:99px;padding:3px 10px}
+.spec{width:100%;border-collapse:collapse;margin:6px 0 18px;font-size:14.5px}
+.spec th{width:92px;text-align:left;color:var(--mute);font-weight:500;padding:9px 0;vertical-align:top}
+.spec td{padding:9px 0}
+.pts{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:8px}
+.pts li{background:var(--bg2);border-radius:12px;padding:10px 14px;font-size:14.5px}
+.pts li b{color:var(--navy)}
+.ask{display:block;text-align:center;background:var(--navy);color:#fff;text-decoration:none;font-weight:800;border-radius:14px;padding:15px;font-size:16px}
+.ask small{display:block;font-weight:500;font-size:12.5px;opacity:.8}
+.dt{position:sticky;top:0;background:#fff;z-index:3;display:flex;border-bottom:1px solid var(--line);margin-top:10px}
+.dt a{flex:1;text-align:center;text-decoration:none;font-weight:800;color:var(--mute);padding:14px 6px;border-bottom:3px solid transparent}
+.dt a.on{color:var(--ink);border-color:var(--ink)}
+.blk{padding:34px 0 10px}
+.blk h3{font:800 20px "Noto Sans KR";margin:0 0 14px}
+.blk p{margin:0 0 10px;color:#3b4858}
+.books{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:18px 12px}
+.books div img{border-radius:6px;box-shadow:0 8px 16px -10px rgba(0,0,0,.5);aspect-ratio:300/426;object-fit:cover;background:#eee}
+.books div span{display:block;font-size:13px;margin-top:6px;line-height:1.35}
+.books div em{font-style:normal;font:600 12px Fredoka;color:var(--mute)}
+.pv{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.pv img{border:1px solid var(--line);border-radius:8px;background:#fafafa}
+.rel{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:20px 14px}
+.foot{border-top:1px solid var(--line);margin-top:40px;padding:26px 0 50px;font-size:13px;color:var(--mute);text-align:center}
+.hide{display:none}
 </style></head><body>
 <div id="msnav-slot"></div><script src="../nav.js"></script>
-
-<header class="hero">
-  <div>
-    <div class="k">MYSTEP · MAX &amp; MIA</div>
-    <h1>그림책 · 리더스<br><em>· 워크북</em></h1>
-    <p>맥스와 미아의 하루로 시작하는 영어 읽기. 그림책으로 읽고, 리더스로 소리를 익히고, 워크북으로 내 것으로 만듭니다.</p>
-    <nav class="chips">
-      <a href="#books"><i>📖</i>그림책</a>
-      <a href="#readers"><i>🔤</i>리더스</a>
-      <a href="#workbooks"><i>✏️</i>워크북</a>
-      <a href="#sets"><i>🎁</i>세트</a>
-    </nav>
-  </div>
-  <div class="pic"><img src="../shop/h/hero.jpg" alt="맥스와 미아"><div class="badge">Level 1 ~ 5<br>그림책 100권</div></div>
-</header>
-
-<nav class="tabs" id="tabs">
-  <a href="#books">그림책</a><a href="#readers">리더스</a><a href="#workbooks">워크북</a><a href="#sets">세트</a>
-</nav>
-
-<section class="zone" id="books"><div class="in">
-  <div class="zh"><div><div class="en">PICTURE BOOKS</div><h2>그림책</h2></div></div>
-  <p class="lead">레벨마다 20권, 모두 100권. 짧은 문장과 따뜻한 그림으로 영어책을 처음 펼치는 아이도 끝까지 읽습니다.</p>
-  <div class="shelf" id="shelf"></div>
-  <div class="sub">그림책 10권 합본 <span class="pr">15,000원</span><small>레벨마다 1~10권 · 11~20권, 한 권에 그림책 10권</small></div>
-  <div class="grid" id="pb"></div>
-  <div class="sub">그림책 낱권 100권 세트 <span class="pr">345,000원</span><small>Level 1~5 레벨마다 20권</small></div>
-  <div class="grid wide" id="one"></div>
-</div></section>
-
-<section class="zone" id="readers"><div class="in">
-  <div class="zh"><div><div class="en">READERS</div><h2>리더스</h2></div></div>
-  <p class="lead">소리와 글자를 잇는 파닉스, 자주 나오는 단어를 바로 읽는 사이트워드. 책 속 QR로 영상을 보며 혼자서도 따라 합니다.</p>
-  <div class="feat"><div><b>QR 영상</b>쪽마다 수업 영상으로 바로 연결</div><div><b>책 + 워크북</b>읽고 바로 쓰고 확인</div><div><b>단계별</b>Phonics 1~4 · Sight Words 1~3</div></div>
-  <div class="sub">파닉스 세트 <span class="pr">18,000원</span><small>스튜던트북 + 워크북</small></div>
-  <div class="grid" id="ph"></div>
-  <div class="sub">사이트워드 세트 <span class="pr">8,000원</span><small>리더 + 워크북</small></div>
-  <div class="grid" id="sw"></div>
-</div></section>
-
-<section class="zone" id="workbooks"><div class="in">
-  <div class="zh"><div><div class="en">WORKBOOKS</div><h2>워크북</h2></div></div>
-  <p class="lead">그림책 이야기가 그대로 들어 있어, 읽기 전 · 읽는 중 · 읽은 후 활동이 한 권에서 이어집니다. 단어, 문장, 이야기 순서, 내 생각 쓰기까지.</p>
-  <div class="sub">워크북 10권 합본 <span class="pr">15,000원</span><small>그림책 10권의 활동을 한 권에</small></div>
-  <div class="grid" id="wb"></div>
-  <div class="sub">알파벳 노트 <span class="pr">3,000원</span><small>Phonics 1과 함께 쓰는 쓰기 노트</small></div>
-  <div class="grid wide" id="an"></div>
-</div></section>
-
-<section class="zone" id="sets"><div class="in">
-  <div class="zh"><div><div class="en">SETS</div><h2>세트</h2></div><span class="save">그림책 + 워크북 함께 사면 5,000원 절약</span></div>
-  <p class="lead">읽을 책과 활동할 책을 한 번에. 같은 레벨의 그림책 10권 합본과 워크북 10권 합본을 묶었습니다.</p>
-  <div class="sub">그림책 + 워크북 세트 <span class="pr">25,000원</span><small>따로 사면 30,000원</small></div>
-  <div class="grid" id="set"></div>
-  <div class="sub">겨울특강 Winter Story Club 세트 <span class="pr">25,000원</span><small>그림책 8권 합본 + 워크북</small></div>
-  <div class="grid wide" id="ws"></div>
-</div></section>
-
-<p class="foot">© 2026 마이스텝 MYSTEP · 맥스(Max)·미아(Mia)는 마이스텝의 캐릭터입니다.</p>
-
+<div class="store"><div class="wrap">
+  <a class="logo" href="#">MYSTEP 책방 <span>Max &amp; Mia</span></a>
+  <nav class="cats" id="cats"><a href="#" data-c="">전체</a><a href="#c=book" data-c="book">그림책</a><a href="#c=reader" data-c="reader">리더스</a><a href="#c=wb" data-c="wb">워크북</a><a href="#c=set" data-c="set">세트</a></nav>
+</div></div>
+<main class="wrap" id="app"></main>
+<div class="foot">© 2026 마이스텝 MYSTEP · 맥스(Max)·미아(Mia)는 마이스텝의 캐릭터입니다.</div>
 <script>
-const IMG='../shop/m/', $=id=>document.getElementById(id), won=n=>n.toLocaleString('ko-KR')+'원';
-const PH={1:'Single Letters',2:'Short Vowels',3:'Long Vowels',4:'Digraphs & Blends'};
+const T={"L1-01": "Max Likes Red", "L1-02": "One, Two, Max!", "L1-03": "Peekaboo, Max!", "L1-04": "Max Can Try!", "L1-05": "Max, Look! A Bug", "L1-06": "Max, Yes! Snack Time", "L1-07": "Max, No! Bath Time", "L1-08": "Max, Hop! Animal Moves", "L1-09": "Max, Love! My Best Friend", "L1-10": "Max, Shh! Baby Is Sleeping", "L1-11": "Max, No! In the Garden", "L1-12": "Let's Do It Together!", "L1-13": "Max, Yes! Can I Play?", "L1-14": "Max, Stop! On the Road", "L1-15": "Max, Bye-Bye! School Day", "L1-16": "Max, Love! A Card for Mom", "L1-17": "Max, Hello! New Neighbor", "L1-18": "Max and the Christmas Star", "L1-19": "Max, Wait! At the Vet", "L1-20": "Max, No! Clean-Up Time", "L2-01": "Max, Surprise! Snow Day", "L2-02": "Max, Help! Up the Tree", "L2-03": "Max, No! At the Zoo", "L2-04": "Max, No! At the Library", "L2-05": "Max, Thank You! The Lost Key", "L2-06": "Max, Sorry! The Torn Book", "L2-07": "Max, Love! Get Well Soon", "L2-08": "Max, You Can Do It!", "L2-09": "Max, Wow! Bubbles and Kites", "L2-10": "Max, Surprise! The Big Box", "L2-11": "Max, Yes! Beach Day", "L2-12": "Max, Surprise! A New Friend", "L2-13": "Max, Please! Share the Toys", "L2-14": "Max, Surprise! Picnic Day", "L2-15": "Mia's Costume Party", "L2-16": "Merry Christmas, Max!", "L2-17": "Max, Please! At the Park", "L2-18": "Max, Thank You! Lost Teddy", "L2-19": "Max, Please! Bedtime", "L2-20": "Max, No!", "L3-01": "Max, Yes! Helping Day", "L3-02": "Max, Sorry! The Missing Cake", "L3-03": "Max and the Slow Snail", "L3-04": "The Broken Bike", "L3-05": "Max, No! Cooking Day", "L3-06": "Max, No! At the Doctor", "L3-07": "Max, Thank You! Grandpa's Garden", "L3-08": "Max, No! At School", "L3-09": "Hana Comes to Play", "L3-10": "Our Class Garden", "L3-11": "Max Helps a Bird", "L3-12": "Max's Christmas Wish", "L3-13": "Max, Please! Dinner Time", "L3-14": "Max, Thank You! Rainy Day", "L3-15": "Max, Thank You! Grandma's Glasses", "L3-16": "Max, Sorry! The Broken Vase", "L3-17": "Max, Sorry! Muddy Paws", "L3-18": "Max, Sorry! Mia Is Sorry Too", "L3-19": "Max, Surprise! Birthday Party", "L3-20": "Max, No! Good Morning", "L4-01": "The Lost Kite", "L4-02": "Grandma's Birthday Cake", "L4-03": "Max and the Big Storm", "L4-04": "Mia Makes a Friend at School", "L4-05": "Max Keeps Running", "L4-06": "Mia and Max Go Camping", "L4-07": "The New Puppy Next Door", "L4-08": "Max Is Brave in the Water", "L4-09": "Max and the Treasure Map", "L4-10": "Max at the Dog Show", "L4-11": "Mia's Lemonade Team", "L4-12": "The Day Max Got Lost", "L4-13": "Happy New Year, Max!", "L4-14": "Max's Bad Day", "L4-15": "Max's Christmas Surprise", "L4-16": "Mia's Lost Tooth", "L4-17": "Mia and Baby Sam", "L4-18": "Max, No! At the Store", "L4-19": "In a Dark, Dark Night", "L4-20": "Trick or Treat! Who Is It?", "L5-01": "Farmer Max and the Enormous Turnip", "L5-02": "Mia and the Magic Cooking Pot", "L5-03": "Mia's First Line", "L5-04": "I Will Be a Good Big Sister", "L5-05": "The Empty Pot", "L5-06": "The Lion's Whisker", "L5-07": "I Will Try Tomorrow", "L5-08": "The Mitten", "L5-09": "The North Wind and the Sun", "L5-10": "Taller Than Leo", "L5-11": "The Slower Way", "L5-12": "The Mouse's Wedding", "L5-13": "The Best Gift", "L5-14": "The Smelliest Treasure", "L5-15": "The Most Beautiful Song", "L5-16": "The Squeaky Door", "L5-17": "Stone Soup", "L5-18": "The Secret Cake", "L5-19": "The Twelve Months", "L5-20": "When I Grow Up"};
+const M='../shop/m/', C='../shop/c/', S='../order/sample/';
+const won=n=>n.toLocaleString('ko-KR')+'원', $=s=>document.querySelector(s);
+const CAT={book:'그림책',reader:'리더스',wb:'워크북',set:'세트'};
 const rng=s=>s===1?'1~10권':'11~20권';
-function card(o){const d=document.createElement('div');d.className='pc';
- d.innerHTML=`<div class="im"><img loading="lazy" src="${IMG+o.img}" alt="${o.name}">${o.L?`<span class="lv l${o.L}" style="background:var(--l${o.L})">Level ${o.L}</span>`:''}</div><h3>${o.name}</h3>${o.ds?`<div class="ds">${o.ds}</div>`:''}<div class="won">${won(o.p)}</div>`;return d;}
-const add=(id,o)=>$(id).appendChild(card(o));
-for(let L=1;L<=5;L++)for(const s of[1,2]){
- add('pb',{L,name:`그림책 L${L} ${rng(s)}`,ds:'10권 합본',img:`MM-PB10-L${L}-${s}.jpg`,p:15000});
- add('wb',{L,name:`워크북 L${L} ${rng(s)}`,ds:'10권 합본',img:`MM-WB10-L${L}-${s}.jpg`,p:15000});
- add('set',{L,name:`L${L} 세트 ${s}`,ds:`그림책 + 워크북 L${L} ${rng(s)}`,img:`MM-SET-L${L}-${s}.jpg`,p:25000});}
-add('one',{name:'그림책 낱권 100권 세트',ds:'L1~L5 레벨마다 20권',img:'MM-ONE100.jpg',p:345000});
-[1,2,3,4].forEach(n=>add('ph',{name:`Phonics ${n} 세트`,ds:PH[n],img:`MM-PH-SET-${n}.jpg`,p:18000}));
-[1,2,3].forEach(n=>add('sw',{name:`Sight Words ${n}`,ds:'리더 + 워크북',img:`MM-SW-${n}.jpg`,p:8000}));
-add('an',{name:'알파벳 노트',ds:'Phonics 1 · 1권',img:'MM-AN10.jpg',p:3000});
-add('ws',{name:'Winter Story Club 세트',ds:'그림책 8권 합본 + 워크북',img:'MM-SET-WS-1.jpg',p:25000});
-/* 책장: 레벨마다 낱권 표지 4권씩 */
-const sh=$('shelf');for(let L=1;L<=5;L++)[1,4,8,12].forEach(n=>{const i=new Image();i.loading='lazy';i.alt=`Level ${L} Book ${n}`;i.src=`../shop/c/pb-L${L}-${String(n).padStart(2,'0')}.jpg`;sh.appendChild(i)});
-/* 탭: 지금 보는 구역 표시 */
-const tabs=[...document.querySelectorAll('#tabs a')];
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)tabs.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-40% 0px -55% 0px'});
-['books','readers','workbooks','sets'].forEach(id=>io.observe($(id)));
+const nums=(L,s)=>Array.from({length:10},(_,i)=>`L${L}-${String((s-1)*10+i+1).padStart(2,'0')}`);
+const PBPG={'1-1':128,'1-2':154,'2-1':136,'2-2':164,'3-1':144,'3-2':153,'4-1':162,'4-2':164,'5-1':183,'5-2':208};
+const WBPG={'1-1':122,'1-2':122,'2-1':124,'2-2':126,'3-1':124,'3-2':124,'4-1':134,'4-2':134,'5-1':142,'5-2':142};
+const PBS={1:['PB-L1-1',13],2:['PB-L2-1',13],3:['PB-L3-2',17]}, WBS={1:['WB-L1-1',25],2:['WB-L2-1',25],3:['WB-L3-1',27],4:['WB-L4-1',31]};
+const smp=(a,n)=>a?Array.from({length:Math.min(a[1],n||12)},(_,i)=>`${S}${a[0]}/p-${String(i+1).padStart(2,'0')}.jpg`):[];
+const WBPTS=['<b>읽기 전</b> 표지 보고 이야기 예측하기, 5W1H 질문, 그림 단어 익히기','<b>읽는 중</b> 이야기 전체가 들어 있어 워크북만으로 읽고 빈칸 채우기','<b>읽은 후</b> 인물의 기분, 이야기 순서, 내 생각 쓰기'];
+const P=[];
+for(let L=1;L<=5;L++)for(const s of[1,2]){const k=`${L}-${s}`;
+ P.push({id:`PB10-L${L}-${s}`,c:'book',L,name:`맥스앤미아 그림책 Level ${L} (${rng(s)})`,sub:`Max & Mia Readers Storybook Collection ${L}-${s} · 그림책 10권 합본`,img:`MM-PB10-L${L}-${s}.jpg`,p:15000,
+  spec:[['레벨',`Level ${L}`],['구성',`그림책 ${rng(s)} 10편을 한 권에`],['판형','152 × 225mm (신국판), 유광 내지'],['쪽수',`${PBPG[k]}쪽`]],
+  pts:['<b>10권을 한 권에</b> 레벨마다 1~10권, 11~20권 두 권으로 나뉩니다','<b>맥스와 미아의 하루</b> 짧은 문장과 따뜻한 그림으로 이어지는 이야기','<b>함께 쓰면 좋아요</b> 같은 레벨 워크북 10권 합본'],
+  books:nums(L,s),pv:smp(PBS[L]),pair:`WB-L${L}-${s}`});}
+P.push({id:'ONE100',c:'book',name:'맥스앤미아 그림책 낱권 100권 세트',sub:'Level 1~5 · 레벨마다 20권, 낱권 그림책 100권',img:'MM-ONE100.jpg',p:345000,
+ spec:[['레벨','Level 1 ~ 5'],['구성','낱권 그림책 100권 (레벨마다 20권)'],['판형','152 × 225mm (신국판), 유광 내지'],['쪽수','권당 약 20~24쪽']],
+ pts:['<b>한 권씩 얇은 낱권</b> 아이 손에 쥐고 읽기 좋은 두께','<b>Level 1부터 5까지</b> 같은 인물로 레벨을 올려 가며 읽기','<b>책장 한 칸 영어 도서관</b> 100권을 한 번에'],
+ books:[1,2,3,4,5].flatMap(L=>Array.from({length:20},(_,i)=>`L${L}-${String(i+1).padStart(2,'0')}`)),pv:smp(PBS[1])});
+const PHN={1:['Single Letters',122,88],2:['Short Vowels',96,56],3:['Long Vowels',90,50],4:['Digraphs & Blends',96,56]};
+[1,2,3,4].forEach(n=>P.push({id:`PH-SET-${n}`,c:'reader',name:`마이스텝 파닉스 Phonics ${n} 세트`,sub:`${PHN[n][0]} · 스튜던트북 + 워크북`,img:`MM-PH-SET-${n}.jpg`,p:18000,
+ spec:[['단계',`Phonics ${n} · ${PHN[n][0]}`],['구성','스튜던트북 1권 + 워크북 1권'],['판형','A4 (210 × 297mm), 컬러'],['쪽수',`스튜던트북 ${PHN[n][1]}쪽 · 워크북 ${PHN[n][2]}쪽`]],
+ pts:['<b>QR 영상</b> 스튜던트북 QR을 찍으면 수업 영상으로 바로 연결','<b>책 + 워크북</b> 소리를 배우고 바로 쓰고 확인','<b>4단계</b> 알파벳 소리부터 이중 자음까지 차근차근']}));
+[1,2,3].forEach(n=>P.push({id:`SW-${n}`,c:'reader',name:`마이스텝 사이트워드 Sight Words ${n}`,sub:'사이트워드 리더 + 워크북',img:`MM-SW-${n}.jpg`,p:8000,
+ spec:[['단계',`Sight Words ${n}`],['구성','리더 1권 + 워크북 1권'],['판형','리더 152 × 225mm · 워크북 A4'],['쪽수','리더 34쪽 · 워크북 24쪽']],
+ pts:['<b>QR 영상</b> 리더 QR로 읽기 영상 보기','<b>바로 읽는 단어</b> 자주 나오는 단어를 문장 속에서 익히기','<b>워크북으로 확인</b> 읽고 쓰고 찾아보기']}));
+for(let L=1;L<=5;L++)for(const s of[1,2]){const k=`${L}-${s}`;
+ P.push({id:`WB-L${L}-${s}`,c:'wb',L,name:`맥스앤미아 워크북 Level ${L} (${rng(s)})`,sub:'Reading Workbook · With Story · 워크북 10권 합본',img:`MM-WB10-L${L}-${s}.jpg`,p:15000,
+  spec:[['레벨',`Level ${L}`],['구성',`그림책 ${rng(s)} 10편의 활동을 한 권에`],['판형','200 × 280mm, 80g 모조지 (연필로 쓰기 좋은 종이)'],['쪽수',`${WBPG[k]}쪽`]],
+  pts:WBPTS,books:nums(L,s),pv:smp(WBS[L]),pair:`PB10-L${L}-${s}`});}
+P.push({id:'AN',c:'wb',name:'마이스텝 알파벳 노트',sub:'Phonics 1과 함께 쓰는 알파벳 쓰기 노트',img:'MM-AN10.jpg',p:3000,
+ spec:[['단계','Phonics 1'],['구성','알파벳 쓰기 노트 1권'],['판형','A4 (210 × 297mm)'],['쪽수','42쪽']],
+ pts:['<b>대문자·소문자</b> 한 글자씩 따라 쓰고 혼자 쓰기','<b>Phonics 1과 함께</b> 소리를 배운 날 바로 쓰기'],pv:smp(['AN10',9])});
+for(let L=1;L<=5;L++)for(const s of[1,2])
+ P.push({id:`SET-L${L}-${s}`,c:'set',L,name:`맥스앤미아 Level ${L} 세트 (${rng(s)})`,sub:'그림책 10권 합본 + 워크북 10권 합본',img:`MM-SET-L${L}-${s}.jpg`,p:25000,save:5000,
+  spec:[['레벨',`Level ${L}`],['구성',`그림책 10권 합본 1권 + 워크북 10권 합본 1권 (${rng(s)})`],['판형','그림책 152 × 225mm · 워크북 200 × 280mm'],['쪽수',`그림책 ${PBPG[`${L}-${s}`]}쪽 · 워크북 ${WBPG[`${L}-${s}`]}쪽`]],
+  pts:['<b>읽고 바로 활동</b> 그림책으로 읽고 워크북으로 정리','<b>따로 사면 30,000원</b> 세트로 5,000원 절약'].concat(WBPTS.slice(0,1)),books:nums(L,s),pv:smp(PBS[L],6).concat(smp(WBS[L],6))});
+P.push({id:'SET-WS-1',c:'set',name:'겨울특강 Winter Story Club 세트',sub:'그림책 8권 합본 + 워크북',img:'MM-SET-WS-1.jpg',p:25000,
+ spec:[['구성','그림책 8권 합본 1권 + 워크북 1권'],['판형','그림책 152 × 225mm · 워크북 200 × 280mm'],['쪽수','그림책 92쪽 · 워크북 114쪽']],
+ pts:['<b>겨울 이야기 8편</b> 방학 동안 한 권씩 읽기','<b>워크북으로 마무리</b> 이야기마다 활동'],pv:smp(['PB-WS-1',17],8).concat(smp(['WB-WS-1',25],6))});
+const byId=Object.fromEntries(P.map(x=>[x.id,x]));
+const lv=x=>x.L?`<span class="lv l${x.L}" style="background:var(--l${x.L})">Level ${x.L}</span>`:'';
+const item=x=>`<a class="it" href="#item=${x.id}"><div class="im"><img loading="lazy" src="${M+x.img}" alt="">${lv(x)}</div><div class="ct">${CAT[x.c]}</div><h3>${x.name}</h3><div class="pr"><small>정가</small>${won(x.p)}</div></a>`;
+function list(c){
+ const groups=c?[c]:['book','reader','wb','set'];
+ const lead={book:['그림책','맥스와 미아의 하루를 담은 영어 그림책'],reader:['리더스','파닉스 · 사이트워드, QR 영상과 함께'],wb:['워크북','이야기가 그대로 들어 있는 읽기 워크북'],set:['세트','그림책 + 워크북을 함께, 5,000원 절약']};
+ $('#app').innerHTML=(c?'':`<div class="banner"><div class="t"><div class="k">MAX &amp; MIA READERS</div><h1>그림책 · 리더스 · 워크북</h1><p>맥스와 미아의 하루로 시작하는 영어 읽기.<br>읽고, 소리 내고, 써 보며 한 권씩 내 것으로.</p></div><div class="pic"></div></div>`)+
+  groups.map(g=>`<section class="sec"><h2>${lead[g][0]} <small>${lead[g][1]}</small></h2><div class="list">${P.filter(x=>x.c===g).map(item).join('')}</div></section>`).join('');
+}
+function detail(x){
+ const gal=[M+x.img].concat((x.books||[]).slice(0,6).map(b=>`${C}pb-${b}.jpg`)).concat((x.pv||[]).slice(0,4));
+ const tabs=[['intro','책 소개'],x.books?['books','들어 있는 책']:null,x.pv&&x.pv.length?['pv','미리보기']:null].filter(Boolean);
+ const rel=P.filter(y=>y.id!==x.id&&(y.id===x.pair||(x.L&&y.L===x.L)||y.c===x.c)).slice(0,5);
+ $('#app').innerHTML=`<div class="crumb"><a href="#">MYSTEP 책방</a> › <a href="#c=${x.c}">${CAT[x.c]}</a></div>
+ <div class="det"><div class="gal"><div class="main"><img id="mainimg" src="${gal[0]}" alt=""></div><div class="thumbs">${gal.map((g,i)=>`<img src="${g}" data-i="${i}" class="${i?'':'on'}" alt="">`).join('')}</div></div>
+ <div class="info"><div class="ct">${CAT[x.c]}${x.L?` · Level ${x.L}`:''}</div><h1>${x.name}</h1><p class="sub">${x.sub}</p>
+ <div class="pp"><small>정가</small><b>${won(x.p)}</b>${x.save?`<span class="sv">따로 사는 것보다 ${won(x.save)} 절약</span>`:''}</div>
+ <table class="spec">${x.spec.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join('')}<tr><th>펴낸 곳</th><td>마이스텝 MYSTEP</td></tr></table>
+ <ul class="pts">${x.pts.map(p=>`<li>${p}</li>`).join('')}</ul>
+ <a class="ask" href="../#contact">구매 문의<small>가까운 마이스텝 학원 또는 마이스텝으로 문의해 주세요</small></a></div></div>
+ <nav class="dt">${tabs.map((t,i)=>`<a href="#b-${t[0]}" class="${i?'':'on'}">${t[1]}</a>`).join('')}</nav>
+ <div class="blk" id="b-intro"><h3>책 소개</h3><p>${x.sub}</p>${x.pts.map(p=>`<p>· ${p.replace(/<\/?b>/g,'')}</p>`).join('')}</div>
+ ${x.books?`<div class="blk" id="b-books"><h3>들어 있는 책 <small style="font:500 14px 'Noto Sans KR';color:var(--mute)">${x.books.length}권</small></h3><div class="books">${x.books.map(b=>`<div><img loading="lazy" src="${C}pb-${b}.jpg" alt=""><span><em>${b.replace('-',' · Book ')}</em><br>${T[b]||''}</span></div>`).join('')}</div></div>`:''}
+ ${x.pv&&x.pv.length?`<div class="blk" id="b-pv"><h3>미리보기</h3><div class="pv">${x.pv.map(s=>`<img loading="lazy" src="${s}" alt="">`).join('')}</div></div>`:''}
+ <div class="blk"><h3>함께 보면 좋은 책</h3><div class="rel">${rel.map(item).join('')}</div></div>`;
+ document.querySelectorAll('.thumbs img').forEach(t=>t.onclick=()=>{$('#mainimg').src=t.src;document.querySelectorAll('.thumbs img').forEach(u=>u.classList.toggle('on',u===t))});
+ document.querySelectorAll('.dt a').forEach(a=>a.onclick=e=>{e.preventDefault();document.querySelector(a.getAttribute('href')).scrollIntoView({behavior:'smooth'});document.querySelectorAll('.dt a').forEach(b=>b.classList.toggle('on',b===a))});
+}
+function route(){const h=decodeURIComponent(location.hash.slice(1));const m=h.match(/^item=(.+)/),c=(h.match(/^c=(\w+)/)||[])[1]||'';
+ if(m&&byId[m[1]]){detail(byId[m[1]]);document.querySelectorAll('#cats a').forEach(a=>a.classList.toggle('on',a.dataset.c===byId[m[1]].c))}
+ else{list(c);document.querySelectorAll('#cats a').forEach(a=>a.classList.toggle('on',a.dataset.c===c))}
+ window.scrollTo(0,0);}
+addEventListener('hashchange',route);route();
 </script>
 </body></html>
