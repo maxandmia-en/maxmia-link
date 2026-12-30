@@ -2081,10 +2081,10 @@ function wrapT(c,t,maxW){ const out=[]; t.split('\n').forEach(par=>{ let line=''
 async function pnImage(){
   const I=pnInfo(), R=I.R, S=2, W=420, P=22, F="'Noto Sans KR',system-ui,sans-serif";
   let cv=document.createElement('canvas'); const c=cv.getContext('2d');
-  if(I.month){ cv=await mParentImage(I); const fin=`월간리포트_${I.kid.name}_${I.R.ym}.png`; const blob=await new Promise(r=>cv.toBlob(r,'image/png'));
+  if(I.month){ cv=await mParentImage(I); const fn=`월간리포트_${I.kid.name}_${I.R.ym}.png`; const blob=await new Promise(r=>cv.toBlob(r,'image/png'));
     let dl=null; try{ if(window.claude&&claude.use) dl=await claude.use('downloads'); }catch(e){}
-    if(dl){ try{ await dl.save({filename:fin,data:blob}); $('#pnSaved').textContent='이미지를 저장했어요'; }catch(e){ $('#pnSaved').textContent= e&&e.code==='declined'?'저장을 취소했어요':'이 화면에서는 저장할 수 없어요. 화면을 캡처해 주세요.'; } return; }
-    const a=document.createElement('a'); a.download=fin; a.href=URL.createObjectURL(blob); document.body.appendChild(a); a.click(); a.remove(); return; }
+    if(dl){ try{ await dl.save({filename:fn,data:blob}); $('#pnSaved').textContent='이미지를 저장했어요'; }catch(e){ $('#pnSaved').textContent= e&&e.code==='declined'?'저장을 취소했어요':'이 화면에서는 저장할 수 없어요. 화면을 캡처해 주세요.'; } return; }
+    const a=document.createElement('a'); a.download=fn; a.href=URL.createObjectURL(blob); document.body.appendChild(a); a.click(); a.remove(); return; }
   c.font=`600 14px ${F}`; const noteL=I.note? wrapT(c,I.note,W-2*P-28):[]; const mineL=(R.mine||[]).slice(-2).map(m=>wrapT(c,'“'+m.a+'”',W-2*P-28));
   const H=150+80+(I.note?44+noteL.length*21:0)+(mineL.length?30+mineL.reduce((s,l)=>s+l.length*21+12,0):0)+(R.miss.length?64:0)+34+I.books.length*58+24;
   cv.width=W*S; cv.height=H*S; c.scale(S,S);
@@ -2108,11 +2108,11 @@ async function pnImage(){
     const q=r.qz; const qp=q?Math.round(100*(q.v[0]+q.s[0]+(q.k?q.k[0]:0))/(q.v[1]+q.s[1]+(q.k?q.k[1]:0))):null;
     c.fillStyle='#6B7591'; c.font=`700 12px ${F}`; c.fillText([r.ra?'낭독 '+r.ra.score+'점':'', qp!=null?'퀴즈 '+qp+'%':''].filter(Boolean).join(' · ')||'읽는 중',P+44,y+45);
     if(r.read){ c.fillStyle='#318A6F'; c.font=`900 18px ${F}`; c.fillText('✓',W-P-14,y+34); } y+=58; });
-  const fin=`독서리포트_${I.kid.name}_${$('#rDate').value||today()}.png`;
+  const fn=`독서리포트_${I.kid.name}_${$('#rDate').value||today()}.png`;
   const blob=await new Promise(r=>cv.toBlob(r,'image/png'));
   let dl=null; try{ if(window.claude&&claude.use) dl=await claude.use('downloads'); }catch(e){}
-  if(dl){ try{ await dl.save({filename:fin,data:blob}); $('#pnSaved').textContent='이미지를 저장했어요'; }catch(e){ $('#pnSaved').textContent= e&&e.code==='declined'?'저장을 취소했어요':'이 화면에서는 저장할 수 없어요. 화면을 캡처해 주세요.'; } return; }
-  const a=document.createElement('a'); a.download=fin; a.href=URL.createObjectURL(blob); document.body.appendChild(a); a.click(); a.remove();
+  if(dl){ try{ await dl.save({filename:fn,data:blob}); $('#pnSaved').textContent='이미지를 저장했어요'; }catch(e){ $('#pnSaved').textContent= e&&e.code==='declined'?'저장을 취소했어요':'이 화면에서는 저장할 수 없어요. 화면을 캡처해 주세요.'; } return; }
+  const a=document.createElement('a'); a.download=fn; a.href=URL.createObjectURL(blob); document.body.appendChild(a); a.click(); a.remove();
 }
 
 /* ---------- quiz shelf on main ---------- */
